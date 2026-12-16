@@ -477,3 +477,4 @@ Rétention glissante 30 jours. Append en bas (le plus récent en bas).
 | 2026-12-14 22:13 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
 | 2026-12-16 00:59 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
 | 2026-12-16 15:53 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
+| 2026-12-16 23:22 UTC | dsv4-flash | dsv4-pro | 58 | 0 | 0 | 0 | 58 | 0 | [58](audit-errors.md) | 0% |
