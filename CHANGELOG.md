@@ -7,6 +7,48 @@ Le projet suit un versionnement informel (pas de tags pour l'instant).
 
 ## [Non publié]
 
+### Fixed — 2026-12-20 : aucune panne silencieuse, aucun article perdu
+
+Motif : du 7 novembre au 20 décembre 2026, les crédits OpenRouter épuisés ont
+fait échouer chaque appel LLM (402). Les runs restaient verts avec « 0 article
+retenu », le flux restait figé au 6 novembre, et les articles, marqués comme
+vus, ont été perdus. Corrections spécifiées dans `specs/001-pipeline-veille/`.
+
+- **Erreurs LLM classées** : fatale (402, 401/403, 404) → arrêt des appels au
+  premier refus ; passagère (délai, 429, 5xx) → 2 nouvelles tentatives, 20 au
+  plus par run ; réponse invalide → échec de l'article seul. Délai de 60 s par
+  appel, budget d'appels par run.
+- **Résultat de run** : `publie`, `degrade`, `rien_de_pertinent`,
+  `rien_de_nouveau` ou `echec`. Un run en échec fait échouer le run GitHub,
+  sans empêcher le commit de l'état et des journaux.
+- **Alerte dans le flux** : « ⚠ Veille en panne depuis le … » en tête du flux
+  pendant une panne, au-dessus du dernier bulletin réussi ; retirée à la
+  reprise, avec une ligne `reprise` dans `audit-errors.md`.
+- **Aucun article perdu** : `seen.json` ne reçoit que les articles en état
+  final ; les autres attendent dans `pending.json` (échec technique, plafond,
+  budget) et sont repris en priorité. Abandon tracé après 3 échecs techniques
+  ou 72 h de report. `last_success.json` n'avance plus sur un run en échec.
+- **Collecte** : téléchargement des flux avec délai de 15 s et statut HTTP
+  vérifié (un 403 ou 429 n'est plus lu comme un flux vide) ; santé des
+  sources dans `state.json`, section « Sources à vérifier » en pied de
+  bulletin et `logs/sources-health.md` (5 échecs consécutifs, 30 jours muette).
+- **Contenu non fiable** : réponses LLM validées (score 1-5, tags autorisés,
+  groupes de doublons cohérents), contenus des flux délimités dans les prompts,
+  HTML publié échappé dans `description` comme dans `content:encoded`, seuls
+  les liens http(s) des articles fournis conservés.
+- **Journaux** : purge des 30 jours réparée (elle ne reconnaissait pas le
+  suffixe « UTC » et ne purgeait rien) ; colonnes `Résultat`, `Détectés`,
+  `Reportés`, `Abandonnés`, `Échecs`, `Sources KO` ; articles reportés et
+  abandonnés dans le détail ; clés API masquées.
+- **Écritures atomiques** de tous les fichiers d'état ; fichier illisible
+  journalisé au lieu d'être ignoré.
+
+### Added — 2026-12-20
+- Constitution du projet (`.specify/memory/constitution.md`) et spec de
+  référence `specs/001-pipeline-veille/` (spec, plan, tâches, contrats).
+- Modules `outcome.py`, `state.py`, `publish.py` ; suite de tests sans réseau
+  ni LLM réel (`tests/fakes.py`).
+
 ### Added
 - **2026-08-08** — Ajout dans chaque catégorie du digest RSS d'une annexe
   déterministe **Évaluation du scoring**. Chaque article retenu (score 3 à 5)

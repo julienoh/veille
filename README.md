@@ -39,14 +39,17 @@ sources.opml
     ▼
 digest.py  ←─── cron 3x/jour (GitHub Actions)
     │
-    ├── 1. Charge les sources depuis l'OPML
+    ├── 1. Charge les sources depuis l'OPML et l'état (state.json, pending.json)
     ├── 2. Calcule la fenêtre depuis le dernier run réussi (last_success.json)
-    ├── 3. Fetch les flux RSS et retire les articles déjà vus (seen.json)
-    ├── 4. Priorise les plus récents puis plafonne avant tout appel LLM
-    │       ≤ 50 articles/source et ≤ 200 articles/run
+    ├── 3. Fetch les flux RSS (délai 15 s, statut HTTP vérifié) et retire
+    │       les articles déjà vus (seen.json) ; met à jour la santé des sources
+    ├── 4. Reprend les articles en attente (pending.json) en priorité, puis les
+    │       plus récents ; plafonne avant tout appel LLM
+    │       ≤ 50 articles/source et ≤ 200 articles/run ; le surplus est reporté
     │
     ├── 5. PHASE 1 — Scoring (LLM de filtrage, 1 appel par article)
-    │       Sortie : {score, decision, tags, raison}
+    │       Sortie validée : {score 1-5, tags autorisés, raison} ; la décision
+    │       est déduite du score. Un échec met l'article en attente.
     │       Filtre : on garde decision ∈ {read_now, read_later, skim} (≈ score ≥ 3)
     │
     ├── 6. PHASE 2 — Déduplication (LLM de filtrage, 1 appel par catégorie OPML)
@@ -59,9 +62,14 @@ digest.py  ←─── cron 3x/jour (GitHub Actions)
     ├── 8. Annexe de scoring déterministe (Python, aucun appel LLM)
     │       Pour chaque article retenu : score phase 1 (3-5) + raison
     │
-    └── 9. Génère output/digest.xml puis avance last_success.json après succès
+    ├── 9. Classe le run : publie, rien_de_nouveau, rien_de_pertinent,
+    │       degrade ou echec (cf. §6 « Résultat d'un run »)
+    │
+    └── 10. Écrit output/digest.xml (alerte éventuelle + dernier bulletin), puis
+            l'état ; last_success.json et seen.json n'avancent que hors échec
             │
-            ├──► git commit → main (seen.json + last_success.json + digest.xml)
+            ├──► git commit → main (état, flux, journaux)
+            ├──► run GitHub en échec si le résultat est « echec »
             ├──► audit détaillé → artefact Actions, rétention 30 jours
             └──► branche gh-pages → GitHub Pages → Reeder (iOS)
 ```
@@ -101,6 +109,29 @@ OPML (catégories → feeds)
                                             └─► feedgen → digest.xml (RSS 2.0)
                                             └─► 1 item RSS par run
 ```
+
+### Robustesse : aucune panne silencieuse, aucun article perdu
+
+Le comportement attendu est spécifié dans `specs/001-pipeline-veille/spec.md`,
+sous la constitution du projet (`.specify/memory/constitution.md`).
+
+- **Erreurs LLM classées** (`llm_client.py`) : *fatale* (crédits épuisés, clé
+  refusée, modèle inconnu) → arrêt immédiat des appels ; *passagère* (délai,
+  429, 5xx) → 2 nouvelles tentatives (2 s puis 8 s), 20 au plus par run ;
+  *réponse invalide* → échec de l'article seul.
+- **Budget d'appels** par run : 200 + 2 × catégories, jamais dépassé.
+- **Articles en attente** (`pending.json`) : un article non évalué (échec
+  technique) ou non traité (plafond, budget) est repris aux runs suivants. Il
+  est abandonné, avec trace, après 3 échecs techniques ou 72 h de report.
+- **Alerte dans le flux** : un run en échec fait échouer le run GitHub et place
+  en tête du flux un item « ⚠ Veille en panne depuis le … », remplacé à la
+  reprise par le bulletin suivant. Le dernier bulletin réussi reste visible.
+- **Santé des sources** : une source en erreur 5 runs de suite, ou sans
+  nouvel article depuis 30 jours, apparaît en pied de bulletin et dans
+  `logs/sources-health.md`.
+- **Contenu non fiable** : les contenus des flux sont délimités et neutralisés
+  dans les prompts ; le HTML publié est échappé, seuls les liens http(s) des
+  articles fournis sont conservés.
 
 ### LLMs utilisés
 
@@ -153,19 +184,23 @@ veille/
 │   └── digest.xml            # Flux RSS généré, commité + servi par Pages
 ├── logs/
 │   ├── audit-summary.md      # Synthèse compteurs par run, 30 derniers jours
-│   └── audit-errors.md       # Erreurs survenues par run, 30 derniers jours
-├── tests/
-│   ├── test_collection.py    # Tests fenêtre de collecte + plafonds de coût
-│   └── test_score_details.py # Tests du rendu de scoring visible
-├── collection.py             # Fenêtre dynamique, priorité temporelle, plafonds
-├── digest.py                 # Pipeline complet (load, fetch, score, dédup, synth, audit)
-├── audit.py                  # Logs Markdown des 3 phases (cf. §6 Logs d'audit)
-├── llm_client.py             # Mini-abstraction LLM (route anthropic/ vs openrouter/)
+│   ├── audit-errors.md       # Erreurs survenues par run, 30 derniers jours
+│   └── sources-health.md     # Sources en erreur ou muettes, instantané du dernier run
+├── tests/                    # unittest, sans réseau ni LLM réel (doubles dans fakes.py)
+├── collection.py             # Fenêtre, téléchargement des flux, santé des sources, plafonds
+├── digest.py                 # Orchestration du pipeline (run_pipeline, main)
+├── outcome.py                # Compteurs du run et règles de résultat
+├── state.py                  # État persistant, écriture atomique, articles en attente
+├── publish.py                # Flux RSS : bulletin, alerte de panne, HTML sûr
+├── audit.py                  # Journaux Markdown (cf. §6 Logs d'audit)
+├── llm_client.py             # Abstraction LLM, classes d'erreurs, budget d'appels
 ├── prompt.py                 # Prompts LLM isolés (itérables indépendamment du code)
 ├── score_details.py          # Annexe score + raison, rendue sans LLM
 ├── requirements.txt          # feedparser, feedgen, anthropic, openai, httpx
-├── seen.json                 # Hashes SHA1 des articles traités (fenêtre 14 jours)
-├── last_success.json         # Timestamp du dernier run terminé avec succès
+├── seen.json                 # Hashes des articles en état final (fenêtre 14 jours)
+├── pending.json              # Articles en attente d'un prochain run (report ou échec)
+├── state.json                # Dernier bulletin, panne en cours, santé des sources
+├── last_success.json         # Timestamp du dernier run terminé sans échec
 ├── sources.opml              # Sources organisées par catégorie
 ├── LICENSE                   # MIT
 └── README.md                 # Ce fichier
@@ -173,14 +208,27 @@ veille/
 
 ### Rôle de chaque fichier
 
-**`digest.py`** : pipeline complet. Toute la logique métier : chargement OPML,
-fetch RSS, déduplication URL, scoring (phase 1), déduplication sémantique
-(phase 2), synthèse (phase 3), génération RSS. La section `Configuration`
-en haut regroupe tous les paramètres ajustables.
+**`digest.py`** : orchestration. Chargement OPML et état, collecte, scoring
+(phase 1), déduplication sémantique (phase 2), synthèse (phase 3), classement
+du run, puis écriture du flux et de l'état. La section `Configuration` en haut
+regroupe tous les paramètres ajustables. `run_pipeline(now, deps)` reçoit le
+téléchargement HTTP et l'appel LLM en paramètres : les tests les remplacent.
 
-**`collection.py`** : logique pure exécutée avant les appels LLM. Calcule la
-fenêtre depuis le dernier run réussi, trie les candidats par fraîcheur et
-applique les plafonds par source puis par run. Ce module est testé sans réseau.
+**`collection.py`** : logique exécutée avant les appels LLM. Calcule la
+fenêtre depuis le dernier run réussi, télécharge les flux (stdlib `urllib`,
+statut HTTP vérifié), normalise les articles, tient la santé des sources et
+applique les plafonds par source puis par run, articles en attente d'abord.
+
+**`outcome.py`** : compteurs du run et règles qui décident de son résultat
+(`publie`, `rien_de_nouveau`, `rien_de_pertinent`, `degrade`, `echec`).
+
+**`state.py`** : lecture et écriture atomique de `seen.json`, `pending.json`,
+`state.json` et `last_success.json` ; règles de report et d'abandon des
+articles ; ouverture et clôture d'une panne.
+
+**`publish.py`** : génération de `output/digest.xml`. Conversion Markdown →
+HTML qui échappe tout contenu, filtre des liens, pied de bulletin (sources à
+vérifier, run dégradé) et item d'alerte de panne.
 
 **`prompt.py`** : trois prompts LLM isolés (`SCORING_PROMPT`, `DEDUP_PROMPT`,
 `SYNTHESIS_PROMPT`). Découplage intentionnel : on itère sur les prompts sans
@@ -201,12 +249,23 @@ Commité à chaque run via `git commit -m "Update digest [skip ci]"`.
 La fenêtre glissante de `SEEN_RETENTION_DAYS` évite la croissance infinie.
 
 **`last_success.json`** : état minimal de collecte. La prochaine exécution repart
-du début du dernier run terminé avec succès, avec une heure de chevauchement.
-Le timestamp n'est avancé qu'à la fin d'un run réussi : un cron retardé, sauté
-ou en échec ne crée donc plus de période aveugle.
+du début du dernier run terminé sans échec, avec une heure de chevauchement.
+Le timestamp n'avance pas sur un run en échec : un cron retardé, sauté
+ou en échec ne crée donc pas de période aveugle.
+
+**`pending.json`** : articles mis en attente, avec leur motif (`plafond`,
+`evaluation_en_echec`, `synthese_en_echec`), la date du premier report et le
+nombre d'échecs. Un article déjà évalué garde son évaluation et passe
+directement à la synthèse.
+
+**`state.json`** : dernier bulletin publié (pour le garder visible pendant une
+panne), panne en cours et santé de chaque source.
 
 **`digest.yml`** : workflow GitHub Actions. Trois déclencheurs : cron 3x/jour,
-`workflow_dispatch` (bouton manuel), push sur main.
+`workflow_dispatch` (bouton manuel), push sur main. L'étape du digest tourne en
+`continue-on-error` pour que l'état, le flux et les journaux soient toujours
+commités et publiés ; une dernière étape fait échouer le run si le digest a
+échoué.
 
 **`audit.py`** : produit le résumé, les erreurs et le détail article par article.
 Le résumé et les erreurs restent versionnés ; le détail est téléversé comme
@@ -366,6 +425,15 @@ Tous dans `digest.py`, section `Configuration` en haut du fichier.
 | `ACCEPTED_DECISIONS` | `{"read_now", "read_later", "skim"}` | Inclut `skim` → retient ≈ tout score ≥ 3. Retirer `"skim"` pour ne garder que les score 4-5 ; retirer aussi `"read_later"` pour un digest "urgent only". |
 | `MAX_ARTICLES_PER_CATEGORY` | 20 | Baisser à 10 si une catégorie déborde. Garde-fou contre les pics de volume (ex: arXiv). |
 | `SEEN_RETENTION_DAYS` | 14 | Fenêtre de déduplication URL. 14 jours = un article vu cette semaine ne reviendra pas la semaine prochaine. |
+| `FETCH_TIMEOUT_SECONDS` | 15 | Attente maximale par flux RSS. |
+| `LLM_TIMEOUT_SECONDS` | 60 | Attente maximale par appel LLM. |
+| `LLM_TRANSIENT_RETRIES` | 2 | Nouvelles tentatives par appel sur erreur passagère (2 s puis 8 s). |
+| `MAX_LLM_RETRIES_PER_RUN` | 20 | Plafond global des nouvelles tentatives d'un run. |
+| `PENDING_MAX_AGE_HOURS` | 72 | Un article reporté faute de budget est abandonné au-delà. |
+| `MAX_TECHNICAL_FAILURES` | 3 | Échecs techniques tolérés pour un même article avant abandon. |
+| `EVALUATION_FAILURE_RATIO` | 0.5 | Au-delà de cette part d'évaluations en échec, le run est en échec. |
+| `SOURCE_FAILURE_THRESHOLD` | 5 | Runs consécutifs en erreur avant de signaler une source défaillante. |
+| `SOURCE_SILENT_DAYS` | 30 | Jours sans nouvel article avant de signaler une source muette. |
 | `FILTERING_MODEL` | `openrouter/deepseek/deepseek-v4-flash` | Modèle utilisé pour les phases 1 et 2. Préférer un petit modèle léger et rapide. Format `<provider>/<nom>` cf. §1. |
 | `SYNTHESIS_MODEL` | `openrouter/deepseek/deepseek-v4-pro` | Modèle utilisé pour la phase 3. Préférer un modèle plus capable pour le ton et le regroupement. Format `<provider>/<nom>` cf. §1. |
 
@@ -409,14 +477,38 @@ Trois prompts dans `prompt.py`. Bonnes pratiques :
 
 ## 6. Maintenance
 
+### Résultat d'un run
+
+Chaque run affiche `RESULTAT=… CAUSE=…` dans le log Actions et remplit la
+colonne `Résultat` de `logs/audit-summary.md`.
+
+| Résultat | Sens | Run GitHub | Flux |
+|---|---|---|---|
+| `publie` | Bulletin publié sans incident | vert | nouveau bulletin |
+| `degrade` | Bulletin publié malgré des échecs partiels (évaluations, dédup, synthèses) | vert | bulletin avec note en pied |
+| `rien_de_pertinent` | Articles évalués, aucun retenu | vert | inchangé |
+| `rien_de_nouveau` | Aucun nouvel article | vert | inchangé |
+| `echec` | Erreur fatale LLM, toutes les sources en erreur, plus de 50 % d'évaluations en échec, toutes les synthèses en échec ou erreur interne | **rouge** | alerte en tête |
+
+### Le flux affiche « ⚠ Veille en panne »
+
+Un run en échec a ouvert une panne. L'alerte donne la date de début et la
+cause ; le dernier bulletin réussi reste juste en dessous. Pendant la panne,
+`last_success.json` et `seen.json` n'avancent pas : les articles de la période
+seront traités au retour à la normale, sans perte.
+
+- Cause « crédits du fournisseur LLM épuisés » (402) : recharger les crédits.
+- Cause « clé API refusée » (401/403) : vérifier le secret GitHub.
+- Cause « modèle inconnu » (404) : corriger `FILTERING_MODEL`/`SYNTHESIS_MODEL`.
+
+Au premier run sans échec, l'alerte disparaît et `audit-errors.md` reçoit une
+ligne `reprise` avec la durée de la panne.
+
 ### Le digest ne se met pas à jour (alors que le run réussit)
 
-Comportement **attendu**, pas un bug : `output/digest.xml` n'est réécrit
-(`write_rss()`) que si au moins un article passe le scoring (`read_now`/
-`read_later`), survit à la dédup et obtient une synthèse. Si un run ne retient
-rien, `digest.py` sort tôt (`Rien de pertinent, on sort.`) et ne touche pas le
-flux — `seen.json`, `last_success.json` et les logs synthétiques sont committés
-(le commit `Update digest [skip ci]` apparaît quand même, d'où la confusion).
+Résultat `rien_de_pertinent` ou `rien_de_nouveau` : comportement attendu,
+le flux n'est réécrit que lorsqu'un bulletin est publié. Le commit
+`Update digest [skip ci]` apparaît quand même (état et journaux).
 
 Pour savoir *pourquoi* rien n'est retenu : télécharger l'artefact
 `audit-details-<run_id>` du run Actions ; il montre tous les articles avec
@@ -436,12 +528,11 @@ du cron : elle repart de `last_success.json`, avec 60 minutes de chevauchement.
 
 ### Un feed casse (erreur 404, timeout)
 
-Dans les logs Actions → dernier run → "Run digest", chercher :
-```
-! fetch error NOM_DU_FEED: ...
-```
-Corriger l'URL dans `sources.opml` ou commenter l'entrée le temps de
-trouver la nouvelle URL.
+Une source en erreur 5 runs de suite apparaît dans la section « Sources à
+vérifier » en pied de bulletin, et dans `logs/sources-health.md` avec la date
+du premier échec et la dernière erreur. Une source sans nouvel article depuis
+30 jours y apparaît comme « muette ». Corriger l'URL dans `sources.opml`, ou
+retirer l'entrée : une source retirée de l'OPML disparaît de l'état.
 
 ### Trop peu d'articles dans le digest
 
@@ -500,14 +591,16 @@ la dernière version stable de chaque action sur leur repo GitHub respectif.
 
 ### Détecter un volume anormal
 
-Surveiller `Articles frais détectés` et `Articles admis au scoring` dans le log
-Actions. Le second ne peut jamais dépasser 200, ni 50 pour une même source.
+Surveiller les colonnes `Détectés` et `Trouvés` de `audit-summary.md` (ou
+`Articles frais détectés` et `Articles admis au scoring` dans le log Actions). Le second ne peut jamais dépasser 200, ni 50 pour une même source.
 Un grand nombre d'articles écartés indique une source exceptionnellement
 volumique ; les plus récents restent prioritaires.
 
 ### Logs d'audit
 
-Trois fichiers Markdown sont produits à chaque run. `audit-summary.md` et
+Trois fichiers Markdown sont produits à chaque run, plus l'instantané
+`logs/sources-health.md`. Les motifs de clé API (`sk-…`, `Bearer …`) sont
+masqués avant toute écriture. `audit-summary.md` et
 `audit-errors.md` restent sous `logs/` avec une rétention glissante de 30 jours.
 `audit-details.md` est temporaire, ignoré par Git et publié comme artefact Actions
 avec une rétention de 30 jours.
@@ -521,12 +614,18 @@ Une ligne par run. À consulter en passant pour spotter une anomalie globale.
 | `Date UTC` | Timestamp du run (UTC, sans secondes) | `2026-06-19 18:01 UTC` |
 | `Filtrage` | Modèle LLM utilisé en phases 1 et 2 (slug abrégé) | `dsv4-flash`, `claude-haiku-4-5`, `gpt-5-mini` |
 | `Synthèse` | Modèle LLM utilisé en phase 3 (slug abrégé) | `dsv4-pro`, `claude-sonnet-4-6` |
-| `Trouvés` | Articles admis au scoring après les plafonds (hors `seen.json`) | 10-200 |
+| `Résultat` | Résultat du run (cf. « Résultat d'un run ») ; `—` pour les runs antérieurs au 2026-12-20 | `publie` |
+| `Détectés` | Nouveaux articles collectés (hors `seen.json` et attente) | 10-300 |
+| `Trouvés` | Articles admis à l'évaluation après les plafonds, attente comprise | 10-200 |
 | `RN` | Articles décidés `read_now` après dédup | 0-5 |
 | `RL` | Articles décidés `read_later` après dédup | 0-15 |
 | `Skim` | Articles décidés `skim` après dédup (retenus depuis 2026-06-22) | 0-15 |
-| `Arch` | Non retenu (decision = `archive`) | majorité |
+| `Arch` | Évalué mais non retenu (decision = `archive`), hors échecs | majorité |
 | `Dédup` | Articles rétrogradés par la phase 2 | 0-5 |
+| `Reportés` | Articles mis en attente sur ce run | 0 idéalement |
+| `Abandonnés` | Articles abandonnés (3 échecs ou 72 h de report) | 0 |
+| `Échecs` | Évaluations, déduplications et synthèses en échec | 0 |
+| `Sources KO` | Sources en erreur sur ce run | 0-3 |
 | `Err` | Erreurs survenues, cliquable → ouvre `audit-errors.md` | 0 idéalement |
 | `Retenue%` | `(RN + RL + Skim) / Trouvés` — taux de retenue | 20-40% |
 
@@ -542,7 +641,8 @@ Le fichier `audit-details.md` contenu dans l'artefact commence par une ligne
 décroissant. On trace tout volontairement : c'est le détail des articles
 rejetés qui permet de comprendre un run qui ne retient rien — sans ça, un run
 sans rétention produisait `_Aucun article score ≥ 3_` et masquait les
-scores/raisons (cf. §6 « Le digest ne se met pas à jour »).
+scores/raisons (cf. §6 « Le digest ne se met pas à jour »). Les articles
+reportés ou abandonnés suivent, avec `—` comme score et leur motif en raison.
 
 | Colonne | Sens |
 |---|---|
@@ -563,7 +663,7 @@ Un tableau plat. Une ligne par erreur survenue, toutes phases confondues.
 | Colonne | Sens |
 |---|---|
 | `Date UTC` | Timestamp où l'erreur s'est produite |
-| `Phase` | `state` (`last_success.json`), `fetch` (feed RSS), `scoring` (phase 1), `dedup` (phase 2), `synthese` (phase 3) |
+| `Phase` | `state` (fichiers d'état), `fetch` (feed RSS), `scoring` (phase 1), `dedup` (phase 2), `synthese` (phase 3), `budget`, `abandon`, `publication`, `interne`, `reprise` (informative) |
 | `Cible` | Nom du feed (`fetch`), titre+source de l'article (`scoring`), nom de catégorie OPML (`dedup`, `synthese`) |
 | `Erreur` | Message traduit lisible (ex: `content=None côté LLM`, `Rate limit fournisseur LLM atteint`, `JSON malformé`) |
 
@@ -572,7 +672,8 @@ correspondant sur GitHub Actions.
 
 #### Rétention et purge
 
-Les logs versionnés sont purgés en fin de run par `audit.log_run()`. Les
+Les logs versionnés sont purgés en fin de run par `audit.log_run()` : seules
+les lignes des 30 derniers jours sont gardées, l'historique reste dans Git. Les
 artefacts détaillés expirent automatiquement après 30 jours côté GitHub Actions.
 
 #### Cross-link
@@ -662,6 +763,21 @@ marquer un article spécifique comme "à relire", c'est moins pratique
 (alternative possible : mode hybride avec un item par article retenu +
 un item résumé).
 
+### Pourquoi un run en échec devient-il rouge et visible dans le flux ?
+
+Du 7 novembre au 20 décembre 2026, les crédits OpenRouter épuisés ont fait
+échouer chaque appel LLM (402) pendant que les runs restaient verts avec
+« 0 article retenu ». Les articles étaient marqués comme vus : ils ont été
+perdus. Désormais une erreur fatale arrête les appels dès le premier refus, le
+run GitHub échoue (notification e-mail de GitHub) et le flux lu dans Reeder
+affiche l'alerte : les deux canaux couvrent le cas où l'un n'est pas regardé.
+
+### Pourquoi `urllib` et pas `httpx` pour les flux ?
+
+Le téléchargement des flux passe par `urllib` avec l'en-tête de feedparser,
+pour vérifier le statut HTTP et borner le délai. `httpx` recevait un 403 de
+schneier.com là où `urllib` passe.
+
 ### Pourquoi MIT et repo public ?
 
 Le code n'a rien d'innovant (pipeline classique de curation), aucune logique
@@ -676,12 +792,8 @@ jamais dans le repo.
 
 ### Court terme
 
-- **Retry sur les appels LLM** : un blip réseau fait planter un article.
-  Ajouter `tenacity` ou une boucle `try/except` avec backoff exponentiel.
 - **Batch scoring** : les ~50 appels phase 1 séquentiels prennent ~30s.
   Les envoyer en parallèle (ou via une API Batch) réduirait la durée du run.
-- **Alertes sur feeds cassés** : log structuré des erreurs de fetch, envoi
-  d'une notification quand un feed échoue X fois de suite.
 - **Calibration du scoring sur données** : les logs d'audit (`logs/`) tracent
   désormais score + tag + raison de chaque article ; itérer sur les bandes de
   `SCORING_PROMPT` à partir de la distribution réelle des scores (cf. §6).
@@ -708,5 +820,3 @@ jamais dans le repo.
 - **Migration vers GitHub Actions native Pages** : remplacer
   `peaceiris/actions-gh-pages@v4` par les actions officielles
   `actions/upload-pages-artifact` + `actions/deploy-pages`.
-- **Mode multi-fournisseur** : abstraire le client LLM derrière une
-  interface commune pour permettre de mixer ou basculer entre fournisseurs.

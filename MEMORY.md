@@ -4,16 +4,27 @@
 > Se lit au début de chaque nouvelle conversation pour reprendre le contexte.
 > Se met à jour à la fin de chaque session productive.
 
-**Dernière mise à jour** : 2026-08-08
+**Dernière mise à jour** : 2026-12-20
 
 ---
 
 ## État actuel
 
 Pipeline de curation RSS → digest IA **opérationnel en production** depuis
-le 2026-04-19. Tourne 3x/jour via GitHub Actions, synthétise avec Claude
-Haiku (scoring) + Sonnet (synthèse), servi par GitHub Pages, consommé
-dans Reeder iOS.
+le 2026-04-19. Tourne 3x/jour via GitHub Actions, synthétise avec DeepSeek
+via OpenRouter (`deepseek-v4-flash` pour le filtrage, `deepseek-v4-pro` pour
+la synthèse), servi par GitHub Pages, consommé dans Reeder iOS.
+
+**2026-12-20** — Panne silencieuse du 7 novembre au 20 décembre : crédits
+OpenRouter épuisés (402), chaque appel LLM échouait mais les runs restaient
+verts avec « 0 article retenu ». Les articles étaient marqués comme vus et ont
+été perdus. Reprise avec Spec Kit : constitution (5 principes non négociables),
+spec de référence `specs/001-pipeline-veille/`, plan et tâches. Implémentation
+locale (non commitée au 2026-12-20) : erreurs LLM classées et budget d'appels,
+résultat de run (`publie`, `degrade`, `echec`…), alerte de panne dans le flux,
+articles en attente (`pending.json`), santé des sources, sécurité du contenu
+publié, journaux complétés. Avant la remise en production : recharger les
+crédits OpenRouter, puis pousser avec accord.
 
 **2026-08-08** — Les articles retenus affichent désormais dans le digest leur
 score initial (3 à 5) et la raison du filtrage. L'annexe est rendue par Python
@@ -58,12 +69,28 @@ documentait 3 déclencheurs mais le workflow n'en avait que 2.
   → permet de tester un changement de code immédiatement sans attendre
   le cron, sans re-générer un digest pour les modifs de doc seules
 
-### Modèles Claude
+### Modèles LLM
 
-- **2026-04-19** — Split Haiku (scoring) + Sonnet (synthèse) (vs tout-Sonnet)
-  → Haiku ~10x moins cher pour une tâche de classification simple,
-  économise ~65% sur la facture mensuelle
-- **2026-04-19** — Modèles retenus : `claude-haiku-4-5-20251001` et `claude-sonnet-4-6`
+- **2026-04-19** — Split modèle léger (scoring) + modèle capable (synthèse)
+  → le filtrage est une classification simple, ~10x moins chère sur un petit modèle
+- **2026-04-19** — Modèles initiaux : `claude-haiku-4-5-20251001` et `claude-sonnet-4-6`
+- **Avant 2026-11** — Passage à DeepSeek via OpenRouter :
+  `openrouter/deepseek/deepseek-v4-flash` et `openrouter/deepseek/deepseek-v4-pro`.
+  Le changement de modèle ne demande que la configuration (testé).
+
+### Fiabilité (spec 001, décisions du 2026-12-20)
+
+- Constitution : zéro infrastructure, indépendance du LLM, coût plafonné,
+  aucune panne silencieuse, aucun article perdu
+- Article au-delà des plafonds : reporté 72 h au plus, puis abandonné avec trace
+- Article en échec technique : abandonné après 3 échecs (FR-014a)
+- Alerte de panne : run GitHub en échec **et** item d'alerte dans le flux
+- Seuils : run en échec au-delà de 50 % d'évaluations en échec ; source
+  signalée après 5 échecs consécutifs ou 30 jours sans article (FR-026a) ;
+  appels LLM arrêtés au premier refus fatal
+- Flux téléchargés par `urllib` : `httpx` recevait un 403 de schneier.com
+- Publication de `.specify/`, `.claude/` et `specs/` dans le repo public :
+  décision reportée
 
 ### Stockage et état
 
@@ -98,7 +125,7 @@ documentait 3 déclencheurs mais le workflow n'en avait que 2.
 ## En cours
 
 **Enrichissement du contenu des articles** : les feeds RSS sont souvent
-tronqués par les éditeurs. La synthèse Sonnet est donc basée sur des
+tronqués par les éditeurs. La synthèse est donc basée sur des
 résumés courts, ce qui limite la qualité.
 
 Trois solutions envisagées, aucune encore implémentée :
@@ -129,15 +156,13 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 
 ### Court terme
 
-- Retry sur les appels API avec `tenacity` ou backoff exponentiel
-- Batch scoring via l'API Batch d'Anthropic (50% de réduction + parallélisme)
-- Alertes sur feeds cassés (log structuré + notification après N échecs)
+- Batch scoring (API Batch du fournisseur : réduction de coût + parallélisme)
 
 ### Moyen terme
 
 - Catégorie "Cyber FR" dédiée avec CERT-FR, ANSSI, CISA KEV +
   prompt de scoring spécialisé (criticité CVE, DICP)
-- Pré-filtre arXiv par mots-clés avant le scoring Haiku
+- Pré-filtre arXiv par mots-clés avant le scoring
   (réduire le volume entrant sur cette source très bruyante)
 - Déduplication cross-sources via clustering de titres
   (embeddings ou Jaccard sur tokens)
@@ -158,10 +183,10 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 - **Warning Node.js 20 deprecation** dans les logs Actions
   (échéance juin 2026, à corriger avant en mettant à jour les versions
   d'actions dans `digest.yml`)
-- **Feeds probablement cassés non identifiés** : certaines URLs de l'OPML
-  sont des patterns probables non vérifiés individuellement
-  (`/feed`, `/rss`) qui peuvent retourner 404. À identifier dans les logs
-  sur 1-2 semaines d'usage réel.
+- **Sources en erreur identifiées le 2026-12-20** (en erreur avant la
+  correction, mais invisibles) : Microsoft AI (boucle de redirection),
+  VentureBeat (429), AI News (403). The DFIR Report est muet depuis le
+  24 août 2026. Désormais signalées dans `logs/sources-health.md`.
 - **Message trompeur "To get started, purchase credits"** sur platform.claude.com
   peut s'afficher même avec un solde positif (UI incohérente côté Anthropic)
 
@@ -172,6 +197,9 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 - **2026-04-19 20:11 UTC** — Premier run réussi en production
   44 sources chargées, 20 articles frais, 3 retenus, digest.xml écrit,
   branche gh-pages créée
+- **2026-11-06** — Dernier digest publié avant la panne de crédits OpenRouter
+- **2026-11-07 → 2026-12-20** — Runs verts sans aucun article retenu (402
+  sur chaque appel) ; articles de la période perdus
 
 ---
 

@@ -8,13 +8,23 @@ Exemple de configuration dans digest.py :
     FILTERING_MODEL = "anthropic/claude-haiku-4-5-20251001"
     SYNTHESIS_MODEL = "openrouter/openai/gpt-5"
 
-L'interface est volontairement minimale : un seul point d'entrée
-`complete(model, prompt, max_tokens)` qui retourne le texte de la réponse.
-Si besoin de fonctionnalités plus avancées (streaming, tool use, vision…),
-étendre cette interface en gardant le routage par préfixe.
+Point d'entrée unique : `complete(model, prompt, max_tokens, budget=None)`.
+
+Gestion des erreurs (constitution III et IV, research R3) :
+- les SDK ne réessaient jamais seuls (`max_retries=0`) : toute tentative passe
+  par ce module et est comptée dans le budget du run ;
+- erreur **fatale** (crédits épuisés, clé refusée, modèle inconnu, configuration
+  invalide) → `LLMFatalError`, et le budget refuse ensuite tout nouvel appel ;
+- erreur **passagère** (429, 5xx, délai, réseau) → nouvelles tentatives bornées,
+  puis `LLMTransientError` ;
+- réponse **vide** → `LLMInvalidResponse`, sans nouvelle tentative.
 """
 
+from __future__ import annotations
+
 import os
+import time
+from typing import Callable
 
 from anthropic import Anthropic
 from openai import OpenAI
@@ -25,94 +35,232 @@ from openai import OpenAI
 # variation d'output à une modif de prompt (et non au hasard d'échantillonnage).
 # NB : déterminisme quasi-total mais pas garanti à 100 % — modèles MoE (routage
 # dépendant du batch serveur) et routage hardware côté OpenRouter peuvent laisser
-# un résiduel sur les cas-limites. Un seed fixe / l'épinglage du provider le
-# réduiraient encore.
+# un résiduel sur les cas-limites.
 TEMPERATURE = 0
 
-# Clients initialisés à la demande pour éviter de demander une clé qui n'est
-# pas utilisée si tu n'emploies qu'un seul fournisseur.
+# Valeurs par défaut, surchargées par configure() depuis digest.py.
+TIMEOUT_SECONDS = 60
+TRANSIENT_RETRIES = 2
+BACKOFF_SECONDS = (2, 8)
+
+PROVIDERS = ("anthropic/", "openrouter/")
+
+# Fonction d'attente injectable (les tests la remplacent pour ne pas dormir).
+_sleep: Callable[[float], None] = time.sleep
+
 _anthropic_client: Anthropic | None = None
 _openrouter_client: OpenAI | None = None
 
 
+# ---- Erreurs -----------------------------------------------------------------
+
+class LLMError(Exception):
+    """Échec d'un appel LLM. `cause` est un message lisible pour les journaux."""
+
+    def __init__(self, cause: str):
+        super().__init__(cause)
+        self.cause = cause
+
+
+class LLMFatalError(LLMError):
+    """Erreur qui condamne tous les appels suivants du run."""
+
+
+class LLMTransientError(LLMError):
+    """Erreur passagère persistante après les nouvelles tentatives autorisées."""
+
+
+class LLMInvalidResponse(LLMError):
+    """Réponse inexploitable (vide, JSON illisible, champ hors contrat)."""
+
+
+class LLMBudgetExhausted(LLMError):
+    """Le budget d'appels du run est épuisé."""
+
+
+# ---- Budget ------------------------------------------------------------------
+
+class LLMBudget:
+    """Compte toutes les tentatives d'un run et bloque après une erreur fatale.
+
+    Args:
+        max_calls: nombre maximal de premières tentatives (None = illimité).
+        max_retries: nombre maximal de nouvelles tentatives sur tout le run.
+    """
+
+    def __init__(self, max_calls: int | None = None, max_retries: int = 0):
+        self.max_calls = max_calls
+        self.max_retries = max_retries
+        self.calls = 0
+        self.retries = 0
+        self.fatal: LLMFatalError | None = None
+
+    @property
+    def attempts(self) -> int:
+        return self.calls + self.retries
+
+    def start_call(self) -> None:
+        if self.fatal is not None:
+            raise self.fatal
+        if self.max_calls is not None and self.calls >= self.max_calls:
+            raise LLMBudgetExhausted("budget d'appels LLM du run épuisé")
+        self.calls += 1
+
+    def can_retry(self) -> bool:
+        return self.fatal is None and self.retries < self.max_retries
+
+    def start_retry(self) -> None:
+        self.retries += 1
+
+
+def configure(*, timeout_seconds: float | None = None, transient_retries: int | None = None) -> None:
+    """Applique la configuration de digest.py. À appeler avant le premier appel."""
+    global TIMEOUT_SECONDS, TRANSIENT_RETRIES
+    if timeout_seconds is not None:
+        TIMEOUT_SECONDS = timeout_seconds
+    if transient_retries is not None:
+        TRANSIENT_RETRIES = transient_retries
+
+
+# ---- Classement des erreurs --------------------------------------------------
+
+def classify_error(exc: Exception) -> tuple[str, str]:
+    """Retourne (catégorie, cause lisible). Catégories : fatal, transient, other."""
+    status = getattr(exc, "status_code", None)
+    name = type(exc).__name__
+    if status == 402:
+        return "fatal", "crédits LLM épuisés"
+    if status in (401, 403):
+        return "fatal", "clé API LLM refusée"
+    if status == 404:
+        return "fatal", "modèle LLM inconnu ou indisponible"
+    if status in (408, 409, 429) or (isinstance(status, int) and status >= 500):
+        return "transient", f"erreur passagère du fournisseur LLM (HTTP {status})"
+    if "Timeout" in name:
+        return "transient", "délai dépassé côté fournisseur LLM"
+    if "Connection" in name:
+        return "transient", "erreur réseau vers le fournisseur LLM"
+    if isinstance(status, int):
+        return "other", f"requête refusée par le fournisseur LLM (HTTP {status})"
+    return "other", f"{name}: {str(exc)[:120]}"
+
+
+# ---- Fournisseurs ------------------------------------------------------------
+
 def _anthropic() -> Anthropic:
-    """Singleton Anthropic. Lit ANTHROPIC_API_KEY depuis l'environnement."""
     global _anthropic_client
     if _anthropic_client is None:
-        _anthropic_client = Anthropic()
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise LLMFatalError("ANTHROPIC_API_KEY non défini")
+        _anthropic_client = Anthropic(max_retries=0, timeout=TIMEOUT_SECONDS)
     return _anthropic_client
 
 
 def _openrouter() -> OpenAI:
-    """Singleton OpenRouter via SDK OpenAI. Lit OPENROUTER_API_KEY."""
     global _openrouter_client
     if _openrouter_client is None:
         api_key = os.environ.get("OPENROUTER_API_KEY")
         if not api_key:
-            raise RuntimeError(
-                "OPENROUTER_API_KEY non défini — requis pour les modèles préfixés "
-                "'openrouter/'."
-            )
+            raise LLMFatalError("OPENROUTER_API_KEY non défini")
         _openrouter_client = OpenAI(
             api_key=api_key,
             base_url="https://openrouter.ai/api/v1",
+            max_retries=0,
+            timeout=TIMEOUT_SECONDS,
         )
     return _openrouter_client
 
 
-def complete(model: str, prompt: str, max_tokens: int) -> str:
+def check_model(model: str) -> None:
+    """Lève LLMFatalError si le modèle ne porte pas un préfixe pris en charge."""
+    if not model.startswith(PROVIDERS):
+        raise LLMFatalError(
+            f"modèle '{model}' sans préfixe pris en charge ({', '.join(PROVIDERS)})"
+        )
+
+
+def call_provider(model: str, prompt: str, max_tokens: int) -> str:
+    """Un seul appel au fournisseur, sans nouvelle tentative. Renvoie le texte brut."""
+    check_model(model)
+    if model.startswith("anthropic/"):
+        resp = _anthropic().messages.create(
+            model=model.removeprefix("anthropic/"),
+            max_tokens=max_tokens,
+            temperature=TEMPERATURE,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        blocks = resp.content or []
+        return (getattr(blocks[0], "text", "") if blocks else "") or ""
+
+    # Côté OpenRouter, le `model` porte déjà son propre slug "<vendeur>/<nom>".
+    resp = _openrouter().chat.completions.create(
+        model=model.removeprefix("openrouter/"),
+        max_tokens=max_tokens,
+        temperature=TEMPERATURE,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    # `choices` peut être None/vide (réponse d'erreur ou de refus d'OpenRouter)
+    # et message.content peut être None : le caller reçoit "" → réponse invalide.
+    choices = resp.choices or []
+    if not choices:
+        return ""
+    return choices[0].message.content or ""
+
+
+# ---- Point d'entrée ----------------------------------------------------------
+
+def complete(
+    model: str,
+    prompt: str,
+    max_tokens: int,
+    budget: LLMBudget | None = None,
+    call: Callable[[str, str, int], str] | None = None,
+) -> str:
     """Appelle le LLM désigné par `model` et retourne le texte de la réponse.
 
     Args:
         model: nom au format "<provider>/<modèle>".
-            Exemples : "anthropic/claude-haiku-4-5-20251001",
-                       "openrouter/openai/gpt-5",
-                       "openrouter/google/gemini-2.5-flash".
         prompt: contenu utilisateur unique (un seul message role=user).
         max_tokens: cap sur la sortie du modèle.
-
-    Tous les appels utilisent `temperature=TEMPERATURE` (= 0, décodage glouton)
-    pour un scoring/filtrage reproductible — cf. note sur la constante TEMPERATURE.
-
-    Returns:
-        Le texte de la réponse, strippé.
+        budget: budget du run ; un budget illimité sans nouvelle tentative si absent.
+        call: fonction d'appel du fournisseur (injectée par les tests).
 
     Raises:
-        ValueError: si `model` ne porte pas de préfixe provider connu.
-        RuntimeError: si la clé API requise est absente.
+        LLMFatalError, LLMTransientError, LLMInvalidResponse, LLMBudgetExhausted, LLMError.
     """
-    if model.startswith("anthropic/"):
-        model_name = model.removeprefix("anthropic/")
-        resp = _anthropic().messages.create(
-            model=model_name,
-            max_tokens=max_tokens,
-            temperature=TEMPERATURE,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        return resp.content[0].text.strip()
+    budget = budget if budget is not None else LLMBudget()
+    call = call or call_provider
+    try:
+        check_model(model)
+    except LLMFatalError as e:
+        budget.fatal = e
+        raise
 
-    if model.startswith("openrouter/"):
-        # Côté OpenRouter, le `model` porte déjà son propre slug "<vendeur>/<nom>".
-        # Notre préfixe "openrouter/" est juste un routeur côté client : on le retire.
-        model_name = model.removeprefix("openrouter/")
-        resp = _openrouter().chat.completions.create(
-            model=model_name,
-            max_tokens=max_tokens,
-            temperature=TEMPERATURE,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        # `choices` peut être None/vide si OpenRouter renvoie une réponse d'erreur
-        # ou de refus (vu en prod : TypeError 'NoneType' object is not subscriptable).
-        # Et message.content peut être None (refus, reasoning_content caché, échec
-        # silencieux). Dans tous ces cas on renvoie "" — le caller traite déjà
-        # l'absence de JSON, ça évite de perdre le run sur un article.
-        choices = resp.choices or []
-        if not choices:
-            return ""
-        content = choices[0].message.content
-        return (content or "").strip()
+    budget.start_call()
+    attempt = 0
+    while True:
+        try:
+            text = call(model, prompt, max_tokens)
+        except LLMFatalError as e:
+            budget.fatal = e
+            raise
+        except LLMError:
+            raise
+        except Exception as exc:
+            kind, cause = classify_error(exc)
+            if kind == "fatal":
+                budget.fatal = LLMFatalError(cause)
+                raise budget.fatal from exc
+            if kind == "transient":
+                if attempt < TRANSIENT_RETRIES and budget.can_retry():
+                    _sleep(BACKOFF_SECONDS[min(attempt, len(BACKOFF_SECONDS) - 1)])
+                    budget.start_retry()
+                    attempt += 1
+                    continue
+                raise LLMTransientError(cause) from exc
+            raise LLMError(cause) from exc
 
-    raise ValueError(
-        f"Modèle '{model}' sans préfixe provider connu. "
-        f"Utiliser 'anthropic/...' ou 'openrouter/...'."
-    )
+        text = (text or "").strip()
+        if not text:
+            raise LLMInvalidResponse("réponse vide du LLM")
+        return text

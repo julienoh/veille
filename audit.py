@@ -32,6 +32,19 @@ RETENTION_DAYS = 30
 _errors: list[dict] = []
 
 
+_SECRET_PATTERNS = (
+    (re.compile(r"sk-[A-Za-z0-9_\-]{8,}"), "sk-***"),
+    (re.compile(r"Bearer\s+[A-Za-z0-9._\-+/=]+"), "Bearer ***"),
+)
+
+
+def mask_secrets(text: str) -> str:
+    """Masque les motifs de clé API avant toute écriture dans un journal (FR-032)."""
+    for pattern, replacement in _SECRET_PATTERNS:
+        text = pattern.sub(replacement, text)
+    return text
+
+
 def record_error(phase: str, target: str, exc: Exception) -> None:
     """Enregistre une erreur pour inclusion dans audit-errors.md à la fin du run.
 
@@ -44,7 +57,7 @@ def record_error(phase: str, target: str, exc: Exception) -> None:
         target: cible humainement parlante (nom de feed, titre+source, catégorie).
         exc: l'exception à logger.
     """
-    msg = _explain_error(exc)
+    msg = mask_secrets(_explain_error(exc))
     _errors.append({
         "ts": datetime.now(timezone.utc),
         "phase": phase,
@@ -54,10 +67,44 @@ def record_error(phase: str, target: str, exc: Exception) -> None:
     print(f"  ! [{phase}] {target}: {msg}", file=sys.stderr)
 
 
+def record_message(phase: str, target: str, message: str, *, info: bool = False) -> None:
+    """Consigne un message déjà lisible (sans exception) dans audit-errors.md.
+
+    Avec ``info=True`` (ex. reprise après panne), l'entrée n'est pas comptée
+    dans la colonne `Err` du résumé.
+    """
+    message = mask_secrets(message)
+    _errors.append({
+        "ts": datetime.now(timezone.utc),
+        "phase": phase,
+        "target": target,
+        "message": message,
+        "info": info,
+    })
+    marker = "i" if info else "!"
+    print(f"  {marker} [{phase}] {target}: {message}", file=sys.stderr)
+
+
+def record_info(phase: str, target: str, message: str) -> None:
+    """Consigne un événement informatif, non compté comme erreur."""
+    record_message(phase, target, message, info=True)
+
+
+def reset() -> None:
+    """Vide le collecteur (utilisé par les tests, un run = un process en production)."""
+    _errors.clear()
+
+
+def error_count() -> int:
+    """Nombre d'erreurs (hors événements informatifs) collectées pendant le run."""
+    return sum(1 for e in _errors if not e.get("info"))
+
+
 def log_run(
     run_ts: datetime,
     articles_scored: list[dict],
     metrics: dict,
+    other_articles: list[dict] | None = None,
 ) -> None:
     """Écrit les trois fichiers d'audit ; summary/errors gardent 30 jours.
 
@@ -66,11 +113,14 @@ def log_run(
         articles_scored: tous les articles passés en phase 1 avec leur dict de
             scoring (clés attendues : score_phase1, decision, tag, raison,
             title, source, link).
-        metrics: dict avec les clés trouves, read_now, read_later, archive,
-            doublons, filtering_model, synthesis_model.
+        metrics: dict avec les clés outcome, trouves, read_now, read_later, skim,
+            archive, doublons, sources_ko, reportes, abandonnes, echecs,
+            filtering_model, synthesis_model.
+        other_articles: articles reportés ou abandonnés sur ce run (clés status,
+            title, link, source, motif), ajoutés au détail.
     """
     LOG_DIR.mkdir(exist_ok=True)
-    _write_details(run_ts, articles_scored)
+    _write_details(run_ts, articles_scored, other_articles or [])
     _write_summary(run_ts, metrics)
     _write_errors(run_ts)
     _purge_old_runs(DETAILS_FILE, _details_block_pattern())
@@ -80,7 +130,7 @@ def log_run(
 
 # ---- Détails (log 1) --------------------------------------------------------
 
-def _write_details(run_ts: datetime, articles_scored: list[dict]) -> None:
+def _write_details(run_ts: datetime, articles_scored: list[dict], others: list[dict]) -> None:
     """Append un bloc `## Run …` avec TOUS les articles scorés en phase 1.
 
     Tri intra-run : par score_phase1 décroissant. Plafonds abrégés. La
@@ -97,10 +147,11 @@ def _write_details(run_ts: datetime, articles_scored: list[dict]) -> None:
     keepers.sort(key=lambda a: -a.get("score_phase1", 0))
 
     block = [f"\n## Run {_fmt_ts(run_ts)}\n"]
-    if not keepers:
+    if not keepers and not others:
         block.append("\n_Aucun article scoré sur ce run._\n")
     else:
-        block.append(f"\n{_score_distribution(keepers)}\n")
+        if keepers:
+            block.append(f"\n{_score_distribution(keepers)}\n")
         block.append(
             "\n| Sc | Décision | Tag | Titre | Source | Raison |\n"
             "|---:|---|---|---|---|---|\n"
@@ -116,6 +167,13 @@ def _write_details(run_ts: datetime, articles_scored: list[dict]) -> None:
                     src=_escape_md_cell(a.get("source", "")),
                     raison=_escape_md_cell(a.get("raison", "")),
                 )
+            )
+        # Articles reportés ou abandonnés : pas de score, le motif tient lieu de raison.
+        for a in others:
+            title_md = f"[{_escape_md_cell(a.get('title', ''))}]({a.get('link', '')})"
+            block.append(
+                f"| — | {a.get('status', '')} | — | {title_md} | "
+                f"{_escape_md_cell(a.get('source', ''))} | {_escape_md_cell(a.get('motif', ''))} |\n"
             )
     _append(DETAILS_FILE, "".join(block), header=_details_header())
 
@@ -159,7 +217,7 @@ def _write_summary(run_ts: datetime, metrics: dict) -> None:
     skim = metrics.get("skim", 0)
     archive = metrics.get("archive", 0)
     doublons = metrics.get("doublons", 0)
-    n_err = len(_errors)
+    n_err = error_count()
     # Retenue = part des articles qui entrent dans le digest (RN + RL + skim,
     # cf. ACCEPTED_DECISIONS). skim est retenu depuis 2026-06-22.
     retenue = f"{round(100 * (rn + rl + skim) / trouves)}%" if trouves else "—"
@@ -171,10 +229,26 @@ def _write_summary(run_ts: datetime, metrics: dict) -> None:
     filt = _abbreviate_model(metrics.get("filtering_model", ""))
     synth = _abbreviate_model(metrics.get("synthesis_model", ""))
 
-    line = (
-        f"| {_fmt_ts(run_ts)} | {filt} | {synth} | "
-        f"{trouves} | {rn} | {rl} | {skim} | {archive} | {doublons} | {err_cell} | {retenue} |\n"
-    )
+    values = {
+        "Date UTC": _fmt_ts(run_ts),
+        "Résultat": metrics.get("outcome") or "—",
+        "Filtrage": filt,
+        "Synthèse": synth,
+        "Détectés": metrics.get("detectes", "—"),
+        "Trouvés": trouves,
+        "RN": rn,
+        "RL": rl,
+        "Skim": skim,
+        "Arch": archive,
+        "Dédup": doublons,
+        "Reportés": metrics.get("reportes", 0),
+        "Abandonnés": metrics.get("abandonnes", 0),
+        "Échecs": metrics.get("echecs", 0),
+        "Sources KO": metrics.get("sources_ko", 0),
+        "Err": err_cell,
+        "Retenue%": retenue,
+    }
+    line = "| " + " | ".join(str(values[c]) for c in SUMMARY_COLUMNS) + " |\n"
 
     _append_summary_line(SUMMARY_FILE, line)
 
@@ -185,21 +259,63 @@ def _summary_header() -> str:
         "\n"
         "Rétention glissante 30 jours. Append en bas (le plus récent en bas).\n"
         "\n"
-        "- `Trouvés` : articles frais après filtrage URL/date.\n"
+        "- `Résultat` : publie, rien_de_nouveau, rien_de_pertinent, degrade ou echec.\n"
+        "- `Détectés` : nouveaux articles collectés (hors déjà vus et en attente).\n"
+        "- `Trouvés` : articles admis à l'évaluation après plafonds (nouveaux + en attente).\n"
         "- `RN` / `RL` / `Skim` : retenus en read_now / read_later / skim (entrent dans le digest).\n"
-        "- `Arch` : non retenu (decision = archive).\n"
+        "- `Arch` : évalué mais non retenu (decision = archive), hors échecs.\n"
         "- `Dédup` : articles rétrogradés par la phase 2.\n"
+        "- `Reportés` / `Abandonnés` : articles mis en attente / abandonnés sur ce run.\n"
+        "- `Échecs` : évaluations, déduplications et synthèses en échec.\n"
+        "- `Sources KO` : sources en erreur sur ce run (détail : sources-health.md).\n"
         "- `Err` : erreurs survenues (cliquable → audit-errors.md).\n"
         "- `Retenue%` : (RN + RL + Skim) / Trouvés.\n"
         "\n"
-        "| Date UTC | Filtrage | Synthèse | Trouvés | RN | RL | Skim | Arch | Dédup | Err | Retenue% |\n"
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|\n"
+        + SUMMARY_TABLE_HEADER
+        + "|---|---|---|---|" + "---:|" * (len(SUMMARY_COLUMNS) - 4) + "\n"
     )
 
 
+SUMMARY_COLUMNS = [
+    "Date UTC", "Résultat", "Filtrage", "Synthèse", "Détectés", "Trouvés", "RN", "RL", "Skim",
+    "Arch", "Dédup", "Reportés", "Abandonnés", "Échecs", "Sources KO", "Err", "Retenue%",
+]
+SUMMARY_TABLE_HEADER = "| " + " | ".join(SUMMARY_COLUMNS) + " |\n"
+
+
+def _split_row(line: str) -> list[str]:
+    """Découpe une ligne de tableau Markdown en cellules (respecte les `\\|`)."""
+    cells = re.split(r"(?<!\\)\|", line.strip())
+    return [c.strip() for c in cells[1:-1]]
+
+
+def _migrate_summary(filepath: Path) -> None:
+    """Réécrit le résumé avec l'en-tête courant si les colonnes ont changé.
+
+    Les anciennes lignes sont conservées ; les colonnes absentes reçoivent `—`.
+    """
+    if not filepath.exists():
+        return
+    lines = filepath.read_text(encoding="utf-8").splitlines()
+    header_idx = next((i for i, l in enumerate(lines) if l.startswith("| Date UTC |")), None)
+    if header_idx is None:
+        filepath.write_text(_summary_header(), encoding="utf-8")
+        return
+    old_columns = _split_row(lines[header_idx])
+    if old_columns == SUMMARY_COLUMNS:
+        return
+    rows = []
+    for line in lines[header_idx + 2:]:
+        if not re.match(r"^\| \d{4}-\d{2}-\d{2} ", line):
+            continue
+        values = dict(zip(old_columns, _split_row(line)))
+        rows.append("| " + " | ".join(values.get(c, "—") for c in SUMMARY_COLUMNS) + " |\n")
+    filepath.write_text(_summary_header() + "".join(rows), encoding="utf-8")
+
+
 def _summary_line_pattern() -> re.Pattern:
-    # Une ligne summary commence par "| 2026-06-19 18:01 |"
-    return re.compile(r"^\| (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) \|")
+    # Une ligne summary commence par "| 2026-06-19 18:01 UTC |".
+    return re.compile(r"^\| (\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?: UTC)? \|")
 
 
 def _append_summary_line(filepath: Path, line: str) -> None:
@@ -207,8 +323,38 @@ def _append_summary_line(filepath: Path, line: str) -> None:
     if not filepath.exists():
         filepath.write_text(_summary_header() + line, encoding="utf-8")
         return
+    _migrate_summary(filepath)
     with open(filepath, "a", encoding="utf-8") as f:
         f.write(line)
+
+
+# ---- Santé des sources ------------------------------------------------------
+
+SOURCES_HEALTH_FILE = LOG_DIR / "sources-health.md"
+
+
+def write_sources_health(rows: list[dict], run_ts: datetime) -> None:
+    """Régénère logs/sources-health.md : instantané des sources à vérifier."""
+    LOG_DIR.mkdir(exist_ok=True)
+    out = [
+        "# Santé des sources\n",
+        "\n",
+        f"Instantané du run {_fmt_ts(run_ts)}. Une source est **en erreur** après des échecs\n",
+        "consécutifs (seuil dans digest.py) et **muette** sans nouvel article depuis longtemps.\n",
+        "\n",
+    ]
+    if not rows:
+        out.append("_Aucune source à vérifier._\n")
+    else:
+        out.append("| Source | Catégorie | État | Depuis | Échecs | Détail |\n")
+        out.append("|---|---|---|---|---:|---|\n")
+        for r in rows:
+            out.append(
+                f"| [{_escape_md_cell(r['title'])}]({r['url']}) | {_escape_md_cell(r['category'])} | "
+                f"{r['status']} | {r.get('since') or '—'} | {r.get('failures', 0)} | "
+                f"{_escape_md_cell(r.get('detail') or '')} |\n"
+            )
+    SOURCES_HEALTH_FILE.write_text("".join(out), encoding="utf-8")
 
 
 # ---- Errors (log 3) ---------------------------------------------------------
@@ -238,7 +384,8 @@ def _errors_header() -> str:
         "\n"
         "Rétention glissante 30 jours. Append en bas. Aucune ligne pour un run\n"
         "donné == pipeline sain. Phases : `state`, `fetch` (feed RSS), `scoring` (phase 1),\n"
-        "`dedup` (phase 2), `synthese` (phase 3).\n"
+        "`dedup` (phase 2), `synthese` (phase 3), `run` (résultat du run), `interne`,\n"
+        "`publication`, `budget`, `abandon`. Les lignes `reprise` sont informatives.\n"
         "\n"
         "| Date UTC | Phase | Cible | Erreur |\n"
         "|---|---|---|---|\n"
@@ -246,7 +393,8 @@ def _errors_header() -> str:
 
 
 def _errors_line_pattern() -> re.Pattern:
-    return re.compile(r"^\| (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) \|")
+    # Une ligne errors commence par "| 2026-06-19 18:01 UTC |".
+    return re.compile(r"^\| (\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?: UTC)? \|")
 
 
 def _append_errors_lines(filepath: Path, content: str) -> None:

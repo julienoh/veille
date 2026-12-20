@@ -32,6 +32,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Borne la durée d'un run (constaté : ~9 min pour 200 évaluations).
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -48,7 +50,13 @@ jobs:
       - name: Run collection guardrail tests
         run: python -m unittest discover -s tests -v
 
+      # continue-on-error : un digest en échec (code de sortie 1) doit quand même
+      # committer l'alerte, l'état et les journaux, puis publier le flux. L'étape
+      # finale « Fail if digest failed » remet le job en échec pour que GitHub
+      # le signale (contracts/run-outcome.md).
       - name: Run digest
+        id: digest
+        continue-on-error: true
         env:
           # Au moins une clé suffit. Le client (llm_client.py) initialise
           # uniquement le provider effectivement utilisé par FILTERING_MODEL
@@ -70,8 +78,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/digest.xml seen.json last_success.json \
-            logs/audit-summary.md logs/audit-errors.md
+          # Certains fichiers n'existent qu'à partir d'un certain run : on
+          # n'ajoute que ceux présents (git add échoue sur un chemin absent).
+          for f in output/digest.xml seen.json last_success.json state.json \
+                   pending.json logs/audit-summary.md logs/audit-errors.md \
+                   logs/sources-health.md; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --staged --quiet; then
             echo "Rien à committer."
             exit 0
@@ -88,3 +101,9 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./output
           publish_branch: gh-pages
+
+      - name: Fail if digest failed
+        if: steps.digest.outcome == 'failure'
+        run: |
+          echo "::error title=Digest en échec::Voir la dernière ligne RESULTAT de l'étape Run digest et logs/audit-errors.md."
+          exit 1
