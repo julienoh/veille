@@ -65,6 +65,8 @@ documentait 3 déclencheurs mais le workflow n'en avait que 2.
   (la clé API est dans GitHub Secrets, jamais dans le repo)
 - **2026-04-19** — OPML comme source de vérité des sources (vs URLs hardcodées)
   → double usage : lisible par le pipeline ET importable dans Reeder
+- **2026-12-20** — `actions/upload-artifact` passée de v4 à v7 (Node.js 24)
+  → supprime le dernier avertissement de dépréciation Node.js 20 du workflow
 - **2026-04-25** — Déclencheur `push` ajouté à `digest.yml` avec `paths-ignore`
   sur `**.md` et `LICENSE`
   → permet de tester un changement de code immédiatement sans attendre
@@ -188,9 +190,6 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 
 ## Problèmes connus
 
-- **Warning Node.js 20 deprecation** : au 2026-12-20, seule
-  `actions/upload-artifact@v4` est concernée (exécutée de force sous
-  Node.js 24) ; passer à la version majeure suivante
 - **Sources en erreur identifiées le 2026-12-20** (en erreur avant la
   correction, mais invisibles) : Microsoft AI (boucle de redirection),
   VentureBeat (429), AI News (403 puis flux illisible). Google DeepMind a

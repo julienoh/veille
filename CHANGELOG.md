@@ -51,6 +51,10 @@ Remise en production le 2026-12-20 à 22:55 UTC (run vert, sans erreur LLM).
 - **Écritures atomiques** de tous les fichiers d'état ; fichier illisible
   journalisé au lieu d'être ignoré.
 
+### Changed — 2026-12-20
+- `actions/upload-artifact` passée de v4 à v7 (Node.js 24) : supprime
+  l'avertissement de dépréciation Node.js 20 des runs. Paramètres inchangés.
+
 ### Added — 2026-12-20
 - Outillage Spec Kit 1.5.1 (`.specify/`), constitution du projet
   (`.specify/memory/constitution.md`) et spec de référence

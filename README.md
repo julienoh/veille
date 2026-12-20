@@ -592,8 +592,8 @@ Node.js. Quand un warning apparaît dans les logs du type :
 
 Mettre à jour les `uses:` correspondants dans `digest.yml` en consultant
 la dernière version stable de chaque action sur leur repo GitHub respectif.
-Au 2026-12-20, seule `actions/upload-artifact@v4` déclenche encore
-l'avertissement Node.js 20.
+Depuis le 2026-12-20, toutes les actions du workflow tournent sous Node.js 24
+(`actions/upload-artifact` passée de v4 à v7).
 
 ### Pousser une modification du workflow
 
