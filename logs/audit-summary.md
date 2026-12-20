@@ -2,489 +2,69 @@
 
 Rétention glissante 30 jours. Append en bas (le plus récent en bas).
 
-- `Trouvés` : articles frais après filtrage URL/date.
+- `Résultat` : publie, rien_de_nouveau, rien_de_pertinent, degrade ou echec.
+- `Détectés` : nouveaux articles collectés (hors déjà vus et en attente).
+- `Trouvés` : articles admis à l'évaluation après plafonds (nouveaux + en attente).
 - `RN` / `RL` / `Skim` : retenus en read_now / read_later / skim (entrent dans le digest).
-- `Arch` : non retenu (decision = archive).
+- `Arch` : évalué mais non retenu (decision = archive), hors échecs.
 - `Dédup` : articles rétrogradés par la phase 2.
+- `Reportés` / `Abandonnés` : articles mis en attente / abandonnés sur ce run.
+- `Échecs` : évaluations, déduplications et synthèses en échec.
+- `Sources KO` : sources en erreur sur ce run (détail : sources-health.md).
 - `Err` : erreurs survenues (cliquable → audit-errors.md).
 - `Retenue%` : (RN + RL + Skim) / Trouvés.
 
-| Date UTC | Filtrage | Synthèse | Trouvés | RN | RL | Skim | Arch | Dédup | Err | Retenue% |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-06-19 20:20 UTC | dsv4-flash | dsv4-pro | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
-| 2026-06-20 09:20 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | — | 10 | 0 | 0 | 0% |
-| 2026-06-20 14:10 UTC | dsv4-flash | dsv4-pro | 9 | 0 | 0 | — | 9 | 0 | 0 | 0% |
-| 2026-06-20 19:41 UTC | dsv4-flash | dsv4-pro | 4 | 0 | 0 | — | 4 | 0 | 0 | 0% |
-| 2026-06-21 09:54 UTC | dsv4-flash | dsv4-pro | 12 | 0 | 0 | — | 12 | 0 | 0 | 0% |
-| 2026-06-21 14:17 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 0 | — | 6 | 0 | 0 | 0% |
-| 2026-06-21 19:46 UTC | dsv4-flash | dsv4-pro | 4 | 0 | 0 | — | 4 | 0 | 0 | 0% |
-| 2026-06-21 20:59 UTC | dsv4-flash | dsv4-pro | 1 | 0 | 0 | — | 1 | 0 | 0 | 0% |
-| 2026-06-21 21:07 UTC | dsv4-flash | dsv4-pro | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
-| 2026-06-22 08:09 UTC | dsv4-flash | dsv4-pro | 27 | 0 | 2 | — | 25 | 0 | [1](audit-errors.md) | 7% |
-| 2026-06-22 08:27 UTC | dsv4-flash | dsv4-pro | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
-| 2026-06-22 10:45 UTC | dsv4-flash | dsv4-pro | 20 | 0 | 2 | — | 18 | 0 | 0 | 10% |
-| 2026-06-22 13:26 UTC | dsv4-flash | dsv4-pro | 35 | 1 | 5 | — | 29 | 0 | 0 | 17% |
-| 2026-06-22 14:52 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0% |
-| 2026-06-22 15:58 UTC | dsv4-flash | dsv4-pro | 5 | 0 | 2 | 2 | 1 | 0 | 0 | 80% |
-| 2026-06-22 19:47 UTC | dsv4-flash | dsv4-pro | 36 | 5 | 11 | 7 | 13 | 0 | 0 | 64% |
-| 2026-06-22 20:10 UTC | dsv4-flash | dsv4-pro | 3 | 0 | 1 | 1 | 1 | 0 | 0 | 67% |
-| 2026-06-23 08:33 UTC | dsv4-flash | dsv4-pro | 1596 | 4 | 45 | 1453 | 94 | 1465 | [1](audit-errors.md) | 94% |
-| 2026-06-23 13:45 UTC | dsv4-flash | dsv4-pro | 60 | 3 | 8 | 12 | 37 | 1 | 0 | 38% |
-| 2026-06-23 19:11 UTC | dsv4-flash | dsv4-pro | 46 | 3 | 11 | 10 | 22 | 1 | 0 | 52% |
-| 2026-06-24 08:28 UTC | dsv4-flash | dsv4-pro | 520 | 2 | 16 | 442 | 60 | 426 | [1](audit-errors.md) | 88% |
-| 2026-06-24 13:26 UTC | dsv4-flash | dsv4-pro | 61 | 4 | 11 | 17 | 29 | 1 | 0 | 52% |
-| 2026-06-24 18:55 UTC | dsv4-flash | dsv4-pro | 47 | 4 | 7 | 8 | 28 | 3 | 0 | 40% |
-| 2026-06-25 08:28 UTC | dsv4-flash | dsv4-pro | 562 | 2 | 17 | 504 | 39 | 492 | [1](audit-errors.md) | 93% |
-| 2026-06-25 13:23 UTC | dsv4-flash | dsv4-pro | 70 | 0 | 11 | 13 | 46 | 0 | 0 | 34% |
-| 2026-06-25 19:08 UTC | dsv4-flash | dsv4-pro | 45 | 1 | 9 | 11 | 24 | 1 | [1](audit-errors.md) | 47% |
-| 2026-06-26 08:33 UTC | dsv4-flash | dsv4-pro | 535 | 1 | 35 | 438 | 61 | 436 | [6](audit-errors.md) | 89% |
-| 2026-06-26 13:15 UTC | dsv4-flash | dsv4-pro | 55 | 4 | 13 | 7 | 31 | 1 | 0 | 44% |
-| 2026-06-26 18:56 UTC | dsv4-flash | dsv4-pro | 56 | 3 | 14 | 15 | 24 | 1 | 0 | 57% |
-| 2026-06-27 07:53 UTC | dsv4-flash | dsv4-pro | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 6% |
-| 2026-06-27 12:12 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 1 | 0 | 5 | 0 | 0 | 17% |
-| 2026-06-27 18:11 UTC | dsv4-flash | dsv4-pro | 14 | 2 | 4 | 1 | 7 | 0 | 0 | 50% |
-| 2026-06-28 08:26 UTC | dsv4-flash | dsv4-pro | 16 | 0 | 1 | 1 | 14 | 0 | 0 | 12% |
-| 2026-06-28 12:19 UTC | dsv4-flash | dsv4-pro | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0% |
-| 2026-06-28 18:10 UTC | dsv4-flash | dsv4-pro | 10 | 1 | 1 | 0 | 8 | 0 | 0 | 20% |
-| 2026-06-29 09:54 UTC | dsv4-flash | dsv4-pro | 488 | 5 | 16 | 380 | 87 | 362 | [7](audit-errors.md) | 82% |
-| 2026-06-29 14:50 UTC | dsv4-flash | dsv4-pro | 42 | 3 | 5 | 14 | 20 | 0 | 0 | 52% |
-| 2026-06-29 19:07 UTC | dsv4-flash | dsv4-pro | 39 | 0 | 10 | 12 | 17 | 1 | [1](audit-errors.md) | 56% |
-| 2026-06-30 08:34 UTC | dsv4-flash | dsv4-pro | 580 | 2 | 18 | 498 | 62 | 483 | [5](audit-errors.md) | 89% |
-| 2026-06-30 13:11 UTC | dsv4-flash | dsv4-pro | 56 | 4 | 12 | 10 | 30 | 0 | 0 | 46% |
-| 2026-06-30 19:00 UTC | dsv4-flash | dsv4-pro | 67 | 3 | 9 | 17 | 38 | 0 | 0 | 43% |
-| 2026-07-01 08:52 UTC | dsv4-flash | dsv4-pro | 663 | 7 | 24 | 559 | 73 | 544 | [2](audit-errors.md) | 89% |
-| 2026-07-01 13:37 UTC | dsv4-flash | dsv4-pro | 60 | 1 | 12 | 11 | 36 | 2 | 0 | 40% |
-| 2026-07-01 19:02 UTC | dsv4-flash | dsv4-pro | 59 | 5 | 12 | 12 | 30 | 0 | 0 | 49% |
-| 2026-07-02 08:16 UTC | dsv4-flash | dsv4-pro | 522 | 5 | 18 | 450 | 49 | 438 | [4](audit-errors.md) | 91% |
-| 2026-07-02 13:02 UTC | dsv4-flash | dsv4-pro | 63 | 6 | 11 | 8 | 38 | 2 | 0 | 40% |
-| 2026-07-02 18:40 UTC | dsv4-flash | dsv4-pro | 37 | 2 | 7 | 10 | 18 | 0 | 0 | 51% |
-| 2026-07-03 08:15 UTC | dsv4-flash | dsv4-pro | 617 | 0 | 28 | 530 | 59 | 523 | [3](audit-errors.md) | 90% |
-| 2026-07-03 13:01 UTC | dsv4-flash | dsv4-pro | 60 | 2 | 10 | 7 | 41 | 1 | 0 | 32% |
-| 2026-07-03 18:17 UTC | dsv4-flash | dsv4-pro | 29 | 2 | 5 | 7 | 15 | 0 | 0 | 48% |
-| 2026-07-04 07:51 UTC | dsv4-flash | dsv4-pro | 17 | 0 | 0 | 1 | 16 | 0 | 0 | 6% |
-| 2026-07-04 12:11 UTC | dsv4-flash | dsv4-pro | 11 | 0 | 1 | 0 | 10 | 0 | 0 | 9% |
-| 2026-07-04 18:07 UTC | dsv4-flash | dsv4-pro | 13 | 1 | 2 | 1 | 9 | 0 | 0 | 31% |
-| 2026-07-05 08:06 UTC | dsv4-flash | dsv4-pro | 15 | 0 | 1 | 2 | 12 | 0 | 0 | 20% |
-| 2026-07-05 12:22 UTC | dsv4-flash | dsv4-pro | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0% |
-| 2026-07-05 18:10 UTC | dsv4-flash | dsv4-pro | 7 | 0 | 0 | 1 | 6 | 0 | 0 | 14% |
-| 2026-07-06 09:05 UTC | dsv4-flash | dsv4-pro | 63 | 0 | 9 | 9 | 45 | 0 | 0 | 29% |
-| 2026-07-06 14:31 UTC | dsv4-flash | dsv4-pro | 51 | 4 | 6 | 9 | 32 | 0 | [1](audit-errors.md) | 37% |
-| 2026-07-06 19:01 UTC | dsv4-flash | dsv4-pro | 51 | 4 | 4 | 9 | 34 | 0 | 0 | 33% |
-| 2026-07-07 08:29 UTC | dsv4-flash | dsv4-pro | 1461 | 8 | 50 | 1272 | 131 | 1291 | [15](audit-errors.md) | 91% |
-| 2026-07-07 13:23 UTC | dsv4-flash | dsv4-pro | 72 | 4 | 14 | 14 | 40 | 1 | 0 | 44% |
-| 2026-07-07 19:06 UTC | dsv4-flash | dsv4-pro | 57 | 5 | 16 | 9 | 27 | 1 | 0 | 53% |
-| 2026-07-08 07:34 UTC | dsv4-flash | dsv4-pro | 489 | 3 | 23 | 414 | 49 | 404 | [1](audit-errors.md) | 90% |
-| 2026-07-08 12:26 UTC | dsv4-flash | dsv4-pro | 60 | 4 | 12 | 13 | 31 | 1 | 0 | 48% |
-| 2026-07-08 18:23 UTC | dsv4-flash | dsv4-pro | 65 | 4 | 10 | 14 | 37 | 0 | 0 | 43% |
-| 2026-07-09 08:33 UTC | dsv4-flash | dsv4-pro | 511 | 3 | 15 | 437 | 56 | 418 | [1](audit-errors.md) | 89% |
-| 2026-07-09 13:52 UTC | dsv4-flash | dsv4-pro | 70 | 6 | 9 | 15 | 40 | 1 | [1](audit-errors.md) | 43% |
-| 2026-07-09 18:53 UTC | dsv4-flash | dsv4-pro | 54 | 0 | 10 | 14 | 30 | 2 | [1](audit-errors.md) | 44% |
-| 2026-07-10 08:28 UTC | dsv4-flash | dsv4-pro | 295 | 0 | 10 | 227 | 58 | 206 | [1](audit-errors.md) | 80% |
-| 2026-07-10 13:16 UTC | dsv4-flash | dsv4-pro | 46 | 2 | 13 | 9 | 22 | 1 | 0 | 52% |
-| 2026-07-10 18:25 UTC | dsv4-flash | dsv4-pro | 47 | 4 | 12 | 13 | 18 | 1 | [1](audit-errors.md) | 62% |
-| 2026-07-11 07:15 UTC | dsv4-flash | dsv4-pro | 165 | 0 | 7 | 133 | 25 | 121 | 0 | 85% |
-| 2026-07-11 11:57 UTC | dsv4-flash | dsv4-pro | 15 | 1 | 2 | 1 | 11 | 0 | 0 | 27% |
-| 2026-07-11 17:59 UTC | dsv4-flash | dsv4-pro | 12 | 0 | 1 | 0 | 11 | 0 | 0 | 8% |
-| 2026-07-12 07:32 UTC | dsv4-flash | dsv4-pro | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0% |
-| 2026-07-12 12:03 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 0 | 2 | 4 | 0 | 0 | 33% |
-| 2026-07-12 18:03 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 1 | 1 | 4 | 0 | 0 | 33% |
-| 2026-07-13 08:21 UTC | dsv4-flash | dsv4-pro | 359 | 1 | 12 | 317 | 29 | 304 | [1](audit-errors.md) | 92% |
-| 2026-07-13 13:27 UTC | dsv4-flash | dsv4-pro | 66 | 1 | 12 | 15 | 38 | 1 | 0 | 42% |
-| 2026-07-13 18:46 UTC | dsv4-flash | dsv4-pro | 35 | 2 | 11 | 7 | 15 | 0 | 0 | 57% |
-| 2026-07-14 07:15 UTC | dsv4-flash | dsv4-pro | 936 | 0 | 24 | 828 | 84 | 824 | [26](audit-errors.md) | 91% |
-| 2026-07-14 12:19 UTC | dsv4-flash | dsv4-pro | 31 | 3 | 9 | 5 | 14 | 1 | [1](audit-errors.md) | 55% |
-| 2026-07-14 18:10 UTC | dsv4-flash | dsv4-pro | 48 | 5 | 14 | 9 | 20 | 1 | 0 | 58% |
-| 2026-07-15 07:19 UTC | dsv4-flash | dsv4-pro | 248 | 3 | 6 | 205 | 34 | 184 | 0 | 86% |
-| 2026-07-15 12:20 UTC | dsv4-flash | dsv4-pro | 56 | 3 | 9 | 7 | 37 | 0 | [1](audit-errors.md) | 34% |
-| 2026-07-15 18:13 UTC | dsv4-flash | dsv4-pro | 59 | 5 | 17 | 9 | 28 | 1 | 0 | 53% |
-| 2026-07-16 07:27 UTC | dsv4-flash | dsv4-pro | 425 | 0 | 17 | 369 | 39 | 371 | 0 | 91% |
-| 2026-07-16 12:25 UTC | dsv4-flash | dsv4-pro | 84 | 4 | 17 | 11 | 52 | 2 | 0 | 38% |
-| 2026-07-16 18:11 UTC | dsv4-flash | dsv4-pro | 67 | 2 | 19 | 12 | 34 | 1 | 0 | 49% |
-| 2026-07-17 07:23 UTC | dsv4-flash | dsv4-pro | 242 | 3 | 6 | 206 | 27 | 187 | 0 | 89% |
-| 2026-07-17 12:15 UTC | dsv4-flash | dsv4-pro | 49 | 3 | 7 | 6 | 33 | 0 | [3](audit-errors.md) | 33% |
-| 2026-07-17 18:11 UTC | dsv4-flash | dsv4-pro | 49 | 2 | 13 | 8 | 26 | 1 | 0 | 47% |
-| 2026-07-18 07:02 UTC | dsv4-flash | dsv4-pro | 15 | 0 | 0 | 0 | 15 | 0 | 0 | 0% |
-| 2026-07-18 11:57 UTC | dsv4-flash | dsv4-pro | 14 | 0 | 1 | 1 | 12 | 0 | 0 | 14% |
-| 2026-07-18 18:00 UTC | dsv4-flash | dsv4-pro | 5 | 1 | 1 | 1 | 2 | 0 | 0 | 60% |
-| 2026-07-19 07:31 UTC | dsv4-flash | dsv4-pro | 12 | 0 | 2 | 1 | 9 | 0 | 0 | 25% |
-| 2026-07-19 12:02 UTC | dsv4-flash | dsv4-pro | 7 | 0 | 0 | 1 | 6 | 0 | 0 | 14% |
-| 2026-07-19 18:01 UTC | dsv4-flash | dsv4-pro | 9 | 2 | 2 | 0 | 5 | 0 | 0 | 44% |
-| 2026-07-20 08:12 UTC | dsv4-flash | dsv4-pro | 396 | 3 | 13 | 345 | 35 | 330 | [3](audit-errors.md) | 91% |
-| 2026-07-20 13:11 UTC | dsv4-flash | dsv4-pro | 61 | 6 | 10 | 15 | 30 | 0 | [1](audit-errors.md) | 51% |
-| 2026-07-20 18:58 UTC | dsv4-flash | dsv4-pro | 33 | 2 | 9 | 6 | 16 | 2 | 0 | 52% |
-| 2026-07-21 07:37 UTC | dsv4-flash | dsv4-pro | 960 | 2 | 31 | 877 | 50 | 880 | [2](audit-errors.md) | 95% |
-| 2026-07-21 12:27 UTC | dsv4-flash | dsv4-pro | 48 | 8 | 15 | 9 | 16 | 0 | 0 | 67% |
-| 2026-07-21 18:19 UTC | dsv4-flash | dsv4-pro | 49 | 7 | 9 | 9 | 24 | 4 | 0 | 51% |
-| 2026-07-22 07:37 UTC | dsv4-flash | dsv4-pro | 575 | 1 | 24 | 512 | 38 | 508 | [2](audit-errors.md) | 93% |
-| 2026-07-22 12:43 UTC | dsv4-flash | dsv4-pro | 45 | 3 | 6 | 9 | 27 | 2 | 0 | 40% |
-| 2026-07-22 18:14 UTC | dsv4-flash | dsv4-pro | 44 | 3 | 10 | 5 | 26 | 1 | 0 | 41% |
-| 2026-07-23 07:38 UTC | dsv4-flash | dsv4-pro | 279 | 1 | 8 | 240 | 30 | 224 | 0 | 89% |
-| 2026-07-23 12:43 UTC | dsv4-flash | dsv4-pro | 64 | 3 | 8 | 7 | 46 | 3 | [1](audit-errors.md) | 28% |
-| 2026-07-23 18:17 UTC | dsv4-flash | dsv4-pro | 53 | 5 | 13 | 8 | 27 | 1 | [1](audit-errors.md) | 49% |
-| 2026-07-24 07:36 UTC | dsv4-flash | dsv4-pro | 617 | 1 | 21 | 545 | 50 | 529 | [1](audit-errors.md) | 92% |
-| 2026-07-24 12:23 UTC | dsv4-flash | dsv4-pro | 52 | 4 | 8 | 11 | 29 | 0 | 0 | 44% |
-| 2026-07-24 18:23 UTC | dsv4-flash | dsv4-pro | 52 | 6 | 13 | 10 | 23 | 2 | 0 | 56% |
-| 2026-07-25 07:22 UTC | dsv4-flash | dsv4-pro | 18 | 0 | 0 | 0 | 18 | 0 | 0 | 0% |
-| 2026-07-25 12:05 UTC | dsv4-flash | dsv4-pro | 15 | 2 | 5 | 1 | 7 | 0 | 0 | 53% |
-| 2026-07-25 18:01 UTC | dsv4-flash | dsv4-pro | 13 | 1 | 2 | 1 | 9 | 0 | 0 | 31% |
-| 2026-07-26 07:40 UTC | dsv4-flash | dsv4-pro | 12 | 0 | 1 | 0 | 11 | 0 | 0 | 8% |
-| 2026-07-26 12:09 UTC | dsv4-flash | dsv4-pro | 8 | 0 | 1 | 3 | 4 | 0 | 0 | 50% |
-| 2026-07-26 18:05 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 3 | 1 | 2 | 0 | 0 | 67% |
-| 2026-07-27 08:38 UTC | dsv4-flash | dsv4-pro | 439 | 0 | 14 | 389 | 36 | 375 | [2](audit-errors.md) | 92% |
-| 2026-07-27 13:42 UTC | dsv4-flash | dsv4-pro | 40 | 3 | 10 | 8 | 19 | 1 | 0 | 52% |
-| 2026-07-27 18:27 UTC | dsv4-flash | dsv4-pro | 36 | 3 | 11 | 6 | 16 | 0 | 0 | 56% |
-| 2026-07-28 07:42 UTC | dsv4-flash | dsv4-pro | 492 | 3 | 14 | 446 | 29 | 428 | [1](audit-errors.md) | 94% |
-| 2026-07-28 12:57 UTC | dsv4-flash | dsv4-pro | 45 | 4 | 10 | 3 | 28 | 0 | 0 | 38% |
-| 2026-07-28 18:19 UTC | dsv4-flash | dsv4-pro | 40 | 5 | 3 | 12 | 20 | 0 | 0 | 50% |
-| 2026-07-29 07:48 UTC | dsv4-flash | dsv4-pro | 583 | 4 | 22 | 529 | 28 | 516 | [1](audit-errors.md) | 95% |
-| 2026-07-29 13:05 UTC | dsv4-flash | dsv4-pro | 63 | 5 | 13 | 10 | 35 | 2 | [1](audit-errors.md) | 44% |
-| 2026-07-29 18:11 UTC | dsv4-flash | dsv4-pro | 42 | 4 | 11 | 7 | 20 | 4 | 0 | 52% |
-| 2026-07-30 07:38 UTC | dsv4-flash | dsv4-pro | 491 | 3 | 19 | 434 | 35 | 425 | [1](audit-errors.md) | 93% |
-| 2026-07-30 12:49 UTC | dsv4-flash | dsv4-pro | 52 | 5 | 9 | 3 | 35 | 0 | 0 | 33% |
-| 2026-07-30 18:22 UTC | dsv4-flash | dsv4-pro | 61 | 5 | 15 | 13 | 28 | 4 | 0 | 54% |
-| 2026-07-31 07:55 UTC | dsv4-flash | dsv4-pro | 295 | 1 | 6 | 255 | 33 | 245 | 0 | 89% |
-| 2026-07-31 13:01 UTC | dsv4-flash | dsv4-pro | 45 | 4 | 7 | 6 | 28 | 2 | 0 | 38% |
-| 2026-07-31 18:24 UTC | dsv4-flash | dsv4-pro | 56 | 3 | 11 | 14 | 28 | 3 | 0 | 50% |
-| 2026-08-01 07:31 UTC | dsv4-flash | dsv4-pro | 18 | 2 | 1 | 0 | 15 | 0 | 0 | 17% |
-| 2026-08-01 12:05 UTC | dsv4-flash | dsv4-pro | 16 | 1 | 3 | 1 | 11 | 0 | 0 | 31% |
-| 2026-08-01 18:04 UTC | dsv4-flash | dsv4-pro | 7 | 2 | 0 | 0 | 5 | 0 | 0 | 29% |
-| 2026-08-02 07:35 UTC | dsv4-flash | dsv4-pro | 12 | 0 | 1 | 3 | 8 | 0 | 0 | 33% |
-| 2026-08-02 12:09 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0% |
-| 2026-08-02 18:04 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 0 | 1 | 5 | 0 | 0 | 17% |
-| 2026-08-03 08:35 UTC | dsv4-flash | dsv4-pro | 513 | 2 | 16 | 446 | 49 | 430 | [2](audit-errors.md) | 90% |
-| 2026-08-03 13:44 UTC | dsv4-flash | dsv4-pro | 37 | 3 | 8 | 6 | 20 | 0 | 0 | 46% |
-| 2026-08-03 18:53 UTC | dsv4-flash | dsv4-pro | 26 | 4 | 9 | 4 | 9 | 0 | 0 | 65% |
-| 2026-08-04 07:43 UTC | dsv4-flash | dsv4-pro | 1217 | 2 | 39 | 1134 | 42 | 1141 | 0 | 97% |
-| 2026-08-04 13:05 UTC | dsv4-flash | dsv4-pro | 60 | 4 | 11 | 9 | 36 | 2 | 0 | 40% |
-| 2026-08-04 18:42 UTC | dsv4-flash | dsv4-pro | 39 | 1 | 9 | 9 | 20 | 1 | 0 | 49% |
-| 2026-08-05 07:44 UTC | dsv4-flash | dsv4-pro | 302 | 3 | 6 | 266 | 27 | 248 | 0 | 91% |
-| 2026-08-05 12:59 UTC | dsv4-flash | dsv4-pro | 43 | 5 | 14 | 3 | 21 | 2 | 0 | 51% |
-| 2026-08-05 18:27 UTC | dsv4-flash | dsv4-pro | 43 | 6 | 12 | 6 | 19 | 0 | 0 | 56% |
-| 2026-08-06 07:44 UTC | dsv4-flash | dsv4-pro | 547 | 1 | 16 | 504 | 26 | 493 | [1](audit-errors.md) | 95% |
-| 2026-08-06 13:00 UTC | dsv4-flash | dsv4-pro | 52 | 5 | 13 | 10 | 24 | 3 | 0 | 54% |
-| 2026-08-07 06:12 UTC | dsv4-flash | dsv4-pro | 529 | 2 | 19 | 462 | 46 | 458 | [3](audit-errors.md) | 91% |
-| 2026-08-07 11:50 UTC | dsv4-flash | dsv4-pro | 45 | 5 | 7 | 7 | 26 | 0 | 0 | 42% |
-| 2026-08-07 17:53 UTC | dsv4-flash | dsv4-pro | 41 | 4 | 11 | 10 | 16 | 1 | 0 | 61% |
-| 2026-08-07 22:15 UTC | dsv4-flash | dsv4-pro | 15 | 2 | 4 | 3 | 6 | 0 | 0 | 60% |
-| 2026-08-07 22:19 UTC | dsv4-flash | dsv4-pro | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 100% |
-| 2026-08-08 05:47 UTC | dsv4-flash | dsv4-pro | 5 | 1 | 1 | 0 | 3 | 0 | 0 | 40% |
-| 2026-08-08 11:34 UTC | dsv4-flash | dsv4-pro | 17 | 2 | 3 | 2 | 10 | 0 | 0 | 41% |
-| 2026-08-08 17:37 UTC | dsv4-flash | dsv4-pro | 4 | 3 | 0 | 0 | 1 | 0 | 0 | 75% |
-| 2026-08-09 05:51 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 1 | 0 | 5 | 0 | 0 | 17% |
-| 2026-08-09 11:35 UTC | dsv4-flash | dsv4-pro | 6 | 0 | 0 | 1 | 5 | 0 | 0 | 17% |
-| 2026-08-09 17:37 UTC | dsv4-flash | dsv4-pro | 5 | 0 | 1 | 0 | 4 | 0 | 0 | 20% |
-| 2026-08-10 06:15 UTC | dsv4-flash | dsv4-pro | 114 | 0 | 4 | 95 | 15 | 75 | [4](audit-errors.md) | 87% |
-| 2026-08-10 11:53 UTC | dsv4-flash | dsv4-pro | 40 | 4 | 7 | 9 | 20 | 0 | 0 | 50% |
-| 2026-08-10 17:54 UTC | dsv4-flash | dsv4-pro | 79 | 7 | 19 | 12 | 41 | 5 | 0 | 48% |
-| 2026-08-11 05:57 UTC | dsv4-flash | dsv4-pro | 119 | 5 | 6 | 99 | 9 | 79 | 0 | 92% |
-| 2026-08-11 11:49 UTC | dsv4-flash | dsv4-pro | 41 | 4 | 6 | 10 | 21 | 1 | 0 | 49% |
-| 2026-08-11 18:00 UTC | dsv4-flash | dsv4-pro | 60 | 6 | 13 | 17 | 24 | 5 | 0 | 60% |
-| 2026-08-12 06:20 UTC | dsv4-flash | dsv4-pro | 138 | 9 | 8 | 101 | 20 | 84 | 0 | 86% |
-| 2026-08-12 11:53 UTC | dsv4-flash | dsv4-pro | 58 | 7 | 9 | 9 | 33 | 2 | 0 | 43% |
-| 2026-08-12 17:59 UTC | dsv4-flash | dsv4-pro | 61 | 3 | 8 | 16 | 34 | 1 | 0 | 44% |
-| 2026-08-13 06:21 UTC | dsv4-flash | dsv4-pro | 127 | 4 | 8 | 99 | 16 | 79 | 0 | 87% |
-| 2026-08-13 11:53 UTC | dsv4-flash | dsv4-pro | 47 | 2 | 11 | 6 | 28 | 0 | 0 | 40% |
-| 2026-08-13 18:00 UTC | dsv4-flash | dsv4-pro | 61 | 5 | 7 | 16 | 33 | 1 | 0 | 46% |
-| 2026-08-14 06:19 UTC | dsv4-flash | dsv4-pro | 131 | 5 | 9 | 96 | 21 | 77 | 0 | 84% |
-| 2026-08-14 11:50 UTC | dsv4-flash | dsv4-pro | 41 | 1 | 9 | 8 | 23 | 4 | 0 | 44% |
-| 2026-08-14 17:55 UTC | dsv4-flash | dsv4-pro | 48 | 5 | 5 | 15 | 23 | 6 | 0 | 52% |
-| 2026-08-15 05:31 UTC | dsv4-flash | dsv4-pro | 69 | 2 | 11 | 47 | 9 | 31 | 0 | 87% |
-| 2026-08-15 11:26 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | 1 | 9 | 0 | 0 | 10% |
-| 2026-08-15 17:26 UTC | dsv4-flash | dsv4-pro | 14 | 1 | 1 | 1 | 11 | 2 | 0 | 21% |
-| 2026-08-16 05:34 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | 1 | 9 | 0 | 0 | 10% |
-| 2026-08-16 11:26 UTC | dsv4-flash | dsv4-pro | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0% |
-| 2026-08-16 17:25 UTC | dsv4-flash | dsv4-pro | 7 | 0 | 3 | 0 | 4 | 0 | 0 | 43% |
-| 2026-08-17 05:40 UTC | dsv4-flash | dsv4-pro | 114 | 2 | 5 | 97 | 10 | 78 | 0 | 91% |
-| 2026-08-17 11:31 UTC | dsv4-flash | dsv4-pro | 45 | 5 | 7 | 10 | 23 | 1 | 0 | 49% |
-| 2026-08-17 17:33 UTC | dsv4-flash | dsv4-pro | 49 | 3 | 14 | 6 | 26 | 5 | 0 | 47% |
-| 2026-08-18 05:35 UTC | dsv4-flash | dsv4-pro | 128 | 5 | 16 | 89 | 18 | 73 | 0 | 86% |
-| 2026-08-18 11:31 UTC | dsv4-flash | dsv4-pro | 45 | 2 | 9 | 8 | 26 | 0 | 0 | 42% |
-| 2026-08-18 17:33 UTC | dsv4-flash | dsv4-pro | 49 | 6 | 11 | 7 | 25 | 5 | 0 | 49% |
-| 2026-08-19 05:36 UTC | dsv4-flash | dsv4-pro | 126 | 4 | 9 | 97 | 16 | 79 | 0 | 87% |
-| 2026-08-19 11:31 UTC | dsv4-flash | dsv4-pro | 40 | 3 | 11 | 7 | 19 | 2 | 0 | 52% |
-| 2026-08-19 17:32 UTC | dsv4-flash | dsv4-pro | 44 | 1 | 13 | 3 | 27 | 2 | 0 | 39% |
-| 2026-08-20 05:36 UTC | dsv4-flash | dsv4-pro | 139 | 3 | 8 | 103 | 25 | 75 | 0 | 82% |
-| 2026-08-20 11:33 UTC | dsv4-flash | dsv4-pro | 46 | 4 | 7 | 8 | 27 | 1 | 0 | 41% |
-| 2026-08-20 17:36 UTC | dsv4-flash | dsv4-pro | 59 | 6 | 15 | 14 | 24 | 3 | 0 | 59% |
-| 2026-08-21 05:38 UTC | dsv4-flash | dsv4-pro | 139 | 3 | 9 | 99 | 28 | 78 | 0 | 80% |
-| 2026-08-21 11:32 UTC | dsv4-flash | dsv4-pro | 45 | 4 | 11 | 5 | 25 | 1 | 0 | 44% |
-| 2026-08-21 17:35 UTC | dsv4-flash | dsv4-pro | 35 | 3 | 9 | 7 | 16 | 0 | 0 | 54% |
-| 2026-08-22 05:33 UTC | dsv4-flash | dsv4-pro | 24 | 1 | 6 | 5 | 12 | 0 | 0 | 50% |
-| 2026-08-22 11:26 UTC | dsv4-flash | dsv4-pro | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0% |
-| 2026-08-22 17:26 UTC | dsv4-flash | dsv4-pro | 14 | 1 | 5 | 0 | 8 | 0 | 0 | 43% |
-| 2026-08-23 05:35 UTC | dsv4-flash | dsv4-pro | 9 | 0 | 1 | 1 | 7 | 0 | 0 | 22% |
-| 2026-08-23 11:26 UTC | dsv4-flash | dsv4-pro | 4 | 0 | 0 | 1 | 3 | 0 | 0 | 25% |
-| 2026-08-23 17:26 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 1 | 1 | 8 | 0 | 0 | 20% |
-| 2026-08-24 05:43 UTC | dsv4-flash | dsv4-pro | 115 | 0 | 1 | 94 | 20 | 72 | 0 | 83% |
-| 2026-08-24 11:35 UTC | dsv4-flash | dsv4-pro | 44 | 2 | 4 | 6 | 32 | 1 | 0 | 27% |
-| 2026-08-24 17:36 UTC | dsv4-flash | dsv4-pro | 56 | 3 | 15 | 15 | 23 | 1 | 0 | 59% |
-| 2026-08-25 05:37 UTC | dsv4-flash | dsv4-pro | 122 | 3 | 7 | 98 | 14 | 75 | 0 | 89% |
-| 2026-08-25 11:34 UTC | dsv4-flash | dsv4-pro | 45 | 2 | 9 | 9 | 25 | 0 | 0 | 44% |
-| 2026-08-25 17:36 UTC | dsv4-flash | dsv4-pro | 59 | 4 | 13 | 9 | 33 | 2 | 0 | 44% |
-| 2026-08-26 05:40 UTC | dsv4-flash | dsv4-pro | 120 | 1 | 8 | 93 | 18 | 76 | 0 | 85% |
-| 2026-08-26 11:35 UTC | dsv4-flash | dsv4-pro | 52 | 2 | 10 | 9 | 31 | 1 | 0 | 40% |
-| 2026-08-26 19:09 UTC | dsv4-flash | dsv4-pro | 82 | 5 | 18 | 15 | 44 | 4 | 0 | 46% |
-| 2026-08-27 16:19 UTC | dsv4-flash | dsv4-pro | 200 | 7 | 23 | 79 | 91 | 41 | 0 | 54% |
-| 2026-08-28 01:24 UTC | dsv4-flash | dsv4-pro | 30 | 2 | 5 | 8 | 15 | 1 | 0 | 50% |
-| 2026-08-28 17:17 UTC | dsv4-flash | dsv4-pro | 200 | 6 | 20 | 106 | 68 | 75 | 0 | 66% |
-| 2026-08-29 11:33 UTC | dsv4-flash | dsv4-pro | 36 | 6 | 4 | 8 | 18 | 1 | 0 | 50% |
-| 2026-08-29 19:39 UTC | dsv4-flash | dsv4-pro | 17 | 2 | 0 | 6 | 9 | 0 | 0 | 47% |
-| 2026-08-30 10:25 UTC | dsv4-flash | dsv4-pro | 18 | 0 | 2 | 2 | 14 | 0 | 0 | 22% |
-| 2026-08-30 15:17 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 3 | 3 | 4 | 0 | 0 | 60% |
-| 2026-08-30 19:42 UTC | dsv4-flash | dsv4-pro | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 50% |
-| 2026-08-31 11:30 UTC | dsv4-flash | dsv4-pro | 164 | 3 | 11 | 106 | 44 | 82 | 0 | 73% |
-| 2026-08-31 21:51 UTC | dsv4-flash | dsv4-pro | 75 | 3 | 26 | 14 | 32 | 3 | [3](audit-errors.md) | 57% |
-| 2026-09-01 09:53 UTC | dsv4-flash | dsv4-pro | 154 | 3 | 3 | 103 | 45 | 77 | [4](audit-errors.md) | 71% |
-| 2026-09-01 15:26 UTC | dsv4-flash | dsv4-pro | 84 | 4 | 16 | 15 | 49 | 4 | 0 | 42% |
-| 2026-09-01 19:49 UTC | dsv4-flash | dsv4-pro | 33 | 2 | 9 | 9 | 13 | 1 | [1](audit-errors.md) | 61% |
-| 2026-09-02 09:25 UTC | dsv4-flash | dsv4-pro | 175 | 7 | 17 | 104 | 47 | 81 | 0 | 73% |
-| 2026-09-02 15:02 UTC | dsv4-flash | dsv4-pro | 52 | 6 | 15 | 7 | 24 | 0 | [1](audit-errors.md) | 54% |
-| 2026-09-02 19:40 UTC | dsv4-flash | dsv4-pro | 57 | 3 | 6 | 9 | 39 | 3 | [1](audit-errors.md) | 32% |
-| 2026-09-03 09:35 UTC | dsv4-flash | dsv4-pro | 175 | 4 | 15 | 109 | 47 | 80 | 0 | 73% |
-| 2026-09-03 14:56 UTC | dsv4-flash | dsv4-pro | 55 | 7 | 6 | 9 | 33 | 1 | 0 | 40% |
-| 2026-09-03 19:42 UTC | dsv4-flash | dsv4-pro | 49 | 4 | 5 | 16 | 24 | 3 | [3](audit-errors.md) | 51% |
-| 2026-09-04 09:27 UTC | dsv4-flash | dsv4-pro | 158 | 7 | 9 | 99 | 43 | 77 | [1](audit-errors.md) | 73% |
-| 2026-09-04 14:53 UTC | dsv4-flash | dsv4-pro | 62 | 8 | 15 | 9 | 30 | 0 | [8](audit-errors.md) | 52% |
-| 2026-09-04 19:22 UTC | dsv4-flash | dsv4-pro | 37 | 4 | 6 | 7 | 20 | 0 | 0 | 46% |
-| 2026-09-05 08:55 UTC | dsv4-flash | dsv4-pro | 81 | 2 | 4 | 49 | 26 | 29 | 0 | 68% |
-| 2026-09-05 13:48 UTC | dsv4-flash | dsv4-pro | 9 | 0 | 3 | 0 | 6 | 0 | [2](audit-errors.md) | 33% |
-| 2026-09-05 18:56 UTC | dsv4-flash | dsv4-pro | 9 | 2 | 2 | 1 | 4 | 0 | 0 | 56% |
-| 2026-09-06 09:15 UTC | dsv4-flash | dsv4-pro | 26 | 1 | 4 | 0 | 21 | 0 | 0 | 19% |
-| 2026-09-06 14:04 UTC | dsv4-flash | dsv4-pro | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 33% |
-| 2026-09-06 18:59 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 1 | 0 | 9 | 0 | 0 | 10% |
-| 2026-09-07 10:05 UTC | dsv4-flash | dsv4-pro | 169 | 3 | 13 | 101 | 52 | 79 | [2](audit-errors.md) | 69% |
-| 2026-09-07 16:21 UTC | dsv4-flash | dsv4-pro | 49 | 9 | 6 | 9 | 25 | 1 | [3](audit-errors.md) | 49% |
-| 2026-09-07 20:26 UTC | dsv4-flash | dsv4-pro | 15 | 1 | 2 | 2 | 10 | 0 | 0 | 33% |
-| 2026-09-08 09:29 UTC | dsv4-flash | dsv4-pro | 74 | 3 | 6 | 19 | 46 | 2 | 0 | 38% |
-| 2026-09-08 15:01 UTC | dsv4-flash | dsv4-pro | 62 | 7 | 11 | 16 | 28 | 2 | [5](audit-errors.md) | 55% |
-| 2026-09-08 19:48 UTC | dsv4-flash | dsv4-pro | 49 | 5 | 8 | 8 | 28 | 5 | [1](audit-errors.md) | 43% |
-| 2026-09-09 09:32 UTC | dsv4-flash | dsv4-pro | 176 | 10 | 12 | 109 | 45 | 85 | 0 | 74% |
-| 2026-09-09 15:04 UTC | dsv4-flash | dsv4-pro | 64 | 3 | 9 | 14 | 38 | 0 | [1](audit-errors.md) | 41% |
-| 2026-09-09 19:39 UTC | dsv4-flash | dsv4-pro | 45 | 4 | 5 | 8 | 28 | 2 | 0 | 38% |
-| 2026-09-10 09:32 UTC | dsv4-flash | dsv4-pro | 189 | 4 | 18 | 105 | 62 | 78 | [1](audit-errors.md) | 67% |
-| 2026-09-10 14:56 UTC | dsv4-flash | dsv4-pro | 63 | 7 | 12 | 8 | 36 | 0 | 0 | 43% |
-| 2026-09-10 19:30 UTC | dsv4-flash | dsv4-pro | 39 | 4 | 2 | 14 | 19 | 0 | 0 | 51% |
-| 2026-09-11 09:29 UTC | dsv4-flash | dsv4-pro | 178 | 7 | 20 | 100 | 51 | 75 | [3](audit-errors.md) | 71% |
-| 2026-09-11 14:56 UTC | dsv4-flash | dsv4-pro | 47 | 2 | 9 | 10 | 26 | 0 | [1](audit-errors.md) | 45% |
-| 2026-09-11 19:31 UTC | dsv4-flash | dsv4-pro | 38 | 6 | 13 | 7 | 12 | 2 | 0 | 68% |
-| 2026-09-12 09:09 UTC | dsv4-flash | dsv4-pro | 84 | 1 | 4 | 49 | 30 | 27 | 0 | 64% |
-| 2026-09-12 13:58 UTC | dsv4-flash | dsv4-pro | 6 | 1 | 1 | 2 | 2 | 0 | 0 | 67% |
-| 2026-09-12 19:06 UTC | dsv4-flash | dsv4-pro | 6 | 1 | 1 | 2 | 2 | 0 | 0 | 67% |
-| 2026-09-13 10:06 UTC | dsv4-flash | dsv4-pro | 21 | 1 | 0 | 2 | 18 | 0 | 0 | 14% |
-| 2026-09-13 14:53 UTC | dsv4-flash | dsv4-pro | 4 | 1 | 1 | 0 | 2 | 0 | 0 | 50% |
-| 2026-09-13 19:16 UTC | dsv4-flash | dsv4-pro | 3 | 0 | 0 | 1 | 2 | 0 | 0 | 33% |
-| 2026-09-14 10:30 UTC | dsv4-flash | dsv4-pro | 168 | 4 | 16 | 97 | 51 | 75 | [1](audit-errors.md) | 70% |
-| 2026-09-14 16:54 UTC | dsv4-flash | dsv4-pro | 59 | 4 | 15 | 9 | 31 | 1 | [2](audit-errors.md) | 47% |
-| 2026-09-14 20:51 UTC | dsv4-flash | dsv4-pro | 29 | 5 | 6 | 5 | 13 | 0 | 0 | 55% |
-| 2026-09-15 09:57 UTC | dsv4-flash | dsv4-pro | 179 | 4 | 18 | 106 | 51 | 80 | 0 | 72% |
-| 2026-09-15 15:30 UTC | dsv4-flash | dsv4-pro | 54 | 2 | 12 | 8 | 32 | 1 | 0 | 41% |
-| 2026-09-15 20:06 UTC | dsv4-flash | dsv4-pro | 37 | 1 | 9 | 10 | 17 | 1 | 0 | 54% |
-| 2026-09-16 09:48 UTC | dsv4-flash | dsv4-pro | 166 | 5 | 17 | 107 | 37 | 79 | 0 | 78% |
-| 2026-09-16 15:22 UTC | dsv4-flash | dsv4-pro | 61 | 4 | 9 | 16 | 32 | 1 | [1](audit-errors.md) | 48% |
-| 2026-09-16 19:58 UTC | dsv4-flash | dsv4-pro | 41 | 2 | 13 | 6 | 20 | 0 | 0 | 51% |
-| 2026-09-17 09:55 UTC | dsv4-flash | dsv4-pro | 174 | 2 | 12 | 103 | 57 | 78 | 0 | 67% |
-| 2026-09-17 15:29 UTC | dsv4-flash | dsv4-pro | 64 | 4 | 16 | 8 | 36 | 2 | 0 | 44% |
-| 2026-09-17 20:08 UTC | dsv4-flash | dsv4-pro | 28 | 1 | 10 | 4 | 13 | 1 | 0 | 54% |
-| 2026-09-18 09:33 UTC | dsv4-flash | dsv4-pro | 177 | 3 | 11 | 117 | 46 | 80 | [1](audit-errors.md) | 74% |
-| 2026-09-18 14:53 UTC | dsv4-flash | dsv4-pro | 62 | 4 | 14 | 13 | 31 | 2 | 0 | 50% |
-| 2026-09-18 19:29 UTC | dsv4-flash | dsv4-pro | 44 | 3 | 15 | 8 | 18 | 1 | [6](audit-errors.md) | 59% |
-| 2026-09-19 09:20 UTC | dsv4-flash | dsv4-pro | 37 | 4 | 4 | 11 | 18 | 0 | 0 | 51% |
-| 2026-09-19 14:17 UTC | dsv4-flash | dsv4-pro | 13 | 2 | 3 | 2 | 6 | 0 | 0 | 54% |
-| 2026-09-19 19:15 UTC | dsv4-flash | dsv4-pro | 11 | 1 | 2 | 1 | 7 | 1 | 0 | 36% |
-| 2026-09-20 09:42 UTC | dsv4-flash | dsv4-pro | 20 | 0 | 0 | 4 | 16 | 0 | 0 | 20% |
-| 2026-09-20 14:38 UTC | dsv4-flash | dsv4-pro | 9 | 0 | 3 | 2 | 4 | 0 | 0 | 56% |
-| 2026-09-20 19:19 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 0% |
-| 2026-09-21 10:34 UTC | dsv4-flash | dsv4-pro | 172 | 0 | 9 | 115 | 48 | 78 | 0 | 72% |
-| 2026-09-21 16:56 UTC | dsv4-flash | dsv4-pro | 83 | 5 | 20 | 16 | 42 | 1 | [1](audit-errors.md) | 49% |
-| 2026-09-21 20:57 UTC | dsv4-flash | dsv4-pro | 22 | 2 | 7 | 3 | 10 | 0 | 0 | 55% |
-| 2026-09-22 09:47 UTC | dsv4-flash | dsv4-pro | 160 | 4 | 13 | 102 | 41 | 79 | 0 | 74% |
-| 2026-09-22 15:28 UTC | dsv4-flash | dsv4-pro | 65 | 6 | 13 | 12 | 34 | 1 | 0 | 48% |
-| 2026-09-22 20:05 UTC | dsv4-flash | dsv4-pro | 45 | 9 | 8 | 6 | 22 | 4 | 0 | 51% |
-| 2026-09-23 09:51 UTC | dsv4-flash | dsv4-pro | 176 | 7 | 15 | 106 | 48 | 79 | 0 | 73% |
-| 2026-09-23 15:23 UTC | dsv4-flash | dsv4-pro | 84 | 6 | 11 | 17 | 50 | 2 | [1](audit-errors.md) | 40% |
-| 2026-09-23 20:08 UTC | dsv4-flash | dsv4-pro | 32 | 5 | 3 | 8 | 16 | 0 | 0 | 50% |
-| 2026-09-24 09:50 UTC | dsv4-flash | dsv4-pro | 174 | 3 | 16 | 99 | 56 | 79 | 0 | 68% |
-| 2026-09-24 15:46 UTC | dsv4-flash | dsv4-pro | 74 | 6 | 15 | 8 | 45 | 5 | 0 | 39% |
-| 2026-09-24 20:20 UTC | dsv4-flash | dsv4-pro | 41 | 1 | 10 | 5 | 25 | 0 | 0 | 39% |
-| 2026-09-25 10:06 UTC | dsv4-flash | dsv4-pro | 145 | 5 | 11 | 105 | 24 | 76 | 0 | 83% |
-| 2026-09-25 15:46 UTC | dsv4-flash | dsv4-pro | 61 | 2 | 9 | 8 | 42 | 0 | 0 | 31% |
-| 2026-09-25 20:21 UTC | dsv4-flash | dsv4-pro | 36 | 2 | 7 | 10 | 17 | 3 | 0 | 53% |
-| 2026-09-26 09:47 UTC | dsv4-flash | dsv4-pro | 81 | 2 | 3 | 49 | 27 | 29 | 0 | 67% |
-| 2026-09-26 14:56 UTC | dsv4-flash | dsv4-pro | 15 | 4 | 2 | 0 | 9 | 0 | 0 | 40% |
-| 2026-09-26 19:39 UTC | dsv4-flash | dsv4-pro | 6 | 1 | 3 | 1 | 1 | 0 | 0 | 83% |
-| 2026-09-27 10:28 UTC | dsv4-flash | dsv4-pro | 20 | 1 | 0 | 1 | 18 | 0 | 0 | 10% |
-| 2026-09-27 15:35 UTC | dsv4-flash | dsv4-pro | 3 | 0 | 2 | 1 | 0 | 0 | 0 | 100% |
-| 2026-09-27 20:00 UTC | dsv4-flash | dsv4-pro | 5 | 1 | 1 | 1 | 2 | 0 | 0 | 60% |
-| 2026-09-28 11:36 UTC | dsv4-flash | dsv4-pro | 182 | 4 | 14 | 109 | 55 | 82 | 0 | 70% |
-| 2026-09-28 22:29 UTC | dsv4-flash | dsv4-pro | 83 | 8 | 17 | 16 | 42 | 4 | 0 | 49% |
-| 2026-09-29 11:14 UTC | dsv4-flash | dsv4-pro | 167 | 4 | 15 | 114 | 34 | 82 | 0 | 80% |
-| 2026-09-29 21:19 UTC | dsv4-flash | dsv4-pro | 84 | 8 | 18 | 23 | 35 | 5 | 0 | 58% |
-| 2026-09-30 11:02 UTC | dsv4-flash | dsv4-pro | 198 | 8 | 13 | 112 | 65 | 80 | 0 | 67% |
-| 2026-09-30 21:21 UTC | dsv4-flash | dsv4-pro | 87 | 7 | 25 | 10 | 45 | 2 | 0 | 48% |
-| 2026-10-01 11:29 UTC | dsv4-flash | dsv4-pro | 199 | 7 | 14 | 106 | 72 | 87 | 0 | 64% |
-| 2026-10-01 21:43 UTC | dsv4-flash | dsv4-pro | 70 | 2 | 17 | 17 | 34 | 2 | 0 | 51% |
-| 2026-10-02 10:59 UTC | dsv4-flash | dsv4-pro | 144 | 2 | 13 | 107 | 22 | 79 | 0 | 85% |
-| 2026-10-02 16:35 UTC | dsv4-flash | dsv4-pro | 65 | 4 | 10 | 16 | 35 | 0 | 0 | 46% |
-| 2026-10-02 21:14 UTC | dsv4-flash | dsv4-pro | 25 | 6 | 2 | 4 | 13 | 1 | 0 | 48% |
-| 2026-10-03 10:19 UTC | dsv4-flash | dsv4-pro | 24 | 0 | 2 | 3 | 19 | 0 | 0 | 21% |
-| 2026-10-03 15:06 UTC | dsv4-flash | dsv4-pro | 11 | 1 | 1 | 2 | 7 | 0 | 0 | 36% |
-| 2026-10-03 19:44 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 3 | 0 | 7 | 0 | 0 | 30% |
-| 2026-10-04 11:02 UTC | dsv4-flash | dsv4-pro | 27 | 0 | 6 | 3 | 18 | 0 | 0 | 33% |
-| 2026-10-04 20:00 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 0% |
-| 2026-10-05 12:10 UTC | dsv4-flash | dsv4-pro | 177 | 5 | 18 | 117 | 37 | 87 | [1](audit-errors.md) | 79% |
-| 2026-10-05 23:05 UTC | dsv4-flash | dsv4-pro | 90 | 9 | 18 | 16 | 47 | 1 | 0 | 48% |
-| 2026-10-06 11:54 UTC | dsv4-flash | dsv4-pro | 198 | 4 | 18 | 108 | 68 | 78 | [2](audit-errors.md) | 66% |
-| 2026-10-06 21:32 UTC | dsv4-flash | dsv4-pro | 103 | 8 | 20 | 20 | 55 | 8 | 0 | 47% |
-| 2026-10-07 11:39 UTC | dsv4-flash | dsv4-pro | 172 | 1 | 13 | 118 | 40 | 80 | 0 | 77% |
-| 2026-10-07 21:53 UTC | dsv4-flash | dsv4-pro | 116 | 8 | 20 | 24 | 64 | 10 | [1](audit-errors.md) | 45% |
-| 2026-10-08 11:54 UTC | dsv4-flash | dsv4-pro | 186 | 4 | 17 | 112 | 53 | 81 | 0 | 72% |
-| 2026-10-08 21:57 UTC | dsv4-flash | dsv4-pro | 79 | 5 | 17 | 16 | 41 | 4 | 0 | 48% |
-| 2026-10-09 11:45 UTC | dsv4-flash | dsv4-pro | 163 | 4 | 13 | 104 | 42 | 82 | 0 | 74% |
-| 2026-10-09 21:33 UTC | dsv4-flash | dsv4-pro | 79 | 5 | 22 | 8 | 44 | 4 | 0 | 44% |
-| 2026-10-10 11:03 UTC | dsv4-flash | dsv4-pro | 71 | 1 | 3 | 41 | 26 | 28 | 0 | 63% |
-| 2026-10-10 20:32 UTC | dsv4-flash | dsv4-pro | 16 | 2 | 4 | 1 | 9 | 0 | 0 | 44% |
-| 2026-10-11 11:20 UTC | dsv4-flash | dsv4-pro | 18 | 1 | 2 | 2 | 13 | 0 | 0 | 28% |
-| 2026-10-11 20:52 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 1 | 2 | 7 | 0 | 0 | 30% |
-| 2026-10-12 12:58 UTC | dsv4-flash | dsv4-pro | 191 | 4 | 14 | 111 | 62 | 82 | 0 | 68% |
-| 2026-10-12 23:33 UTC | dsv4-flash | dsv4-pro | 59 | 8 | 13 | 8 | 30 | 3 | 0 | 49% |
-| 2026-10-13 12:34 UTC | dsv4-flash | dsv4-pro | 68 | 7 | 11 | 10 | 40 | 1 | 0 | 41% |
-| 2026-10-13 21:46 UTC | dsv4-flash | dsv4-pro | 96 | 5 | 19 | 16 | 56 | 8 | 0 | 42% |
-| 2026-10-14 10:01 UTC | dsv4-flash | dsv4-pro | 178 | 7 | 20 | 99 | 52 | 82 | 0 | 71% |
-| 2026-10-14 15:46 UTC | dsv4-flash | dsv4-pro | 67 | 9 | 13 | 9 | 36 | 4 | 0 | 46% |
-| 2026-10-14 20:32 UTC | dsv4-flash | dsv4-pro | 35 | 3 | 4 | 10 | 18 | 2 | 0 | 49% |
-| 2026-10-15 09:43 UTC | dsv4-flash | dsv4-pro | 175 | 6 | 12 | 105 | 52 | 80 | 0 | 70% |
-| 2026-10-15 15:33 UTC | dsv4-flash | dsv4-pro | 58 | 6 | 8 | 10 | 34 | 0 | 0 | 41% |
-| 2026-10-15 20:14 UTC | dsv4-flash | dsv4-pro | 32 | 1 | 10 | 6 | 15 | 2 | 0 | 53% |
-| 2026-10-16 09:36 UTC | dsv4-flash | dsv4-pro | 168 | 6 | 14 | 100 | 48 | 70 | [11](audit-errors.md) | 71% |
-| 2026-10-16 15:19 UTC | dsv4-flash | dsv4-pro | 54 | 5 | 9 | 10 | 30 | 0 | 0 | 44% |
-| 2026-10-16 19:51 UTC | dsv4-flash | dsv4-pro | 25 | 3 | 3 | 4 | 15 | 0 | 0 | 40% |
-| 2026-10-17 09:08 UTC | dsv4-flash | dsv4-pro | 69 | 4 | 5 | 50 | 10 | 28 | 0 | 86% |
-| 2026-10-17 14:08 UTC | dsv4-flash | dsv4-pro | 4 | 1 | 0 | 2 | 1 | 0 | 0 | 75% |
-| 2026-10-17 19:10 UTC | dsv4-flash | dsv4-pro | 7 | 2 | 0 | 1 | 4 | 0 | 0 | 43% |
-| 2026-10-18 09:25 UTC | dsv4-flash | dsv4-pro | 16 | 1 | 0 | 3 | 12 | 0 | 0 | 25% |
-| 2026-10-18 14:26 UTC | dsv4-flash | dsv4-pro | 4 | 0 | 0 | 1 | 3 | 0 | 0 | 25% |
-| 2026-10-18 19:21 UTC | dsv4-flash | dsv4-pro | 6 | 1 | 0 | 0 | 5 | 0 | 0 | 17% |
-| 2026-10-19 10:38 UTC | dsv4-flash | dsv4-pro | 108 | 1 | 16 | 59 | 32 | 30 | 0 | 70% |
-| 2026-10-19 17:23 UTC | dsv4-flash | dsv4-pro | 58 | 12 | 14 | 12 | 20 | 0 | 0 | 66% |
-| 2026-10-20 09:55 UTC | dsv4-flash | dsv4-pro | 197 | 8 | 25 | 110 | 54 | 81 | 0 | 73% |
-| 2026-10-20 15:36 UTC | dsv4-flash | dsv4-pro | 76 | 7 | 17 | 11 | 41 | 1 | [13](audit-errors.md) | 46% |
-| 2026-10-20 20:24 UTC | dsv4-flash | dsv4-pro | 38 | 4 | 8 | 12 | 14 | 2 | 0 | 63% |
-| 2026-10-21 09:58 UTC | dsv4-flash | dsv4-pro | 179 | 9 | 18 | 106 | 46 | 79 | [1](audit-errors.md) | 74% |
-| 2026-10-21 15:54 UTC | dsv4-flash | dsv4-pro | 112 | 10 | 26 | 22 | 54 | 18 | 0 | 52% |
-| 2026-10-21 20:29 UTC | dsv4-flash | dsv4-pro | 32 | 6 | 5 | 5 | 16 | 3 | 0 | 50% |
-| 2026-10-22 09:58 UTC | dsv4-flash | dsv4-pro | 198 | 9 | 17 | 124 | 48 | 80 | 0 | 76% |
-| 2026-10-22 15:50 UTC | dsv4-flash | dsv4-pro | 79 | 9 | 20 | 10 | 40 | 1 | [1](audit-errors.md) | 49% |
-| 2026-10-22 20:27 UTC | dsv4-flash | dsv4-pro | 54 | 10 | 8 | 18 | 18 | 3 | 0 | 67% |
-| 2026-10-23 09:53 UTC | dsv4-flash | dsv4-pro | 169 | 5 | 21 | 103 | 40 | 75 | 0 | 76% |
-| 2026-10-23 15:41 UTC | dsv4-flash | dsv4-pro | 43 | 9 | 8 | 5 | 21 | 5 | 0 | 51% |
-| 2026-10-23 20:16 UTC | dsv4-flash | dsv4-pro | 30 | 4 | 8 | 8 | 10 | 0 | 0 | 67% |
-| 2026-10-24 09:22 UTC | dsv4-flash | dsv4-pro | 13 | 1 | 3 | 3 | 6 | 1 | 0 | 54% |
-| 2026-10-24 14:23 UTC | dsv4-flash | dsv4-pro | 11 | 3 | 4 | 2 | 2 | 0 | 0 | 82% |
-| 2026-10-24 19:22 UTC | dsv4-flash | dsv4-pro | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0% |
-| 2026-10-25 09:41 UTC | dsv4-flash | dsv4-pro | 16 | 0 | 3 | 2 | 11 | 0 | 0 | 31% |
-| 2026-10-25 14:54 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 1 | 1 | 8 | 0 | 0 | 20% |
-| 2026-10-25 19:29 UTC | dsv4-flash | dsv4-pro | 5 | 1 | 2 | 2 | 0 | 0 | 0 | 100% |
-| 2026-10-26 10:55 UTC | dsv4-flash | dsv4-pro | 176 | 2 | 19 | 105 | 50 | 79 | 0 | 72% |
-| 2026-10-26 17:15 UTC | dsv4-flash | dsv4-pro | 59 | 3 | 13 | 7 | 36 | 3 | 0 | 39% |
-| 2026-10-27 10:19 UTC | dsv4-flash | dsv4-pro | 182 | 4 | 17 | 112 | 49 | 80 | 0 | 73% |
-| 2026-10-27 16:21 UTC | dsv4-flash | dsv4-pro | 63 | 7 | 13 | 14 | 29 | 0 | 0 | 54% |
-| 2026-10-27 21:10 UTC | dsv4-flash | dsv4-pro | 29 | 2 | 7 | 6 | 14 | 0 | 0 | 52% |
-| 2026-10-28 11:10 UTC | dsv4-flash | dsv4-pro | 198 | 5 | 24 | 110 | 59 | 79 | 0 | 70% |
-| 2026-10-28 21:34 UTC | dsv4-flash | dsv4-pro | 99 | 15 | 14 | 17 | 53 | 5 | 0 | 46% |
-| 2026-10-29 11:24 UTC | dsv4-flash | dsv4-pro | 125 | 6 | 14 | 62 | 43 | 32 | 0 | 66% |
-| 2026-10-29 21:42 UTC | dsv4-flash | dsv4-pro | 95 | 13 | 19 | 14 | 49 | 6 | 0 | 48% |
-| 2026-10-30 11:16 UTC | dsv4-flash | dsv4-pro | 182 | 9 | 18 | 105 | 50 | 84 | 0 | 73% |
-| 2026-10-30 21:25 UTC | dsv4-flash | dsv4-pro | 89 | 10 | 14 | 12 | 53 | 2 | 0 | 40% |
-| 2026-10-31 10:49 UTC | dsv4-flash | dsv4-pro | 81 | 2 | 5 | 51 | 23 | 28 | 0 | 72% |
-| 2026-10-31 16:00 UTC | dsv4-flash | dsv4-pro | 11 | 1 | 3 | 3 | 4 | 1 | 0 | 64% |
-| 2026-10-31 20:25 UTC | dsv4-flash | dsv4-pro | 3 | 1 | 0 | 0 | 2 | 0 | 0 | 33% |
-| 2026-11-01 11:45 UTC | dsv4-flash | dsv4-pro | 33 | 2 | 2 | 4 | 25 | 0 | 0 | 24% |
-| 2026-11-01 21:03 UTC | dsv4-flash | dsv4-pro | 14 | 1 | 1 | 1 | 11 | 0 | 0 | 21% |
-| 2026-11-02 13:18 UTC | dsv4-flash | dsv4-pro | 192 | 6 | 12 | 113 | 61 | 79 | 0 | 68% |
-| 2026-11-02 23:49 UTC | dsv4-flash | dsv4-pro | 72 | 1 | 21 | 10 | 40 | 3 | 0 | 44% |
-| 2026-11-03 12:42 UTC | dsv4-flash | dsv4-pro | 192 | 6 | 15 | 101 | 70 | 80 | 0 | 64% |
-| 2026-11-03 22:15 UTC | dsv4-flash | dsv4-pro | 80 | 5 | 17 | 18 | 40 | 4 | 0 | 50% |
-| 2026-11-04 12:52 UTC | dsv4-flash | dsv4-pro | 184 | 11 | 17 | 104 | 52 | 83 | 0 | 72% |
-| 2026-11-04 22:30 UTC | dsv4-flash | dsv4-pro | 92 | 12 | 13 | 18 | 49 | 3 | 0 | 47% |
-| 2026-11-05 13:00 UTC | dsv4-flash | dsv4-pro | 200 | 6 | 12 | 111 | 71 | 79 | 0 | 64% |
-| 2026-11-05 22:37 UTC | dsv4-flash | dsv4-pro | 87 | 7 | 13 | 18 | 49 | 2 | 0 | 44% |
-| 2026-11-06 12:49 UTC | dsv4-flash | dsv4-pro | 177 | 5 | 8 | 99 | 65 | 81 | [2](audit-errors.md) | 63% |
-| 2026-11-06 21:59 UTC | dsv4-flash | dsv4-pro | 81 | 8 | 20 | 15 | 38 | 3 | [5](audit-errors.md) | 53% |
-| 2026-11-07 11:37 UTC | dsv4-flash | dsv4-pro | 24 | 2 | 0 | 2 | 20 | 0 | [8](audit-errors.md) | 17% |
-| 2026-11-07 20:45 UTC | dsv4-flash | dsv4-pro | 12 | 0 | 0 | 0 | 12 | 0 | [12](audit-errors.md) | 0% |
-| 2026-11-08 11:49 UTC | dsv4-flash | dsv4-pro | 28 | 0 | 0 | 0 | 28 | 0 | [28](audit-errors.md) | 0% |
-| 2026-11-08 21:01 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | 0 | 10 | 0 | [10](audit-errors.md) | 0% |
-| 2026-11-09 13:44 UTC | dsv4-flash | dsv4-pro | 181 | 0 | 0 | 0 | 181 | 0 | [181](audit-errors.md) | 0% |
-| 2026-11-10 00:37 UTC | dsv4-flash | dsv4-pro | 98 | 0 | 0 | 0 | 98 | 0 | [98](audit-errors.md) | 0% |
-| 2026-11-10 13:23 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-10 22:14 UTC | dsv4-flash | dsv4-pro | 145 | 0 | 0 | 0 | 145 | 0 | [145](audit-errors.md) | 0% |
-| 2026-11-11 12:33 UTC | dsv4-flash | dsv4-pro | 170 | 0 | 0 | 0 | 170 | 0 | [170](audit-errors.md) | 0% |
-| 2026-11-11 23:23 UTC | dsv4-flash | dsv4-pro | 63 | 0 | 0 | 0 | 63 | 0 | [63](audit-errors.md) | 0% |
-| 2026-11-12 13:38 UTC | dsv4-flash | dsv4-pro | 139 | 0 | 0 | 0 | 139 | 0 | [139](audit-errors.md) | 0% |
-| 2026-11-12 22:39 UTC | dsv4-flash | dsv4-pro | 123 | 0 | 0 | 0 | 123 | 0 | [123](audit-errors.md) | 0% |
-| 2026-11-13 12:56 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-13 22:27 UTC | dsv4-flash | dsv4-pro | 87 | 0 | 0 | 0 | 87 | 0 | [87](audit-errors.md) | 0% |
-| 2026-11-14 12:00 UTC | dsv4-flash | dsv4-pro | 25 | 0 | 0 | 0 | 25 | 0 | [25](audit-errors.md) | 0% |
-| 2026-11-14 21:16 UTC | dsv4-flash | dsv4-pro | 17 | 0 | 0 | 0 | 17 | 0 | [17](audit-errors.md) | 0% |
-| 2026-11-15 12:37 UTC | dsv4-flash | dsv4-pro | 24 | 0 | 0 | 0 | 24 | 0 | [24](audit-errors.md) | 0% |
-| 2026-11-15 21:37 UTC | dsv4-flash | dsv4-pro | 18 | 0 | 0 | 0 | 18 | 0 | [18](audit-errors.md) | 0% |
-| 2026-11-16 13:28 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-17 00:42 UTC | dsv4-flash | dsv4-pro | 113 | 0 | 0 | 0 | 113 | 0 | [113](audit-errors.md) | 0% |
-| 2026-11-17 14:14 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-17 23:47 UTC | dsv4-flash | dsv4-pro | 107 | 0 | 0 | 0 | 107 | 0 | [107](audit-errors.md) | 0% |
-| 2026-11-18 13:45 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-18 23:19 UTC | dsv4-flash | dsv4-pro | 117 | 0 | 0 | 0 | 117 | 0 | [117](audit-errors.md) | 0% |
-| 2026-11-19 14:14 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-19 23:27 UTC | dsv4-flash | dsv4-pro | 105 | 0 | 0 | 0 | 105 | 0 | [105](audit-errors.md) | 0% |
-| 2026-11-20 13:55 UTC | dsv4-flash | dsv4-pro | 198 | 0 | 0 | 0 | 198 | 0 | [198](audit-errors.md) | 0% |
-| 2026-11-20 23:01 UTC | dsv4-flash | dsv4-pro | 79 | 0 | 0 | 0 | 79 | 0 | [79](audit-errors.md) | 0% |
-| 2026-11-21 13:19 UTC | dsv4-flash | dsv4-pro | 106 | 0 | 0 | 0 | 106 | 0 | [106](audit-errors.md) | 0% |
-| 2026-11-21 22:06 UTC | dsv4-flash | dsv4-pro | 23 | 0 | 0 | 0 | 23 | 0 | [23](audit-errors.md) | 0% |
-| 2026-11-22 13:11 UTC | dsv4-flash | dsv4-pro | 41 | 0 | 0 | 0 | 41 | 0 | [41](audit-errors.md) | 0% |
-| 2026-11-22 22:21 UTC | dsv4-flash | dsv4-pro | 21 | 0 | 0 | 0 | 21 | 0 | [21](audit-errors.md) | 0% |
-| 2026-11-23 15:49 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-24 03:13 UTC | dsv4-flash | dsv4-pro | 74 | 0 | 0 | 0 | 74 | 0 | [74](audit-errors.md) | 0% |
-| 2026-11-24 15:40 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-25 01:18 UTC | dsv4-flash | dsv4-pro | 78 | 0 | 0 | 0 | 78 | 0 | [78](audit-errors.md) | 0% |
-| 2026-11-25 15:24 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-11-26 00:53 UTC | dsv4-flash | dsv4-pro | 43 | 0 | 0 | 0 | 43 | 0 | [43](audit-errors.md) | 0% |
-| 2026-11-26 14:54 UTC | dsv4-flash | dsv4-pro | 195 | 0 | 0 | 0 | 195 | 0 | [195](audit-errors.md) | 0% |
-| 2026-11-27 00:58 UTC | dsv4-flash | dsv4-pro | 40 | 0 | 0 | 0 | 40 | 0 | [40](audit-errors.md) | 0% |
-| 2026-11-27 14:52 UTC | dsv4-flash | dsv4-pro | 164 | 0 | 0 | 0 | 164 | 0 | [164](audit-errors.md) | 0% |
-| 2026-11-28 00:25 UTC | dsv4-flash | dsv4-pro | 33 | 0 | 0 | 0 | 33 | 0 | [33](audit-errors.md) | 0% |
-| 2026-11-28 14:00 UTC | dsv4-flash | dsv4-pro | 39 | 0 | 0 | 0 | 39 | 0 | [39](audit-errors.md) | 0% |
-| 2026-11-28 22:43 UTC | dsv4-flash | dsv4-pro | 18 | 0 | 0 | 0 | 18 | 0 | [18](audit-errors.md) | 0% |
-| 2026-11-29 14:02 UTC | dsv4-flash | dsv4-pro | 37 | 0 | 0 | 0 | 37 | 0 | [37](audit-errors.md) | 0% |
-| 2026-11-29 23:01 UTC | dsv4-flash | dsv4-pro | 13 | 0 | 0 | 0 | 13 | 0 | [13](audit-errors.md) | 0% |
-| 2026-11-30 16:43 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-01 07:34 UTC | dsv4-flash | dsv4-pro | 122 | 0 | 0 | 0 | 122 | 0 | [122](audit-errors.md) | 0% |
-| 2026-12-02 08:40 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-03 13:13 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-04 09:07 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-04 19:40 UTC | dsv4-flash | dsv4-pro | 105 | 0 | 0 | 0 | 105 | 0 | [105](audit-errors.md) | 0% |
-| 2026-12-05 14:08 UTC | dsv4-flash | dsv4-pro | 41 | 0 | 0 | 0 | 41 | 0 | [41](audit-errors.md) | 0% |
-| 2026-12-05 22:59 UTC | dsv4-flash | dsv4-pro | 25 | 0 | 0 | 0 | 25 | 0 | [25](audit-errors.md) | 0% |
-| 2026-12-06 14:17 UTC | dsv4-flash | dsv4-pro | 28 | 0 | 0 | 0 | 28 | 0 | [28](audit-errors.md) | 0% |
-| 2026-12-06 23:10 UTC | dsv4-flash | dsv4-pro | 19 | 0 | 0 | 0 | 19 | 0 | [19](audit-errors.md) | 0% |
-| 2026-12-07 16:48 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-08 05:35 UTC | dsv4-flash | dsv4-pro | 98 | 0 | 0 | 0 | 98 | 0 | [98](audit-errors.md) | 0% |
-| 2026-12-08 22:17 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-09 18:46 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-10 20:43 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-11 21:50 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-12 20:32 UTC | dsv4-flash | dsv4-pro | 97 | 0 | 0 | 0 | 97 | 0 | [97](audit-errors.md) | 0% |
-| 2026-12-13 19:49 UTC | dsv4-flash | dsv4-pro | 34 | 0 | 0 | 0 | 34 | 0 | [34](audit-errors.md) | 0% |
-| 2026-12-14 22:13 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-16 00:59 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-16 15:53 UTC | dsv4-flash | dsv4-pro | 200 | 0 | 0 | 0 | 200 | 0 | [200](audit-errors.md) | 0% |
-| 2026-12-16 23:22 UTC | dsv4-flash | dsv4-pro | 58 | 0 | 0 | 0 | 58 | 0 | [58](audit-errors.md) | 0% |
-| 2026-12-17 11:32 UTC | dsv4-flash | dsv4-pro | 188 | 0 | 0 | 0 | 188 | 0 | [188](audit-errors.md) | 0% |
-| 2026-12-17 21:02 UTC | dsv4-flash | dsv4-pro | 126 | 0 | 0 | 0 | 126 | 0 | [126](audit-errors.md) | 0% |
-| 2026-12-18 11:04 UTC | dsv4-flash | dsv4-pro | 174 | 0 | 0 | 0 | 174 | 0 | [174](audit-errors.md) | 0% |
-| 2026-12-18 21:01 UTC | dsv4-flash | dsv4-pro | 76 | 0 | 0 | 0 | 76 | 0 | [76](audit-errors.md) | 0% |
-| 2026-12-19 10:35 UTC | dsv4-flash | dsv4-pro | 29 | 0 | 0 | 0 | 29 | 0 | [29](audit-errors.md) | 0% |
-| 2026-12-19 15:46 UTC | dsv4-flash | dsv4-pro | 10 | 0 | 0 | 0 | 10 | 0 | [10](audit-errors.md) | 0% |
-| 2026-12-19 20:10 UTC | dsv4-flash | dsv4-pro | 7 | 0 | 0 | 0 | 7 | 0 | [7](audit-errors.md) | 0% |
-| 2026-12-20 10:41 UTC | dsv4-flash | dsv4-pro | 13 | 0 | 0 | 0 | 13 | 0 | [13](audit-errors.md) | 0% |
-| 2026-12-20 16:01 UTC | dsv4-flash | dsv4-pro | 4 | 0 | 0 | 0 | 4 | 0 | [4](audit-errors.md) | 0% |
-| 2026-12-20 20:30 UTC | dsv4-flash | dsv4-pro | 7 | 0 | 0 | 0 | 7 | 0 | [7](audit-errors.md) | 0% |
+| Date UTC | Résultat | Filtrage | Synthèse | Détectés | Trouvés | RN | RL | Skim | Arch | Dédup | Reportés | Abandonnés | Échecs | Sources KO | Err | Retenue% |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-11-20 23:01 UTC | — | dsv4-flash | dsv4-pro | — | 79 | 0 | 0 | 0 | 79 | 0 | — | — | — | — | [79](audit-errors.md) | 0% |
+| 2026-11-21 13:19 UTC | — | dsv4-flash | dsv4-pro | — | 106 | 0 | 0 | 0 | 106 | 0 | — | — | — | — | [106](audit-errors.md) | 0% |
+| 2026-11-21 22:06 UTC | — | dsv4-flash | dsv4-pro | — | 23 | 0 | 0 | 0 | 23 | 0 | — | — | — | — | [23](audit-errors.md) | 0% |
+| 2026-11-22 13:11 UTC | — | dsv4-flash | dsv4-pro | — | 41 | 0 | 0 | 0 | 41 | 0 | — | — | — | — | [41](audit-errors.md) | 0% |
+| 2026-11-22 22:21 UTC | — | dsv4-flash | dsv4-pro | — | 21 | 0 | 0 | 0 | 21 | 0 | — | — | — | — | [21](audit-errors.md) | 0% |
+| 2026-11-23 15:49 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-11-24 03:13 UTC | — | dsv4-flash | dsv4-pro | — | 74 | 0 | 0 | 0 | 74 | 0 | — | — | — | — | [74](audit-errors.md) | 0% |
+| 2026-11-24 15:40 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-11-25 01:18 UTC | — | dsv4-flash | dsv4-pro | — | 78 | 0 | 0 | 0 | 78 | 0 | — | — | — | — | [78](audit-errors.md) | 0% |
+| 2026-11-25 15:24 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-11-26 00:53 UTC | — | dsv4-flash | dsv4-pro | — | 43 | 0 | 0 | 0 | 43 | 0 | — | — | — | — | [43](audit-errors.md) | 0% |
+| 2026-11-26 14:54 UTC | — | dsv4-flash | dsv4-pro | — | 195 | 0 | 0 | 0 | 195 | 0 | — | — | — | — | [195](audit-errors.md) | 0% |
+| 2026-11-27 00:58 UTC | — | dsv4-flash | dsv4-pro | — | 40 | 0 | 0 | 0 | 40 | 0 | — | — | — | — | [40](audit-errors.md) | 0% |
+| 2026-11-27 14:52 UTC | — | dsv4-flash | dsv4-pro | — | 164 | 0 | 0 | 0 | 164 | 0 | — | — | — | — | [164](audit-errors.md) | 0% |
+| 2026-11-28 00:25 UTC | — | dsv4-flash | dsv4-pro | — | 33 | 0 | 0 | 0 | 33 | 0 | — | — | — | — | [33](audit-errors.md) | 0% |
+| 2026-11-28 14:00 UTC | — | dsv4-flash | dsv4-pro | — | 39 | 0 | 0 | 0 | 39 | 0 | — | — | — | — | [39](audit-errors.md) | 0% |
+| 2026-11-28 22:43 UTC | — | dsv4-flash | dsv4-pro | — | 18 | 0 | 0 | 0 | 18 | 0 | — | — | — | — | [18](audit-errors.md) | 0% |
+| 2026-11-29 14:02 UTC | — | dsv4-flash | dsv4-pro | — | 37 | 0 | 0 | 0 | 37 | 0 | — | — | — | — | [37](audit-errors.md) | 0% |
+| 2026-11-29 23:01 UTC | — | dsv4-flash | dsv4-pro | — | 13 | 0 | 0 | 0 | 13 | 0 | — | — | — | — | [13](audit-errors.md) | 0% |
+| 2026-11-30 16:43 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-01 07:34 UTC | — | dsv4-flash | dsv4-pro | — | 122 | 0 | 0 | 0 | 122 | 0 | — | — | — | — | [122](audit-errors.md) | 0% |
+| 2026-12-02 08:40 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-03 13:13 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-04 09:07 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-04 19:40 UTC | — | dsv4-flash | dsv4-pro | — | 105 | 0 | 0 | 0 | 105 | 0 | — | — | — | — | [105](audit-errors.md) | 0% |
+| 2026-12-05 14:08 UTC | — | dsv4-flash | dsv4-pro | — | 41 | 0 | 0 | 0 | 41 | 0 | — | — | — | — | [41](audit-errors.md) | 0% |
+| 2026-12-05 22:59 UTC | — | dsv4-flash | dsv4-pro | — | 25 | 0 | 0 | 0 | 25 | 0 | — | — | — | — | [25](audit-errors.md) | 0% |
+| 2026-12-06 14:17 UTC | — | dsv4-flash | dsv4-pro | — | 28 | 0 | 0 | 0 | 28 | 0 | — | — | — | — | [28](audit-errors.md) | 0% |
+| 2026-12-06 23:10 UTC | — | dsv4-flash | dsv4-pro | — | 19 | 0 | 0 | 0 | 19 | 0 | — | — | — | — | [19](audit-errors.md) | 0% |
+| 2026-12-07 16:48 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-08 05:35 UTC | — | dsv4-flash | dsv4-pro | — | 98 | 0 | 0 | 0 | 98 | 0 | — | — | — | — | [98](audit-errors.md) | 0% |
+| 2026-12-08 22:17 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-09 18:46 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-10 20:43 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-11 21:50 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-12 20:32 UTC | — | dsv4-flash | dsv4-pro | — | 97 | 0 | 0 | 0 | 97 | 0 | — | — | — | — | [97](audit-errors.md) | 0% |
+| 2026-12-13 19:49 UTC | — | dsv4-flash | dsv4-pro | — | 34 | 0 | 0 | 0 | 34 | 0 | — | — | — | — | [34](audit-errors.md) | 0% |
+| 2026-12-14 22:13 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-16 00:59 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-16 15:53 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
+| 2026-12-16 23:22 UTC | — | dsv4-flash | dsv4-pro | — | 58 | 0 | 0 | 0 | 58 | 0 | — | — | — | — | [58](audit-errors.md) | 0% |
+| 2026-12-17 11:32 UTC | — | dsv4-flash | dsv4-pro | — | 188 | 0 | 0 | 0 | 188 | 0 | — | — | — | — | [188](audit-errors.md) | 0% |
+| 2026-12-17 21:02 UTC | — | dsv4-flash | dsv4-pro | — | 126 | 0 | 0 | 0 | 126 | 0 | — | — | — | — | [126](audit-errors.md) | 0% |
+| 2026-12-18 11:04 UTC | — | dsv4-flash | dsv4-pro | — | 174 | 0 | 0 | 0 | 174 | 0 | — | — | — | — | [174](audit-errors.md) | 0% |
+| 2026-12-18 21:01 UTC | — | dsv4-flash | dsv4-pro | — | 76 | 0 | 0 | 0 | 76 | 0 | — | — | — | — | [76](audit-errors.md) | 0% |
+| 2026-12-19 10:35 UTC | — | dsv4-flash | dsv4-pro | — | 29 | 0 | 0 | 0 | 29 | 0 | — | — | — | — | [29](audit-errors.md) | 0% |
+| 2026-12-19 15:46 UTC | — | dsv4-flash | dsv4-pro | — | 10 | 0 | 0 | 0 | 10 | 0 | — | — | — | — | [10](audit-errors.md) | 0% |
+| 2026-12-19 20:10 UTC | — | dsv4-flash | dsv4-pro | — | 7 | 0 | 0 | 0 | 7 | 0 | — | — | — | — | [7](audit-errors.md) | 0% |
+| 2026-12-20 10:41 UTC | — | dsv4-flash | dsv4-pro | — | 13 | 0 | 0 | 0 | 13 | 0 | — | — | — | — | [13](audit-errors.md) | 0% |
+| 2026-12-20 16:01 UTC | — | dsv4-flash | dsv4-pro | — | 4 | 0 | 0 | 0 | 4 | 0 | — | — | — | — | [4](audit-errors.md) | 0% |
+| 2026-12-20 20:30 UTC | — | dsv4-flash | dsv4-pro | — | 7 | 0 | 0 | 0 | 7 | 0 | — | — | — | — | [7](audit-errors.md) | 0% |
+| 2026-12-20 22:55 UTC | rien_de_pertinent | dsv4-flash | dsv4-pro | 3 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | [3](audit-errors.md) | 0% |
