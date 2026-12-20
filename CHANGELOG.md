@@ -13,11 +13,15 @@ Motif : du 7 novembre au 20 décembre 2026, les crédits OpenRouter épuisés on
 fait échouer chaque appel LLM (402). Les runs restaient verts avec « 0 article
 retenu », le flux restait figé au 6 novembre, et les articles, marqués comme
 vus, ont été perdus. Corrections spécifiées dans `specs/001-pipeline-veille/`.
+Remise en production le 2026-12-20 à 22:55 UTC (run vert, sans erreur LLM).
 
 - **Erreurs LLM classées** : fatale (402, 401/403, 404) → arrêt des appels au
   premier refus ; passagère (délai, 429, 5xx) → 2 nouvelles tentatives, 20 au
   plus par run ; réponse invalide → échec de l'article seul. Délai de 60 s par
   appel, budget d'appels par run.
+- **Budget épuisé pendant la déduplication** : les articles de la catégorie
+  sont gardés et le dépassement est journalisé (`budget`), au lieu de finir
+  le run en « erreur interne ».
 - **Résultat de run** : `publie`, `degrade`, `rien_de_pertinent`,
   `rien_de_nouveau` ou `echec`. Un run en échec fait échouer le run GitHub,
   sans empêcher le commit de l'état et des journaux.
@@ -39,13 +43,20 @@ vus, ont été perdus. Corrections spécifiées dans `specs/001-pipeline-veille/
 - **Journaux** : purge des 30 jours réparée (elle ne reconnaissait pas le
   suffixe « UTC » et ne purgeait rien) ; colonnes `Résultat`, `Détectés`,
   `Reportés`, `Abandonnés`, `Échecs`, `Sources KO` ; articles reportés et
-  abandonnés dans le détail ; clés API masquées.
+  abandonnés dans le détail ; clés API masquées dans les journaux comme dans
+  la cause d'erreur des sources, publiée dans `state.json`,
+  `logs/sources-health.md` et le pied de bulletin.
+- **Purge au premier run** : `logs/audit-summary.md` passe de 489 à 52 lignes
+  (30 derniers jours) ; l'historique reste dans Git.
 - **Écritures atomiques** de tous les fichiers d'état ; fichier illisible
   journalisé au lieu d'être ignoré.
 
 ### Added — 2026-12-20
-- Constitution du projet (`.specify/memory/constitution.md`) et spec de
-  référence `specs/001-pipeline-veille/` (spec, plan, tâches, contrats).
+- Outillage Spec Kit 1.5.1 (`.specify/`), constitution du projet
+  (`.specify/memory/constitution.md`) et spec de référence
+  `specs/001-pipeline-veille/` (spec, plan, tâches, contrats).
+- Commandes `/speckit-*` pour Claude Code (`.claude/skills/`) ;
+  `.claude/settings.local.json` exclu par `.gitignore`.
 - Modules `outcome.py`, `state.py`, `publish.py` ; suite de tests sans réseau
   ni LLM réel (`tests/fakes.py`).
 

@@ -177,9 +177,13 @@ provider OpenRouter (`provider.order`) réduiraient encore ce reliquat.
 
 ```
 veille/
+├── .claude/skills/           # Commandes /speckit-* pour Claude Code
 ├── .github/
 │   └── workflows/
 │       └── digest.yml        # Workflow GitHub Actions (cron + deploy)
+├── .specify/                 # Outillage Spec Kit et constitution du projet
+├── specs/
+│   └── 001-pipeline-veille/  # Spec de référence : exigences, plan, tâches, contrats
 ├── output/
 │   └── digest.xml            # Flux RSS généré, commité + servi par Pages
 ├── logs/
@@ -588,6 +592,29 @@ Node.js. Quand un warning apparaît dans les logs du type :
 
 Mettre à jour les `uses:` correspondants dans `digest.yml` en consultant
 la dernière version stable de chaque action sur leur repo GitHub respectif.
+Au 2026-12-20, seule `actions/upload-artifact@v4` déclenche encore
+l'avertissement Node.js 20.
+
+### Pousser une modification du workflow
+
+GitHub refuse un push qui modifie `.github/workflows/` si le jeton utilisé n'a
+pas la permission **Workflows**. Avec un jeton fine-grained (cas du GitHub CLI
+`gh`) : Settings → Developer settings → Fine-grained tokens → le jeton →
+Repository permissions → **Workflows : Read and write**. Tout push sur `main`
+qui touche autre chose que du Markdown déclenche un run du digest.
+
+### Faire évoluer ou auditer le projet (Spec Kit)
+
+Le comportement attendu est décrit dans `specs/001-pipeline-veille/`, sous la
+constitution (`.specify/memory/constitution.md`) : zéro infrastructure,
+indépendance du LLM, coût plafonné, aucune panne silencieuse, aucun article
+perdu. Avec Claude Code :
+
+- **Auditer** : `/speckit-converge` compare le code à la spec et ajoute les
+  écarts comme tâches dans `tasks.md` ; `/speckit-implement` les traite.
+  Répéter jusqu'à « Converged ».
+- **Nouvelle fonctionnalité** : `/speckit-specify` → `/speckit-plan` →
+  `/speckit-tasks` → `/speckit-implement` → `/speckit-converge`.
 
 ### Détecter un volume anormal
 

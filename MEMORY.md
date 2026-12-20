@@ -19,12 +19,13 @@ la synthèse), servi par GitHub Pages, consommé dans Reeder iOS.
 OpenRouter épuisés (402), chaque appel LLM échouait mais les runs restaient
 verts avec « 0 article retenu ». Les articles étaient marqués comme vus et ont
 été perdus. Reprise avec Spec Kit : constitution (5 principes non négociables),
-spec de référence `specs/001-pipeline-veille/`, plan et tâches. Implémentation
-locale (non commitée au 2026-12-20) : erreurs LLM classées et budget d'appels,
+spec de référence `specs/001-pipeline-veille/`, plan et tâches, trois passes
+de `/speckit-converge`. Poussé sur `main` (commits `7108bd7` et `6685d4f`) :
+erreurs LLM classées et budget d'appels,
 résultat de run (`publie`, `degrade`, `echec`…), alerte de panne dans le flux,
 articles en attente (`pending.json`), santé des sources, sécurité du contenu
-publié, journaux complétés. Avant la remise en production : recharger les
-crédits OpenRouter, puis pousser avec accord.
+publié, journaux complétés. Crédits OpenRouter rechargés ; remis en
+production le 2026-12-20 à 22:55 UTC (run vert).
 
 **2026-08-08** — Les articles retenus affichent désormais dans le digest leur
 score initial (3 à 5) et la raison du filtrage. L'annexe est rendue par Python
@@ -89,8 +90,10 @@ documentait 3 déclencheurs mais le workflow n'en avait que 2.
   signalée après 5 échecs consécutifs ou 30 jours sans article (FR-026a) ;
   appels LLM arrêtés au premier refus fatal
 - Flux téléchargés par `urllib` : `httpx` recevait un 403 de schneier.com
-- Publication de `.specify/`, `.claude/` et `specs/` dans le repo public :
-  décision reportée
+- **2026-12-20** — `.specify/`, `specs/` et `.claude/skills/` publiés dans le
+  repo public → sauvegarde de la spec, liens du README valides, audit
+  `/speckit-converge` possible depuis n'importe quelle machine ;
+  `.claude/settings.local.json` (autorisations locales) exclu par `.gitignore`
 
 ### Stockage et état
 
@@ -142,6 +145,11 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 
 ## Questions ouvertes
 
+- **Validation de la mise en production (T056)** : confirmer un `Retenue%`
+  non nul sur une journée complète de runs ; tester une fois la notification
+  GitHub d'un run en échec (scénario 6 du guide de validation : clé
+  volontairement invalide), ou au moins vérifier
+  Settings → Notifications → Actions
 - **Hostinger** : type exact du plan (shared vs VPS) ?
   Conditionne le choix entre wallabag.it et self-hosted
 - **Stratégie de fallback** : Wallabag → Jina → résumé feed, ou
@@ -180,13 +188,17 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 
 ## Problèmes connus
 
-- **Warning Node.js 20 deprecation** dans les logs Actions
-  (échéance juin 2026, à corriger avant en mettant à jour les versions
-  d'actions dans `digest.yml`)
+- **Warning Node.js 20 deprecation** : au 2026-12-20, seule
+  `actions/upload-artifact@v4` est concernée (exécutée de force sous
+  Node.js 24) ; passer à la version majeure suivante
 - **Sources en erreur identifiées le 2026-12-20** (en erreur avant la
   correction, mais invisibles) : Microsoft AI (boucle de redirection),
-  VentureBeat (429), AI News (403). The DFIR Report est muet depuis le
+  VentureBeat (429), AI News (403 puis flux illisible). Google DeepMind a
+  renvoyé une fois un flux illisible. The DFIR Report est muet depuis le
   24 août 2026. Désormais signalées dans `logs/sources-health.md`.
+- **Jeton du GitHub CLI** : fine-grained, expire le 2027-06-29 ; permission
+  Workflows (Read and write) ajoutée le 2026-12-20, nécessaire pour pousser
+  une modification de `digest.yml`
 - **Message trompeur "To get started, purchase credits"** sur platform.claude.com
   peut s'afficher même avec un solde positif (UI incohérente côté Anthropic)
 
@@ -200,6 +212,9 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 - **2026-11-06** — Dernier digest publié avant la panne de crédits OpenRouter
 - **2026-11-07 → 2026-12-20** — Runs verts sans aucun article retenu (402
   sur chaque appel) ; articles de la période perdus
+- **2026-12-20 22:55 UTC** — Premier run après la correction : vert,
+  `rien_de_pertinent`, 3 articles évalués sans erreur LLM, 3 sources en
+  erreur ; résumé d'audit purgé à 30 jours
 
 ---
 
@@ -208,6 +223,11 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 **À la fin d'une conversation productive** :
 > "Résume ce qu'on a fait dans cette conversation et propose les mises
 > à jour de MEMORY.md, CHANGELOG.md et README.md si nécessaire."
+
+**Faire évoluer le projet** : passer par Spec Kit (`/speckit-specify` →
+`plan` → `tasks` → `implement` → `converge`). `/speckit-converge` sert aussi
+d'audit périodique. Jamais de commit ni de push sans accord explicite : un
+push sur `main` déclenche un run de production.
 
 **Au début d'une nouvelle conversation** (si MCP GitHub activé) :
 Claude lit ce fichier en premier pour reprendre le contexte sans avoir
