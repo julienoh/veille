@@ -16,7 +16,6 @@ Rétention glissante 30 jours. Append en bas (le plus récent en bas).
 
 | Date UTC | Résultat | Filtrage | Synthèse | Détectés | Trouvés | RN | RL | Skim | Arch | Dédup | Reportés | Abandonnés | Échecs | Sources KO | Err | Retenue% |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-11-24 15:40 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
 | 2026-11-25 01:18 UTC | — | dsv4-flash | dsv4-pro | — | 78 | 0 | 0 | 0 | 78 | 0 | — | — | — | — | [78](audit-errors.md) | 0% |
 | 2026-11-25 15:24 UTC | — | dsv4-flash | dsv4-pro | — | 200 | 0 | 0 | 0 | 200 | 0 | — | — | — | — | [200](audit-errors.md) | 0% |
 | 2026-11-26 00:53 UTC | — | dsv4-flash | dsv4-pro | — | 43 | 0 | 0 | 0 | 43 | 0 | — | — | — | — | [43](audit-errors.md) | 0% |
@@ -69,3 +68,4 @@ Rétention glissante 30 jours. Append en bas (le plus récent en bas).
 | 2026-12-23 12:06 UTC | publie | dsv4-flash | dsv4-pro | 819 | 157 | 7 | 12 | 102 | 36 | 2 | 762 | 0 | 0 | 2 | [74](audit-errors.md) | 77% |
 | 2026-12-23 21:52 UTC | publie | dsv4-flash | dsv4-pro | 66 | 166 | 7 | 13 | 109 | 37 | 0 | 0 | 0 | 0 | 2 | [76](audit-errors.md) | 78% |
 | 2026-12-24 12:15 UTC | publie | dsv4-flash | dsv4-pro | 725 | 147 | 4 | 8 | 100 | 35 | 2 | 678 | 0 | 0 | 3 | [76](audit-errors.md) | 76% |
+| 2026-12-24 21:54 UTC | publie | dsv4-flash | dsv4-pro | 35 | 135 | 3 | 6 | 99 | 27 | 1 | 0 | 39 | 0 | 3 | [113](audit-errors.md) | 80% |
