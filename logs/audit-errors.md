@@ -6,201 +6,6 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 
 | Date UTC | Phase | Cible | Erreur |
 |---|---|---|---|
-| 2026-11-26 14:55 UTC | scoring | Personne ne le dit mais dès demain ce bracelet connecté Xiao (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ☕️ Temu promet des prix plus clairs et moins de pression à l (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | AI Test Case Generation for Production QA Pipelines (n8n Blog) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | RGPD : le registre allégé pour les entreprises de moins de 1 (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Jusqu’où vont-ils s’arrêter ? Amazon frappe fort avec la tab (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Lenovo en rajoute une couche : depuis hier, voici le PC port (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Le prix de l’iPhone 15 passe de 809 euros à 539 euros ce ven (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ☕️ L’ANSM rappelle que les chatbots IA ne remplacent pas le  (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Black Friday Samsung : le smartphone Galaxy S25 affiché à 59 (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | L'iPad est une valeur sûre à Noël : voici où le trouver à mo (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Derrière le succès de la nouvelle génération, les Airpods Pr (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Come for the Games, Stay for the Community With GeForce NOW (NVIDIA Blog) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Depuis ce matin très tôt : des milliers de Français ouvrent  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Liquidation de stock sur le Samsung Galaxy S26 Ultra : son p (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | La CIA, puissante agence américaine du renseignement, a été  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | La communauté tech n'en revient pas : l'iPhone 18 Pro est à  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Cyberattaque : la FIFA confirme le vol de données personnell (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Pixmania liquide les stocks de PS5 avec la sortie de GTA VI, (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Compte Facebook désactivé: il existe une procédure pour le r (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | C'est le smartphone incassable que des centaines de personne (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Déstocké par palettes, cet aspirateur-robot se vend sans scr (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Programmer des messages sur WhatsApp est enfin possible (Siècle Digital) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Palo Alto confirms Fragnesia exploitation against firewalls  (CSO Online) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Non vous ne rêvez pas, ce Samsung Galaxy S25 reconditionné p (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | A combien s’élève la fortune d’Elon Musk ? (Siècle Digital) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | L’Union européenne prépare un fonds souverain de 50 milliard (Siècle Digital) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Google AI Overviews ne serait pas le principal responsable d (Siècle Digital) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | RGPD, une importante simplification administrative se profil (Siècle Digital) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Pour le patron d’Anthropic, l’IA ne doit jamais prendre le d (Siècle Digital) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Derrière le succès du Redmi Note 17 Pro Max, ce Redmi Note 1 (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | 1Password victime d'une fuite de données: ce que l'on sait d (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Pourquoi personne n'en parle ? Ce smartphone indestructible  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Korben lève 10 millions d’euros pour devenir le «cerveau» eu (Maddyness) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Pourquoi continuer à alimenter votre Livret A quand cette ba (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Epargne 2026 : près de 10 millions de clients préfèrent touc (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | SYS010 malware abuses browser management to spy on Gmail, Ou (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Que prépare Microsoft pour sa prochaine Xbox ? (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | BNP PARIBAS prend le contrôle de MŪCHO, née au sein du start (Frenchweb) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Contraint par l'Europe, Apple doit ouvrir ses iPhone aux con (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Introducing the llama.cpp benchmark dashboard for AMD Ryzen  (Hugging Face Blog) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Black Friday : DAZN vous offre un week-end de foot européen  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Black Friday Nordnet : profitez d’une connexion Internet eff (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Choose France : les data centers au cœur des investissements (Le Monde Informatique — IA) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Numéro 1 des ventes pendant le Black Friday 2026 : le prix d (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Le smartphone pliable Samsung Galaxy Z Fold8 voit son prix c (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Adieu le livret A ? Depuis quelques jours, voici le placemen (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Xbox a 25 ans : des hauts, des bas, des idées et des ratés (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Les Français face aux sciences et technologies : l’IA crista (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Most Wanted: The Phishing Kits and Techniques Getting Past S (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | 1Password Hacked, Customer Data and Source Code Stolen in Gi (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Le gouvernement monte au créneau pour défendre le CIR (Maddyness) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Meta Refused to Share Muse for Testing, UK Financial Watchdo (Wired — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | 1Password victime d'une intrusion via GitHub (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Artex et les autres : ces « frameworks » offensifs basés sur (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ZDNET Morning 26/11/2026 : Incident de sécurité chez 1Passwo (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Face aux besoins de calcul de l’IA, la finance explore l’inf (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | GEO : pourquoi les classements génériques de visibilité dans (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Technologies de rupture : pourquoi l'Europe invente sans cap (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Nvidia suspend des expéditions de serveurs d'IA vers quatre  (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Bernard Arnault pourra rester à la tête de l'empire LVMH jus (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | 42 state AGs are trying to stop Character.AI from selling us (The Verge — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | KORBEN lève 10,2 millions d’euros pour piloter des robots de (Frenchweb) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Starmind : un million de datacenter d'IA de SpaceX dans l'es (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Changer d'assurance emprunteur : les nouvelles règles en 202 (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | « Alerte sur les sites GenAI » arrive sur Safari et recense  (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Quantum Act : 7 choses à savoir sur le projet européen pour  (Le Monde Informatique — IA) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | BYD négocie le rachat de l'usine Ineos Automotive de Hambach (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Washington suscite l'indignation après de nouveaux droits de (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | L'IA moins chère peut-elle appauvrir tout le monde ? (Actu IA) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Les sénateurs LR proposent de réduire de 20% les heures diff (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | OpenAI revendique une limite de vitesse pour le calcul qui f (Actu IA) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Claude sait maintenant produire des applications à partir d’ (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | De faux tests de recrutement ciblent les développeurs .NET v (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | 1Password victime d’une intrusion et d’un vol de données cli (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ZD Tech : Anthropic bat le record de Space X en Bourse avec  (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Après la loi Le Meur, louer un logement est devenu un problè (Maddyness) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Cyprus Becomes Espionage Target for Iranian Hackers (Dark Reading) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Agents IA : Anthropic mesure les risques de sortie des sandb (Le Monde Informatique — IA) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ☕️ L’Australie impose un devoir de vigilance numérique aux g (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Commande par QR code au restaurant : l’histoire d’Obypay (Maddyness) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 : quel modèle Cla (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Artex : les cyberattaquants intensifient l'utilisation d'age (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Datacenter spatial : SpaceX veut multiplier par 50 le nombre (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Drupal Warns of New Highly Critical Site Takeover Vulnerabil (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ☕️ Kagi lance son propre service d’email (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Hackers Exploit 10 Vulnerabilities Across Mitel, Juniper, Va (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ☕️ Un compte GitHub compromis chez 1Password expose des donn (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | En arrêt maladie, une salariée obtient 100 000 euros de son  (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and  (Hugging Face Blog) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Context Scaling: A New Frontier of AI Scaling (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Constraint-Aware Test-Time Scoring for LLM and VLM Candidate (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | AutoformBench: A Lean Formalization Benchmark for Advanced M (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | General-Purpose Decision Models for AI Configuration Tuning (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | What, Who, and When: Structured Harm Assessment for Mental H (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Certify What You Plant: Shortcut-Free Proof Depth in Logical (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | The Platonic Representation Hypothesis in Jacobian-Space: La (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Brand Recall and Category Accuracy in Language Models: An Au (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Confidence scores for gated automation of large language mod (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Partial Routing: Trace-Tuned Delegation for Resource-Efficie (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Collaborative Language Models for Semantic IoT Data Processi (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Dynamic Reasoning in Next-Gen Detection and Response: An Emp (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | CA-RAG: Constraint-Aligned Retrieval for Structurally Faithf (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Learning to Reason in Real-Time (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | PeerReveal: Learning to Generalize in AI Peer Review Detecti (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | FIG-MAC: A Fine-grained Inspiration Graph Empowered Multi-Ag (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Aligned Machine: A Benchmark for Evaluating Multimodal Embed (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Learning from Natural Images Untangles Number Sense (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Controllable CAD Generation and Interactive Editing of Fluid (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | How Much Effort Does an AI Code Reviewer Need? Evidence from (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | SlicePlanner: Logic-Guided Agentic AI for Online QoS-Aware N (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Interactive Proofs as a Unified Framework for Evaluating and (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Faster and Better Query (FBQ): Learning Future-Position Prob (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | EVA: Evidence-seeking Visual Agent for Hallucination-Resista (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | P-FedSkill: A Personalized Federated Skill Learning Framewor (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | PowerFix: Physics-Guided Iterative Repair for LLM-Assisted P (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | KeyDeck: Multi-Paper-to-Slide Generation via Cross-Paper Syn (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Asset4D-Bench: Benchmarking Coding Agents for Editable 3D an (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | JOVE ICE: Intent Guided Cloud Edge Device Collaboration for  (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | WhatIf: Counterfactual World Models over Action-Grounded Cau (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | REFORGE: LLM-Assisted RTL Bug Repair with Structured Context (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | TransHarness: From Benchmark Overfitting to Transferable Har (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Improving Building Energy Efficiency with an Indoor Environm (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | CHD-Bench: Diagnosing Congenital Heart Disease through Inter (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | InterGenEHR$^+$: An Interactive Framework for Natural Langua (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | ExtractBench Pro: The Long Tail of Document Extraction (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Ensuring Deployment-Time Safety of Neural Network Controlled (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Spectral Optimal Transport for Dynamics-Aware Sign Language  (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | RadOncGym: An Agent-Based Framework for Radiotherapy Dose-Mi (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | MetaDecomp: Adaptive Task Decomposition via Meta-Learned Pro (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Can Its Own Misses Teach an MLLM to Find Small Brain Metasta (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | FORK: Co-Evolving Safe Disclosure and Decision Skills Agains (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | EATS: Scaling Tool-Use Experience for Medical Reasoning Agen (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | EGSE: Evidence-Grounded Skill Evolution for Medical Reasonin (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | What Does Skill Lift Actually Measure? A Source-Code-Level A (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Should Service Requirements Be Scalarized or Constrained Whe (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | PatternMiner: Automated Mathematical Discovery Through LLM-G (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Honest but Wrong: Formalizing Retraction in the Ethics of Sp (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Few-Shot Adaptation of Vision-Language Models via Agentic Mo (arXiv cs.AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Attributing Agentic Failure in Reasoning Vision-Language Mod (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Quantum Machine Learning for Signature Forgery Detection (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Code availability is not enough: schemas for documenting and (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Temporal Exposure to Byzantine Vulnerability Under Intermitt (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Geophysics-informed invertible operator network for Bayesian (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Deep Learning-Based Mesoscopic Emission Modeling (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Neighbor Crowding Predicts Feature Stability in Sparse Autoe (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | REI: Learning Ideation from Repository Evolution (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Semantic Density Does Not Predict Agent-Memory Collapse (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | KiRA: Kronecker Input-Gated Rank Adaptation for Parameter-Ef (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Resource-Efficient Multimodal Fusion for Early Rice Blast Fo (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Sequential Testing on Complex and High Dimensional Data Stre (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Typical Angina, Reversed: A Long-Standing Documentation Erro (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | FERRETS: A Scalable Symbolic Transform for Time Series Class (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | One Token, Many Lessons: Sliding-Window Attention within Gat (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Fast and Scalable Abstract Interpretation for Deep Neural Ne (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Two Timescales of Forgetting in Fine-tuning of Language Mode (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Change Partners at Every Layer: Balanced Random Regrouping f (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Sparse Adaptation for In-Context Learning on Data Streams (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Online Prediction System for Proactive Autoscaling (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | A Hierarchy of Risk Certificates for Representation-Based Pr (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | FlowersBench: A FluidFlower-Inspired Dataset for Benchmarkin (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Understanding Failure Patterns in LLM-Based Mathematical Opt (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | The Marauder's Map: B\'{e}zier Manifolds Reveal Hidden Surfa (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Discovering Explicit Magnetic Core-Loss Equations via Symbol (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Federated Learning with Uncertainty Quantification on Pseudo (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Sequentially Acquiring Concept Knowledge to Guide Continual  (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Temporal Selective Exploration for Reinforcement Learning-Gu (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Yet Another Concept Drift Benchmark? A Principled Framework  (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Scalpel and Brush: Pruning and Targeted Weight Editing of a  (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Fast Muscle-Driven Whole-Body Motion Tracking with a Differe (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Differentially Private Policy Optimization in Linear MDPs wi (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | The Geometry Is the Memory: Task-Density Routing for Continu (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Evaluation and Restoration of Safety in Reasoning-Tuned LLMs (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | A Perturbation-Driven Framework for Sensitivity Analysis of  (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Deletion You Can Check: Auditing LLM Unlearning (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Casper: A Projection-Based Neurosymbolic Layer for Scalable  (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | DiffER$^2$: Diffusion Ensembles for Retrosynthesis Predictio (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Trigger-Invariant Contrastive Unlearning for Backdoor Remova (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Amortizing Exact Orthogonality: Drift-Triggered Restoration  (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | State Space Attention: Learning Context-Dependent Memory Ret (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Pretraining for Forecasting in Relational Databases (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | The Danger of Double Precision: Working Precision as a Hidde (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-U (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Self-supervised Clipped-objective Reinforcement Leaning Fram (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Flipping the Coins: Training Physical Simulators through Har (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Understanding Mode Collapse in Diffusion Models under Classi (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | CovNovBench: A Benchmark for Evaluating Time Series Foundati (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Don't Waste the Population: Post-Anneal Refinement for Combi (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | On Grokking and the Dynamics of Generalization (arXiv cs.LG) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | 13 Malicious NuGet Packages Turn Fake .NET Job Assessments I (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | La Génération Z est celle qui s'intéresse le moins à l'IA au (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Vous pouvez désormais transformer les artefacts Claude en ap (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Télécoms : les TPE deux fois moins équipées que les grandes  (ZDNet France) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | UK’s long-awaited National Cyber Action Plan delayed until D (The Record) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-26 14:55 UTC | scoring | Swarms, Flocks, Gangs: How to build, train, and evaluate mul (Hugging Face Blog) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-27 00:58 UTC | scoring | Human military relevance is more important than economic rel (LessWrong — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-27 00:58 UTC | scoring | Sakana AI Releases Namazu Small, a 30B Model Built on Nemotr (MarkTechPost) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-27 00:58 UTC | scoring | L’aspirateur robot Ecovacs T90 Max Pro est toujours vendu av (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
@@ -6375,3 +6180,643 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-26 11:34 UTC | synthese | FuseSpec: Draft and Verify in Parallel with a Unified Model  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-26 11:34 UTC | synthese | Nested-MoE: Learning a Model Family Across Memory Budgets fr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-26 11:34 UTC | synthese | RadoGen: Clinically Rewarded Radiology Report Generation wit (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:43 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2026-12-26 20:43 UTC | fetch | AI News | contenu illisible (SAXParseException) |
+| 2026-12-26 20:45 UTC | abandon | Hybrid AI Platform for Automated Grading of Handwritten Math (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Measuring and Improving Drawing Abilities in Vision-Language (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | World Before Pixels: Agentic Physical Simulation for Text-to (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LLMs as Trustors: Trustworthiness Evaluation and Task Delega (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Self-Improving Skills from Failure: Learning to Recover, Rem (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Evolutionary-Potential-Aware Iterative Preference Learning f (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Keep the Whole in Mind: Metacognition-guided Visual Evidence (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | StateBundle: Cause-Centered Evidence Selection for Agentic D (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Info-Store: Multimodal Information Stores for Long Context C (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Lightspeed: Trustworthy Feedback for Agentic Improvement Loo (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Nonmonotone Scaling of Best-of-N under Reward Misalignment (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Catching Schemers in the Act: Training Online Monitors to De (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Which Weights Should Change, and by How Much? Machine Unlear (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Goal-Driven Agentic AI Framework for Autonomous Partial Wa (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learning What to Remember: Dedicated Memory Writers for Long (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learning from Partially Corrected Labels: A Framework for Hu (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Mult (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Arguing about Responsibility: Defeasible Responsibility Attr (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Is Holm Correction the New "Delve"? Tracing AI Influence on  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | 'AI Alignment' Encompasses Competing Technical Priorities (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Human-Augmenting Agentic Workflow for Observational Causal (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Towards Adaptive Interaction Strategies for Human Companion  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Autonomous Navigation for Human-Following Robots Based on Op (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TiaoQi: A Solved Game as Exact Ground Truth for Concept Disc (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Prometheon: LLM-Driven Application Generation under Logic-Ba (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FRESCO: Evaluating Authorization Freshness Across Independen (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Confucian Relational Responsibility Framework for AI Gover (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ETHOGRAM: Clustering Tool-Use Traces by Executable Behavior (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Package Hash to Governed Release: Two Fail-Closed Evide (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LegitOnEdge: A Reliability Benchmark for Agentic LLMs on Edg (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | W$^4$Mem: Relevance, Reliability, and Timing for Long-Horizo (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Reactive Control for Discrete Action Vision-Language Navigat (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What the Weights Say and What the Model Knows (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Evolution Strategies in Place of Diffusion Generate Tabular  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Anchor: Automated Generation of Specification and Proof for  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Topological Approach to Modeling Knowledge States (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RateAD: Supporting Audio Description Quality Control through (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Not All Safety Failures Are Alike: Dissecting Cross-Lingual  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From rules to prompts: a preliminary evaluation of a local l (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | We Can't Checkpoint the World: Stream-Aware Hyperdimensional (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Are We Done with Multi-Hop RAG? An Evidence-Ladder Audit of  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Adaptive Filtering to Diffusion Models on Natural Image (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Towards Autonomy-Supportive Human-Agent Interaction: A Co-De (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Where AI Assurance Ends: Designing Forensic Readiness into A (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Bayesian Framework for Evaluating Large Language Models as (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Is AI Becoming an Expert Reasoner? The Evolution of Reasonin (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Distributed Parameter Identification Approach for Habitat- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Where Low-Bit VLA Policies Fail: Layer Isolation and Conditi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Measuring the Value of Interaction Modeling in Human Traject (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SAT Solving with Neural Cellular Automata (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Villanova2: Building Competitive Open LLMs for Five European (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Art of Multi-Modal RAG Search in Vector-Relational Datab (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Peer Check: When a Second Model Beats Self-Assessed Confiden (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Evolutionary AI Threat Assessment (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MusicMorpher: Music Morphing via Style Tokens (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Geometric Deep Learning for Molecular Modelling and Design (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Noise-conditioned Q-Adjoint Anchoring (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Residual Stream Expansion in Practice: Costs, Trade-offs, an (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HoneyAgent: When Do Deception Tripwires Reveal Hijacked LLM  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | End-to-End Scaling Ladders via Item-Response Scaling Laws (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Image Keys and Values are Asymmetric in MLLM Text-to-Image A (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Moran-Guided Pyramid Spatio-Temporal Graph Network for Multi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agent (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Multiscale Local Extended Nearest Neighbors via Bidirectiona (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CausalCache: Aligning Computation with Action in Diffusion P (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Who Is Watching Now, LLM or Human? How People Supervise AI A (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Winner Effect in LLM Multi-Agent Systems (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Perturbed Visual Keys and Values as a Contrastive Reference  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoverPipe: A New Communication Protocol for Low-Bandwidth Pi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Atta (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Self-Persisting Prompt Injection and Suffix-Cache Staleness  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | NILES: A Circuit Language for Foundation Models in Generativ (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Scale-aware Identifiers for Generative Recommendation (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Vision-Language-Action Models are Inherent Verifiers: Test-T (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LEAH: Jointly Training LLM Agents to Act and Revise Their Ha (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HomeBody: A Humanoid That Explores, Remembers, and Acts on I (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Confidence Has Parts: The Circuit Components Behind Verbalis (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Rules to Concepts and Back: Learning Relational Abstrac (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | BeliefGraph: Query-Independent Conflict Detection and Resolu (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FlowReasoning: Motion-to-Language Framework for Micro-Expres (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | On the Geometry of Hierarchy: An Empirical Study in Vision a (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Post-Training Loops Do Work in Hybrid LLMs (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DSCE-Net: Dual Spatial Contrast Encoding for Camera-LiDAR Of (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CROWS: A Multilingual Speech Corpus and a Curation Framework (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AquaPIC: Boosting On-device LLM Quantization via Prefetching (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SPARK: From foundation-model representations to controllable (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Does GPT-6.3 Astra End the Era of Task-Specific Models in Me (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Chip Design by Conversation: A 125 mm^2 NPU Array from RTL t (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ForceDuplex: Full-Duplex Force-Aware Robot Agents that Liste (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Firefly: Multiplier-Free Spiking State-Space Models for Bit- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CR-PFN: In-Context Prediction of Cumulative Incidence under  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Does One Prompt Represent a Physical Scenario? Physics Evalu (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PIVOT: Reference-Calibrated Progress from Vision-Language-Ac (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FlashRobo: Your VLM is a Robot Policy via Real-Time Reasonin (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Counterfactual Sparse Matching for Shift-Robust Retrieval in (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Entropy Signatures of Adversarial Suffixes for Indirect Prom (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HingeTrace: Learning Transferable 3D Motion Guidance for Art (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Behavior-Aligned Causal Transformer for Real-Time Neural Pop (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CueDuet: Distilling What to Say and How to Speak for Paralin (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Ambiguity Is Not Difficulty: Benchmarking Ambiguous Natural- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Overview of the FinReason Cup 2026 Task 1: Verifiable Financ (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Avoidance of appearance-related responses and reduced respon (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CIPS: Correct-Incorrect Prefix Score as a Baseline for RL wi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Certified Private Task Adaptation for Trustworthy AI: A Mode (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Why Can More Uncertain Language Models Generate Less Diverse (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Context, Not Craft: Situational Context Outweighs Prompting  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DeltaMap: Learning Node-Level Decisions from Physical Feedba (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Flattened or Caricatured? Grounding LLM Social Simulators in (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Open-World 4D Visual Grounding in Dynamic Point Cloud Sequen (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Network System Forecasting Despite Topology Perturbation (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Right Tool for the Right Task: Detecting Emotive Deepfakes u (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ProCon: Visualizing Argument-Based Group Preferences for Dec (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | UniColorEdit: Unified Image Color Editing with Task-Routed E (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | How Quiet is an Ant Pissing on Cotton? Metaphor, Creativity  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Anchor Collapse: Overfit Regressors Make Generative Downscal (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Rethinking Directional Constraints in Continual Learning thr (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CS-OPD: On-Policy Distillation with Calibrated Set Supervisi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Spatio-Temporal GraphSAGE Framework for Generalizable Power  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | NeuroVQA: Brain-Inspired Multimodal Proof Magnification for  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Measuring and Improving Sparse Autoencoder Monosemanticity (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Do LLMs Fail for the Same Reason? Diagnosing Reasoning Weakn (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MAGOS: An Autonomous Megakernel Agent for Jointly Optimizing (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | InsightLeak: Shared Reasoning Traces Reveal Private Tasks in (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Long-Term Memory as a Database Workload: Foundations, System (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | WorkX: A Privacy-first and Cost-efficient AI Assistant (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AvatarSR: One-Step DiT for Real-Time Real-World Video Super- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HikmaProf: Design and Evaluation of an Integrated Generative (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DepthQuant: Depth Error Propagation for Mixed-Precision Bit  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Certifying Physics-Informed Surrogates for PDE-Constrained O (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Who Thinks What About Whom? Recursive Mental Models of Other (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Ossa: A compact vision-language model trained on 2.36 millio (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | NeuraTensor: Binary Spikes as the Input of a Selective State (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | GUST: Graph-Guided Continual Adaptation of Weather and Clima (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Reliability Horizon: A Temporal Stress Test for Forecast (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TriTaP-Bench: Loss Alignment and Cross-Country Generalisatio (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | One Label to Identify, Not to Supervise: Escaping Majority L (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Preference-Optimised Music Mastering under Degradation Chain (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Weighing the scales: Language models as judges of regulatory (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SplatAdam: Zero-Drift Sparse Optimization for Large-Scale Ga (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Conformal Prediction for Time-Series Forecasting: A Large-Sc (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What One Binding Profile Can and Cannot Tell Us (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Context in Periods, Not Steps: Training-Free Detrending for  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Open-Data Malaria Risk Estimation Without Surveillance Data: (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Uncertainty and Decision Reliability in Meta-Analysis under  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Limits of Benchmark-Based Capability Measurement (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RayCode: Thinking with Rays for Zero-Shot Spatial Reasoning (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When the Rule Is Clear but the Case Isn't: How User Claims S (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SPOTCAP: Unified End-to-End Event Spotting and Captioning fo (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MAG: Unifying Retrieval, Reranking, and Search Planning thro (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Physical intelligence through interaction and unified belief (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HI-OPD: Hindsight-Informed On-Policy Distillation for Long-H (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Mi:dm K 3.0 Pro: From Intelligence to Action - Efficient AI  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When World Models Stall: Execution-Conditioned Planning in L (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CER: Generative Referring Expression Grounding as Compositio (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | InfoGainVLA: Maximizing Visual Information Gain through Acti (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LatentTrack: Structured Latent Reasoning for Embodied Visual (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When Does Blocking a Copy Repair Code in Masked Diffusion La (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Multi-BF: Multi-candidate Beyond-View Vectorized Map Generat (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | KokoroChat-M$^3$: A Multimodal, Multi-Session Japanese Role- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Recursive Label-Driven Retrieval for Multi-Hop Question Answ (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CourtCode: When and What - Thinking with a Spatiotemporal Co (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PANSci: Physics-Aware Neuro-Symbolic Program Synthesis for C (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Experience-Guided Behavior Adaptation for Large Language Mod (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoFUSE-MIL: Consensus-Guided Multi-Foundation Model Fusion f (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Sur (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | This Decision Could Have Gone Either Way: Communicating Deci (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | BioSerenity-H1: Pretraining EEG Foundation Models with Entro (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MIRAGE: Generative Modeling Beyond Pixels with Any Pretraine (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Leveraging Anonymized Domain Specific Data To Improve Denois (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Visibility Patterns as a Source of Identifiability in Causal (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Conformal Packet Delay Budget Estimation for TSN-5G Networks (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Decouple to Plan, Recouple to Control: Long Horizon Goal Rea (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Value Anchored Reinforcement Learning in Many-Agent Systems (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Possible or Permitted? How Stated Rules Shape What Language  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Focal Credit Assignment for Ultra Long-Horizon Agentic Reinf (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Strategic opacity as a safeguard against gaming in AI-assist (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Ultra-Low-Latency Streaming Inference for Fusion and XFEL Co (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AlienLab: Discovering Counterfactual Scientific Laws through (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Speak, Plan, Switch: A Benchmark and Interactive Agent Harne (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks w (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Simulating Democratic Deliberation: Representing Pluralistic (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RAP: Resolution-Aware World-Model Planning via Error-Guided  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ReSyst: Model-Agnostic Systematic Coded Inference with Gener (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | About Them, Without Them: Understanding Third-Party Privacy  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Towards Lightweight Federated Distillation via Post-Hoc Out- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | VoxWM: A Self-Evolving Voxel World Model (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FARM: Cost-Effective Compiler Bug Detection via Agentic Reas (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Demographic Bias in Text-to-Image Generation: A Cross-Model  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Goal Recognition via Linear Programming (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Cost-Effective Communication: An Auction-based Method for La (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AI can effectively promote belief in conspiracies unless tru (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MemoBrain: Executive Memory as an Agentic Brain for Reasonin (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Improving LLM Reasoning with Homophily-aware Structural and  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Do Reasoning Models Enhance Embedding Models? (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RecNet: Self-Evolving Preference Propagation for Agentic Rec (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When LLM Routers Overpay: The Cost of Strong-Model Preferenc (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learning When to Abstain: Jury Theorems for Epistemic Filter (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Cognitive Pivot Points and Visual Anchoring: Unveiling and R (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Zero-shot World Models Are Developmentally Efficient Learner (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PaperScope: A Multi-Modal Multi-Document Benchmark for Agent (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Taming Equality Saturation by Synthesizing Reusable Strategi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AutoResearchBench: Benchmarking AI Agents on Complex Scienti (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Virtual Speech Therapist: A Clinician-in-the-Loop AI Agent f (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Remember the Decision, Not the Description: A Rate-Distortio (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SkillFlow: Flow-Driven Recursive Skill Evolution for Agentic (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Entropy-Gradient Inversion: Moving Toward Internal Mechanism (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RMA: Context-Orchestrated Research Math Agents (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Safety is Contextual, LLM-Judges Are Not: Navigating the Rig (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Making AI Scientists Auditable from Evidence to Claim (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | UCOB: Learning to Utilize and Evolve Agentic Skills via Cred (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Constrained Framework for Agentic Web Data Collection with (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Acting Through Others: What Centralized Agent Evaluations Mi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Precise but Uncoupled: Do Multi-Agent Systems Correct Errors (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SpatialCLI: Learning to Reason With Spatial Tools, Then With (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CogVis: Must Open-Vocabulary Change Detection Perceive the S (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoRE: Consensus Rewards via Equilibrium for Test-Time Reinfo (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CORA-Diff: Confidence-Oriented Residual Acceptance for Effic (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Constraint-Aware Synthetic Tabular Data Generation via Inter (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Measurement-Budget Allocation in Quantum Learning with Finit (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CUA-Universe: A Scalable and Dynamic Environment for Hybrid  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Harness Tokenomics: A Router for the Enterprise Agentic Cont (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HEXIS: Compiling Agent Skills into Extended Finite State Mac (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PrismQuant: Optimal Null-Space Rotations for Grouped Quantiz (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Commit-Abstain Circuit: Why Language Models Hallucinate  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Claim-Aware Data Systems: Managing Capability Claims as Stat (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CORTEX: Learning to Share and Specialize in Dense Language M (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Spatial Strategies, Not Actions: Vector-Quantized Geodesics  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Depth as Time in One-Step Generative Models (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PulseBound: Future-Beat State Forecasting Under an Explicit  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Rethinking GRPO for Large Reasoning Model Safety Alignment (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Revealing what benchmark scores hide: Jointly measuring the  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Prose to Properties: Testing Research Claims with ARATe (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Why Are LLMs Confidently Wrong? Correcting Overconfident Err (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LatentTriad: Pre-Action Risk Representations for Malicious A (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PharmAgents2: Towards Autonomous End-to-End Drug Discovery (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | No finite rulebook can certify every safe program: an imposs (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ReCon: Toward Balanced Learning under Inter-Context and Cont (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Text2EMG: Text-Conditioned Multichannel sEMG Generation via  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Cross-model Refusal Transfer (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Each Base Learner Should Have Unique Features: Interpretable (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolv (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FIELD: A Prospective Cross-Sport Benchmark for Language-Mode (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agen (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Hypothetical Expected Utility (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Is 3-(F)WL Enough to Distinguish All 3D Graphs? (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | OTCE: Hybrid SSM and Attention with Cross Domain Mixture of  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AlphaFolding: 4D Diffusion for Dynamic Protein Structure Pre (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Understanding Model Ensemble in Transferable Adversarial Att (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Graded Causal Responsibility over Multi-Agent Plans (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PIMRL: Physics-Informed Multi-Scale Recurrent Learning for B (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Revisiting Transformers through the Lens of Low Entropy and  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PeSANet: Physics-encoded Spectral Attention Network for Simu (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Bye-bye, Bluebook? Automating Legal Drudgery With AI-Augment (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Table-R1: Region-based Reinforcement Learning for Table Unde (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Mosaic: Data-Free Knowledge Distillation via Mixture-of-Expe (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Responsible Data Stewardship: Generative AI and the Digital  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Towards Practical Alzheimer's Disease Diagnosis: A Lightweig (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Revisiting Some Misconceptions and Limitations Regarding Alg (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RefineX: Learning to Refine Pre-training Data at Scale from  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Accelerating Scientific Discovery with Multi-Document Summar (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Unleashing Hierarchical Reasoning: An LLM-Driven Framework f (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Understanding Sampler Stochasticity in Diffusion RLHF (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Human-AI Interactions and the Psychological Triad: A Multi-D (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TRACES: Temporal Recall with Contextual Embeddings for Real- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LAYER: A Quantitative Explainable AI Framework for Decoding  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Causal Invariance and Counterfactual Learning Driven Coopera (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Deep unsupervised anomaly detection in structural brain MRI: (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Beyond Detection: A Comprehensive Benchmark and Study on Rep (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Embodied Tree of Thoughts: Deliberate Manipulation Planning  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ReasonAny: Incorporating Reasoning Capability to Any Model v (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | VeriTaS: The First Dynamic Benchmark for Multimodal Automate (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SIN-Bench: Tracing Native Evidence Chains in Long-Context Mu (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Rethinking LLM-Driven Heuristic Design: Generating Efficient (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FIT to Forget: Robust Continual Unlearning for Large Languag (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Rethinking Multi-Condition DiTs: Eliminating Redundant Atten (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | GRACE: an Agentic AI for Particle Physics Experiment Design  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Geometry of Alignment Collapse: When Fine-Tuning Breaks  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MINAR: Mechanistic Interpretability for Neural Algorithmic R (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SRCode: Learning to Generate Secure Code via Token-Level Rew (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DeepXiv-SDK: An Agentic Data Interface for Scientific Litera (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MemSifter: Offloading LLM Memory Retrieval via Outcome-Drive (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Farther the Shift, Sparser the Representation: Analyzing OOD (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Multilevel Training for Kolmogorov Arnold Networks (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Baselines to Transport Geodesics: Axiomatic Attribution (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Domain-Adaptive Model Merging Across Disconnected Modes (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DARC: Disagreement-Aware Alignment via Risk-Constrained Deco (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Can AI be a Teaching Partner? Evaluating ChatGPT, Gemini, an (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Predicting Neuromodulation Outcome for Parkinson's Disease w (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | How Does "English (US)" Become the Default? Triangulating St (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | HighFM: Towards a Foundation Model for Learning Representati (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Domain-Decomposed Physics-Informed Neural Networks for Flows (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Incentive-Aware Multi-Fidelity Optimization for Generative A (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Volatility-Aware Conditional Generative Adversarial Networks (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Anomaly detection in medical images with density enhancement (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CF-VLA: Efficient Coarse-to-Fine Action Generation for Visio (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DARE: Difficulty-Adaptive Reinforcement Learning with Co-Evo (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MixtureTT: Flexible Timbre Transfer from Polyphonic Mixtures (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | KV-Fold: Beyond Chunked Prefill with Manipulable KV State (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Spectral Unforgetting: Post-Hoc Recovery of Damaged Capabili (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Diff-Instruct with Diffused Reward: Towards Principled One-s (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Future of Facts: Tracing the Factual Generation-Verifica (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MDA: Modeling Depth Ambiguity for Flying-Point-Free Depth Es (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Samudra 2: Scaling Ocean Emulators across Resolutions (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Beyond a False Sense of Security: RL-Induced Optimization Re (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LLMs as a Jury: Cross-Model Consensus Can Outperform Process (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Same Stories, Different Journeys: Exploring Persona-Grounded (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Track, Rank, Crack: Epistemic Working Memory Scales Multi-Ho (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Negative-Control Protocol for Clinical EEG Foundation-Mode (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Disentangled Skill Representations for Predictive Human Mode (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TimeSteer: Inference-Time Speech Scheduling in Joint Audio-V (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Linear Reusable Neural Bases Architecture for Network Compre (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Designing Proactive Thought Partners for Writing (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Scalable Kronecker-Fisher Approximation: Efficient Hessian A (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Pointer, Criterion, or Both? How Directive Form Changes What (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Forward-Free LLM Depth Pruning via Weight Redundancy (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learn the Solid, Not the File: Canonical Inputs for Neural N (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Forward-Facing Near-Infrared Adds Little to Colour for Farm- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ModaLens: Measuring and Mitigating Report Anchoring in Chest (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Granular Revision Operations to Meaningful Revision Uni (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Modeling Whole-Slide Images as Dynamic Tumor Microenvironmen (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoHuB: A Simulation Benchmark for Multi-Humanoid Collaborati (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CTP-FL: Common-Trajectory Gradient Prediction for Federated  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TokenCast: Forecasting Token Consumption During LLM Agent Ex (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | LatentSift: Policy-State Filtering for Token-Efficient Verif (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Screw Attention: Rigid-Body Algebra Inside a Transformer (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FedMIX-P: Mixing Local and Global Preconditioners for Federa (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Reconstruct, Practice, Go Real: Guided Self-Improvement for  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | First-Order Steering: Translating Weight Adaptation into Act (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Denoising Blocks, Not Tokens: Efficient Compressed Continuou (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SLVR: Structured Latent Visual Reasoning via Human-like Reas (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Rethinking Prediction Horizons in MeanFlow Sampling (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When the Editing Intent Is Split: A Cross-Modal Jailbreak At (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Large-scale biomedical RAG: Corpus scaling, document represe (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RefCraft: Benchmarking Visual-Reference-Conditioned Agentic  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Fast and accurate neural triage decoding of ultra-high-rate  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MechFoundry: An agentic loop that poses and performs enginee (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PBit1: One Programmable P-Bit per Parameter - A Finite-Contr (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MADJEPA: Enhanced Multi-Stage Joint-Embedding Predictive Arc (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Neurodegenerative Differential Diagnosis with Knowledge-enha (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A New Perspective on ANN-to-SNN Conversion: Hardware-Aligned (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When to Revisit a Decision: Feedback and Revision in Action- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Constella:Learning What Goes Where through Configurational B (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Manufactured Matches: Reference-Guided Face Restoration Infl (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Aut (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Can the General Public Teach Robots Using Vision-Language-Ac (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | OverReach: Permitted MCP Tool Calls That Reach Beyond the Gr (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Neural Parametric Connectome: An Anatomically Grounded Auto- (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Fused Multi-Latent Reasoning: Unified Multimodal Reasoning i (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learning Before the Question: How Rewording Disrupts Latent  (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Forensic Localization in LLM Multi-Agent Systems (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | GroovaScore: A Benchmark for Music Aesthetic Evaluation of H (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Decentralized Planning-Coordination Refinement via Explorati (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Execution-Verified Multiagent Pipelines for Natural Language (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | AMODE: Action-Grounded Motion Decomposition for Efficient Vi (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoSTA: Conversation State-Aware Routing for Multi-Turn Assis (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | BRAVER: Animating RGB References into Reusable RGBA Videos (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Mind the Gap: Unraveling Cross-Modal Interference and Eviden (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PoFormer: Recurrent Pointer Addressing for Length Generaliza (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ExperienceCompiler: Grounding Agent Experience in Verified I (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Knowing That, Knowing How, Not Knowing When: Conditional Kno (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Modelling Templates: an open, object-oriented modelling lang (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What Your Policy Cannot See: Robot Data Curation via Observa (arXiv cs.AI) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Self-Consistent Quantum Bayes Neurons (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ReplayKV: Bounded-Replay Long-Context Serving with a Self-Bu (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Sewer-agnostic AI-enabled urban flood prediction under clima (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Bridging Common Data Models and AI: A Hybrid Neuro-Symbolic  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Physics-Labeled Dataset and Benchmark for Diffractive Optica (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Physics-Based Scientific Machine Learning Framework for Atte (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Fast Kernels Are Not Fast Pipelines: The Kernel Adoption Pro (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Tools Inside-Out: Improving Post-Training of Large Language  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Towards a Modern Theory of Time Parallelization for Nonlinea (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Whether a Language Model Follows a Repeated Error Depends on (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Improving Both Active and New Shopping Mission Engagement wi (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MARVEL: Safe and Resilient Multi-Agent Reinforcement Learnin (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Affordable Symmetries for Ultrafast Jet Tagging (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Duet: Harmonizing Compute and Memory Demands for LLM Decodin (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | One Free Knob: Sampling Temperature as an Untested Axis in S (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What Connected-Vehicle Data Can and Cannot Verify about Cong (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SelfBlock: Self-Block Diffusion for Sequence Modeling (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Statistical Obstructions and Algorithms in Learning with Par (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Online Queue-Position Estimation from Level-2 Order Books Us (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Collision-Aware Grant-Free Near-Field Localization with Reco (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MicroAgent: Agentic Learning for Microstructure Quantificati (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoRePo: Co-optimized Refinement Poisoning Attacks on Sequent (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Bayesian Active Ranking from Pairwise Comparisons: A Unified (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Evolutional machine learning-based global field reconstructi (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DeFusion: Decompiling Large Neural Networks from Optimized x (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PlanSpan: Learning Adaptive Execution Horizons for Vision-La (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DepthGate: Depth-Aware Gated Steering for Instruction-Data S (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Weight-Space Programming as Knowledge Editing: An Explorator (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Augmented Projection Pursuit for Debiased High-Dimensional C (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Three Domains, One Direction: Reasoning-Calibration Steering (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Local Attraction to Every Effective Width in Shallow ReLU Re (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Physically Consistent Gradient-Boosted Surrogate for Adequ (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Same Rankings, Different Learning Outcomes: Evaluating Visua (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Raiden: Multi-Modal Data Collection and Digital-Twin Policy  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Pareto Variational Autoencoder (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Non-Stationary Quantum Bandits under a Variation Budget (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Swivel: Learning Rotation-Aware Video Motion Control from Re (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Data-Driven Policy Gradient Learning for Continuous-Time Sto (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SLOVA: Multi-Task Policy Learning via Visual-Action Alignmen (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SFFS: Sparse FlashAttention with FP8 Softmax (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When Does Looping Help? Adaptive Depth and Risk Reversal in  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Unifying Latent Denoiser with Decoder Makes Robust Image Gen (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Malware Family Classification, Temporal Robustness, and Mult (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TopTree: Generating 3D Tree Models from Aerial Images (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ROOT: Trajectory-Guided RTL Optimization via Imitation Learn (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Discovering Recurring Tasks in Language Model Agent Logs by  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Uncertainty-aware deep learning for downscaling air quality  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Masked Generative Pretraining Improves Cross-Dataset Transfe (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | More transparency on transparent image classification models (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Function-Space Newton Methods for Neural-Network-Parametrize (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Break the Chain, Gain a Margin: A Theory of Multi-Step Reaso (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Centered Convex $Q$-Formulation and Primal-Dual First-Orde (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | WhereMoves: Informative and Efficient Point Trajectory WAMs  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Scaling Hessian Interatomic Potentials via Self-Distillation (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Information-Condensed EEG Representations for Open-World Aud (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Nonconvergent Nesterov Trajectories for Smooth Convex Object (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | CoRe-WAM: Condition-Aligned Distillation and Recurrent Actio (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Design and training of error-robust large-scale AI models fo (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | How Predictable Are Daily Physical Activity Trajectories? A  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Hamiltonian-blind forecasting of quantum many-body observabl (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Kernel Divergence-Maximizing Linear Projection for Supervise (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Quantitative limits of tensor programs for backward passes a (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Big BARK for a TinyDog: Kinematic Instinct for Locomotion  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Exploring Simple Emergent Intelligence through Organic Learn (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Theory-Improved Simulation-Based Inference: Calculate What Y (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Beyond i.i.d. Streams: Exploiting Label Persistence in Test- (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When Does Physical Information Help Learning? Minimax Rates  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Error analysis of PINNs for HJB equations via forward-backwa (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Distance Profile Distance Hierarchy for Gromov--Wasserstein (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Wasserstein-Barycenter Parts for Robust Visual Retrieval (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When Do System One Models Pay Off? Diagnosing and Adapting T (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PurpAgent: Integrating Security Reasoning into Coding Agents (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Source-Relative Conditioning for Learning Solution Operators (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DReg: Distributional Registration for Dynamic Risk Predictio (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Introduction to Online Convex Optimization (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TimeGym: What Can Your Forecaster Learn, and What Is Broken? (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Spatio-temporal point processes with deep non-stationary ker (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Gradient Shaping for Multi-Constraint Safe Reinforcement Lea (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Enhancing Diffusion Policies with Distribution-Matching Gene (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Randomness Helps Rigor: A Probabilistic Learning Rate Schedu (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | KoopAGRU: Frequency-Decomposed Koopman Modeling for Interpre (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Asymmetric Co-Training for Source-Free Few-Shot Domain Adapt (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Neural Integral Operators for Inverse Problems: An Operator- (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Do Personalized Evaluation Functions Reflect Human Preferenc (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Decoupled-Value Attention for Prior-Data Fitted Networks: GP (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Clarification as Supervision: Reinforcement Learning for Vis (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Policy Transfer for Continuous-Time Reinforcement Learning:  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Gen-Review: A Large-scale Dataset of AI-Generated (and Human (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FLAME: Flow Enhanced Legendre Memory Models for General Time (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TimeART: Towards Agentic Time Series Reasoning via Tool-Augm (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Uncertainty-Aware Quantized Latent Space Representation for  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Heterogeneous Agent Collaborative Reinforcement Learning (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | XGB-DDPM: Noise-Refreshed Gradient Boosting for Scalable Dif (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SCOPE: Scalable Training-Free Semantic Coreset Selection for (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Beyond Sample Copying: Structural Memorization in Diffusion  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From Independent to Correlated Diffusion: Generalized Genera (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Central Limit Theorem for Two-Time-Scale Approximate Distrib (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FORGE: Fragment-Oriented Ranking and Generation for Context- (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Elicitation-Augmented Bayesian Optimization (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Differentiable Mixture-of-Agents Incentivizes Swarm Intellig (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | STRIDE: Learnable Stepwise Language Feedback for LLM Reasoni (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MARS: Magnitude-Aware Rank Statistics (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Spectral diagnostics and covariance consistency in quantum-k (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Geometry-based Schr\"odinger Bridges for Trustworthy Multimo (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | TANDEM: Bi-Level Data Mixture Optimization with Twin Network (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SALT: When More Rollouts Don't Help in Group-Based Policy Op (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Gaussian Process Latent Factor Regression for High-Dimension (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Dirichlet-Guided Group Forecasting for Alleviating Over-smoo (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ThousandWorlds: A benchmark for emulating the climates of po (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Prism Transformer: Progressive Head Schedules for Hierarchic (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learning Task-Sufficient World Models by Synergizing Agentic (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Same Loss, Same Noise, Opposite Schedules: Noise Structure a (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Interval and fuzzy physics-augmented neural networks (iPANN  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Context Is King: How In-Context Specification Shapes the Geo (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | VESTIGE: A Knowledge-Guided Masking Strategy for Corruption- (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Contrastive Reinforced Policy Optimization via Privileged Se (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Progressive Agent Skill Generation via Reinforcement Learnin (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FlowScout: Execution-Guided Generation of Tool-Integrated Ag (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Robust Small-Molecule Identification from Incomplete, Degrad (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | When Does Traffic Reweighting Change a Conformal Judges Verd (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | RL Starts before RL: On Policy Distillation for Better Reinf (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Thinking Leakage: A Causal Audit of NoThink Post-Training in (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What Should Federated LoRA Share? FedSAIL via Input-aware Su (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Can a Shared Prefix Reproduce a LoRA Update at One Attention (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SCAD: Structured Credit Assignment and Distillation for Long (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Getting Your Guidance Weights Right in diffusion and flow-ma (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What pass@k Cannot Measure: Evaluating Diversity and Capabil (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Exact Verification of Final-Layer Spectral Edits for Fixed T (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Enabling Token-wise Importance Sampling in Off-Policy RLVR w (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Same Target, Different Origins: Aligning Latent Rollout for  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Learning Lean Feedback for Efficient Proof-Candidate Evaluat (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Curriculum Learning Teaches LLMs Long-Horizon Implicit Reaso (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | From MS/MS Evidence to Adaptive Spectroscopic Characterizati (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Forecasting How RLHF Responds to Reward-Model Edits Before T (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Relevance Propagation as Entropic Optimal Transport on Filip (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Optimal feature selection for firewall log analysis using Ma (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | StateAlign: Internalizing State-Aware Decision-Making for Re (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | PGU-Decoder: Prior-Guided Unified Decoding for Industrial Ro (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Training Language Models as Radar World Models with Loop-JEP (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Multi-layer displacement: interpolating moving fronts from f (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Distributed Inference of Mixers via Pipelined Lookup-table E (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Probabilistic Output-Space Multimodal Alignment for Biologic (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Few Anomaly Labels Are Better Spent on Training Than on Dete (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Causally De-duplicated On-Policy Distillation (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MolREA: Reaction-Effect Augmented Molecular Representation L (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SURE-CP: Support-Driven Calibration Sharing for Grouped Conf (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | ChemVD: Constructing Open-world Reaction Variable Spaces via (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Knack: Sample-Efficient On-the-Job Learning for Fixed-Option (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | NOMUS-preview, A Neural Operator Model for Universal Simulat (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Don't Worry About the Future, Live in the Present: FNO Is Al (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Aligning and Folding: What Networks Do Before They Learn (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Lower Bounds on the Bayesian Risk via Information Measures (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | STAG: Structural Test-time Alignment of Gradients for Online (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Is Algorithmic Stability Testable? A Unified Framework under (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Memory Backdoor Attacks on Neural Networks (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | DyCoke: Dynamic Compression of Tokens for Fast Video Large L (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Cascaded Learned Bloom Filter for Optimizing Model-Filter Si (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Compass: SLO-aware Query Planner for Compound AI Serving at  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | gen2seg: Generative Models Enable Generalizable Instance Seg (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Nabla-R2D3: Effective and Efficient 3D Diffusion Alignment w (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Sequential Regression Learning with Randomized Algorithms (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Discrete Diffusion VLA: Bringing Discrete Diffusion to Actio (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Multiscale histopathology informed by spatial transcriptomic (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | FaceDefense: Decoy-Free Proactive Defense Against Diffusion- (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Kernel-based optimization of measurement operators for quant (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Conformal prediction and scenario optimization bridge: Disca (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | On the Cumulative Regret of Efficient Global Optimization (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Multimodal Structure Learning: Disentangling Shared and Spec (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Null-Space Flow Matching for MIMO Channel Estimation in Late (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Can We Trust One Run? Measuring and Managing Instability in  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | MindForge: Teaching Small Language Models Whole-Life-Cycle S (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Change2Task: From Repository Changes to Executable Coding Ag (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Mind2Dialogue: Training Human-Aware Language Models through  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Don't Read the Log: Execution Traces Contaminate Verifiers i (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Unmasking Shortcut Learning in IoT Intrusion Detection: A Fo (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Are In-Context Images Worth a Few Dimensions? (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Localized Conformal Safety Monitoring with Vision-Language M (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Scalable Identification of Physics-Based and Neural Dynamics (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Barycentric Guidance: Turning Foundation Image Editors into  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Single-stage joint diffusion of sky images and clear-sky ind (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Agentic Backdoors via Pretraining Poisoning (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Finite-step statistical mechanics of scale-invariant learnin (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A Universal Raw-IQ Radar Encoder for Cross-Sensor Human Sens (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Accelerating Offloading-Based MoE Inference by Interleaving  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Turns Matter: Advancing Streaming Video RL via Turn-Level Cr (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | 4D Point Splatting for mmWave Radar Micro-Doppler Differenti (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What Can a VLA Learn from the Agent That Calls It? Task-Leve (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The Temporal Residual: Learning Where to Carry State Across  (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Two Pitfalls of Block-Replacement Search for LLM Compression (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | The price of similarity in Good-Turing estimation (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Per-Image Adversarial Fragility Is Shared Across Face Recogn (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Neural Network-Based Nonparametric Functional Regression und (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | How Much of a Retrieval Gain Is Noise? (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Manifold-Based Alignment and Integration of Multi-Batch High (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | SAFE: A Shared-Anchored Framework with Reliable Residual Cor (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | What can a reservoir compute? Revealing computational struct (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | A reliable AI-powered Kaplan-Meier estimator (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Online Automatic Preconditioning for Physics-Informed Traini (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Reusable density control for inverse materials design with m (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | abandon | Separating Benign Micro-Slip from Grasp Failure with Tactile (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-26 20:45 UTC | synthese | Massively Collaborative Mathematics in the AI Era: Open Comm (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Learning Actions from Few Demonstrations: Evidence Sufficien (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Vivid Memories: Fine-Grained Trajectory Memory For On-Policy (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Capabilities of Gemini 4 in Medicine (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Darwin-27B: A Model with Domain-Specific Post-Training for S (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | When Should LLM Reasoning Consult Another Model? Uncertainty (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Towards Optimal Rule-Compliant Legal Decisions: Pairing Larg (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Pruning Control for AI Swarms (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Silent gaming in clinical AI agents (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | KDA: Kernel Design Agents (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | AdaMem: Adaptive Memory Selection and Ordering for LLM Agent (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | The Big Sleep Theory: When to Sleep in the Era of AI? (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | APP-DetectLLM: Anti-Parallel Probability for Zero-Shot Detec (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Trace Bilevel Skills: Learning Reusable Agent Skills from Ex (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | What the logit lens shows about continuous thoughts, and wha (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Skill Lock-In: Silent Retirement Failures in Self-Evolving L (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | SchedAgent: Towards Closing Long-Standing Open Instances in  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Continual Learning Without Forgetting? An Empirical Study of (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Imagining: Text-Only Training for Streaming Omni-Modal Inter (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Model and Harness: Execution Repairs and Policy Adaptation i (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | BayesianRAG: Community-Grounded Belief Propagation for Adapt (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | BayesReAct: A Sequential Decision-Making Framework for LLM A (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Optimal Spend Perturbation for Campaign Budget Allocation (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Memory as Program: Should Agents Run Their Experience Instea (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Are Debate Topics Inherently Fair? Formalization, Empirical  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Trust Region Q-Adjoint Matching on Product Manifolds for Gen (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Reversal Blocking: Which Steps Must Stay in a Transformer's  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Bottleneck Certificates: Counterfactual Distillation for Rea (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Judge Before You Reuse: Experience Management with Decision  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Agentic Interdependency Discovery with Bayesian Feedback for (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | A Tell Is Not a Cartel: When Informative Prices Look Like Al (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Order or Not: TabPFN in Mixed-Variable Bayesian Optimization (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Neural Cellular Automata for Combinatorial Optimization (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | SLICE: Portable Intermittent Neural Inference with Applicati (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Higher-order Lie group solvers for protein backbone generati (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Tensor Geometry of Shared Representations: Information, Real (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | AveViM: Multi-View Virtual Logit Matching for Out-of-Distrib (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Uniqueness of shallow Kolmogorov-Arnold networks: sparse nod (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Understanding Transformer Training Dynamics via Decompilatio (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Characterizing task-dependent reservoir performance with Koo (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | RF-SENSE: Passive RF Sensing for Dismount Localization in Oc (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | The Limits of PCA for Interpreting Binary Human Preferences (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | TASK: Scalable Task-Aware Training Set Selection with Kernel (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Robust Causal Predict-Then-Optimize: Linking Short-Term and  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Learning Gaussian Mixture Models using PSD Density Fitting (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Causal Zero-Shot State Estimation for Irregular Multivariate (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Game-Theoretic Federated Aggregation for 6G Edge Intelligenc (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Self-Taught Policy Improvement for Vision-Language Game Agen (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | DASH: Drafting from Activations and State of Hybrids (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Out-of-Distribution Generalization of Neural Operators via A (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | LCRNet: Localized Covariance Representation Learning for EEG (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Separable latent evolution DeepONet for temporal extrapolati (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Discovering Hidden Nanoscale Features with Agent-Reviewed Ac (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Joint neural operator for efficient geothermal forecasting a (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Support-Safe Functional Spectra for Gauge-Invariant Language (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | A Memory-Efficient Convolutional Backbone for Operator Learn (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | ProtoCIL: Class-Incremental Learning for Protein Representat (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | ENIGMA: Equivalent but Non-Isomorphic Computational Graphs f (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | PASTree: Pairwise-Scored Tree-Based Speculative Decoding for (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | FedSALTO: Two-Sided Filtering for Label-Skewed Federated Lea (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Rolling the Dice in Parameter Space: Backpropagation-Free Al (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | ProFiMoE: Promotion-Aware Multi-Fidelity Inference for Mixtu (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Zero Total Correlation Is Not Enough: Input Routing Complexi (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | An EEG foundation model trained on 250,000 hours of clinical (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | What Does Comparing Supervision Targets Identify? Separating (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Conformal Prediction for Multivariate Time Series Forecastin (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Where learning can meet the new: a formal adjacent possible, (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Quantum Search-Assisted Sampled Attention: Paid Classical Ac (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Coupled, Not Combined: Submodular Coupling of Helpfulness an (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | SVPINO: A Sensor-layout Variable Physics-informed Neural Ope (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | AnaGlyph: Contrastive Representation Learning for a Topology (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Structure-Preserving Graph Neural Operators for Dynamic Stat (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Controlled Property Editing in Time-Series Foundation Model  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | CONO: Chain of Neural Operators (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | Matched Calendar Controls for State-Conditional Conformal Pr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-26 20:45 UTC | synthese | When Should Gene Semantics Correct Graph-Based Perturbation  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
