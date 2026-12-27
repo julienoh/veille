@@ -6,46 +6,6 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 
 | Date UTC | Phase | Cible | Erreur |
 |---|---|---|---|
-| 2026-11-27 00:58 UTC | scoring | Human military relevance is more important than economic rel (LessWrong — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Sakana AI Releases Namazu Small, a 30B Model Built on Nemotr (MarkTechPost) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | L’aspirateur robot Ecovacs T90 Max Pro est toujours vendu av (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster  (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Incroyable mais vrai : personne ne s'attendait à trouver le  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Lenovo propose sa tablette tactile à prix réduit : les plus  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Bon plan iPhone 18 Pro : 221 euros offerts si vous optez pou (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Nvidia hits pause on chip shipments to Southeast Asia (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | ThreatsDay: 10M NGINX Services at Risk, 250+ Malicious Exten (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Black Friday Lenovo : une tablette grand écran fine et légèr (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Données de santé : la Cour des comptes déplore l’absence de  (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | En rupture de stock partout, la manette PS5 GTA VI est encor (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Les internautes en sont fans : Free met en avant une box int (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Lenovo nargue l'iPad depuis hier : sa tablette fait aussi bi (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Personne ne l'a vu venir : ce réfrigérateur Samsung perd 400 (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | SPACEX et ELON MUSK promettent des actions aux enfants améri (Frenchweb) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | NordVPN Black Friday Deal: Get 78% off VPN plans in 2026 (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Black Friday Samsung : économisez jusqu’à 1 000 euros sur vo (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Parler anglais, japonais ou italien sans maîtriser un seul m (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Black Friday 2026 : découvrez toutes les offres et promotion (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Fake paid expert interviews impersonate brands to steal Goog (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Les enfants jouent et discutent avec eux, souvent sans super (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Personne ne le dit, mais dès demain cet iPhone 17 vendu au m (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | On a digitalisé le prix, pas la communication du rayon (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Whatsapp: Meta permet enfin de programmer des messages, on v (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Epargne salariale : comment partager les résultats de votre  (Journal du Net) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Pour apprendre à sauver la Terre d'un astéroïde, la Nasa en  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Black Friday : Amazon démarre fort avec ces 3 incontournable (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | "Nous nous opposons à la proposition de l'UE": sans surprise (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Les lunettes Meta dans le viseur de la justice néerlandaise (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Ces aspirateurs Tineco se vendent par milliers en novembre 2 (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Grand Theft Auto VI proves why efficiency isn’t a virtue (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | ASML en Chine : les Pays-Bas haussent le ton face à Washingt (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | New GeoServer RCE exploit chain seen in the wild two days af (CSO Online) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Remus malware steals Gmail messages via fake Google Sheets e (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Ladybird : ciel, un nouveau navigateur ! (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | North Korea-Linked PolinRider Poisons Over 7,600 GitHub Repo (The Hacker News) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Les plus jeunes le savent : voici comment avoir Netflix, Pri (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | MacBook Air M1 (2020) 13', 256Go : 51% de réduction (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-27 00:58 UTC | scoring | Ils ont quasiment tourné la page des plateformes trop chères (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-27 14:52 UTC | scoring | Carte bancaire : qui connaît vraiment votre code PIN ? (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-27 14:52 UTC | scoring | Si vos livrets sont pleins, voici l'offre IG qui bouscule la (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-27 14:52 UTC | scoring | Binance rétablit les retraits après le piratage de 6,3 Md$ d (Le Monde Informatique — Sécurité) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
@@ -6820,3 +6780,81 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-26 20:45 UTC | synthese | CONO: Chain of Neural Operators (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-26 20:45 UTC | synthese | Matched Calendar Controls for State-Conditional Conformal Pr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-26 20:45 UTC | synthese | When Should Gene Semantics Correct Graph-Based Perturbation  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:40 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2026-12-27 11:40 UTC | fetch | AI News | HTTP 403 |
+| 2026-12-27 11:42 UTC | synthese | Visual Coding: From Human Intent to Executable Visual Artifa (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Expertise-Aware Curriculum Planning over Skill Hierarchies u (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Mathformer: Controlled Agentic Reasoning for Real-world Auto (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | The Agent That Didn't Look: Causally Verified Detection of I (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Taming the Wild Evolution: Aligning Multi-Modal Temporal Kno (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | MetaEnv: Learning to Build an Agent-Native World (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Coding Agents Can Write Code. Can They Delete It? (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | BioBot: An AI-Powered, Retrieval-Augmented Question-Answerin (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Evolvable Out-Of-Distribution Detection (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Using Epistemic Observability in Agentic Systems for Combati (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Multivac-RSI: Enabling General Recursive Self-Improvement wi (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Benchmarking Tool-Grounded Intent Classification of Multimod (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Coordinating Domain-Specialized LLM Agents for Multi-City Tr (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Where to Place a Rank-One Update in a Frozen Looped Language (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | FPDou: Mastering DouDizhu with Fictitious Play (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | The Goodhart mirage: how frontier benchmarks distort ranking (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | S1bylSense: Recursive Verifier Improvement with System 1 as  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Modelling Trust through Interaction: Value-Based Reasoning f (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | ChromaMirrorHub and CycleARC: Geometric, Chromatic, and Forw (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Fuzzy matrix analysis in Gaussian PDMF space with applicatio (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Intuit-WAM: An Intuition-First World Action Model That Predi (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Agent-Venus: Advancing the Capability-Safety Frontier in Eff (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | From Artificial Intelligence to Synthesized Intelligence: To (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Session Master Kit: Running a Long-Lived Autonomous Loop (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | ResearchTree: Measuring the Research Horizon of Language Mod (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | The Harness: One Agent Harness for Anything that Acts (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Helpful to the User, Harmless to Others? A Live-Service Benc (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Busy Agents Act Like Humans: Embedding Psychology Experiment (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Did Your LLM Really Forget? Measuring Factual Recall During  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Physics-Informed Wiener Chaos Operators for It\^o Stochastic (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | JaxPeakFit : Accelerated Multi-Peak Fitting with JAX (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Band (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Selective Prototypical Alignment with Negative Mixup for Mul (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | RefractLoop: Decoupling Write Boundaries from Read Depth for (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Tilt and Hide: Instance-Optimal Identity Testing at Every Di (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | The Impact of Performance Variability on Neural Network Eval (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Training Variability as a Threat to Conclusion Validity: A V (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Nonlinear Label Budgets: How Geometry Determines Prediction  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Tapering Neural Networks with Temporally Aggregated First-Or (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Fusion of Molecular Experts: Large Language Models for Multi (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | SimGuard: Context-Aware Anomaly Filtering via Similarity-Gui (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Universal Approximation by Neural Flows with Separation Stru (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | SERESA: Selective Recurrence Restriction for State Space Dua (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Difficulty Is Not Capability: A Systematic Study of Speciali (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | When Combining Sources Improves Estimation but Hurts Retriev (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Binary Imbalanced Classification under Random Classification (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Probabilistic Robust Multi-Objective Bayesian Optimization v (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | DashFORL: Stabilizing and Accelerating Contact-Rich First-Or (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | A New Definition of True Negatives in Multiclass Classificat (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | What Attention Attends to in Hyperbolic PDE Operator Learnin (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Evaluating Antimicrobial Resistance Prediction Across Bacter (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Towards Minimax Optimal Regret Bounds for Stochastic Context (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Cluster Structure Predicts and Improves Transfer Across Grap (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | PARA: Patch-based Adaptive multi-Resolution, time-Advancing  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Marginal Optimization Value of Evidence for Constrained Allo (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Multiparameter Persistent Topological Laplacians for Drug Di (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Learning Theory of Mini-Batch SGD for Two-Layer Kolmogorov-A (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Learning Dynamics Reveal Adversarial Distance and Membership (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Distributed Natural Policy Gradients with Poissonized Determ (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Trajectory-Adaptive Stopping Rules for Muon and its Variants (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Integrating Heterogeneous Wearable Datasets for Fall Detecti (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Asynchronous RL Done Right: Balance the Nodes Before Boundin (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Less Precision, Less Forgetting: How Weight Precision Shapes (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Finding the Zeitgeist in Time Series Foundation Models (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | The Geometry of Action-Induced Change in World Models (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | The Geometry of Forgetting Depends on the Optimizer: Effecti (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Axisymmetry-informed Neural Operators (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Decision Assistants (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | FedSim: Topology-Aware Simulation of Geo-Distributed Federat (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | OAPC: Structured Multi-Agent Coordination for Scalable Coope (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Atom-Wise Capacity Scaling Shifts the Accuracy--Cost Frontie (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Generative sea ice forecasting with data-driven weather ense (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Distribution-Free Regularity Bounds for Diffusion Models (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Scheduling Cloud DNN Inference in Autonomous CPS (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Pretrain-Then-Calibrate: Enhancing Optimality-Feasibility Tr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-27 11:42 UTC | synthese | Deep learning for continuous lead-time prediction of thermoa (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
