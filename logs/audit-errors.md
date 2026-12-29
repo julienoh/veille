@@ -7657,3 +7657,74 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-29 00:54 UTC | fetch | VentureBeat — AI | HTTP 429 |
 | 2026-12-29 00:54 UTC | fetch | AI News | HTTP 403 |
 | 2026-12-29 00:55 UTC | dedup | Cyber — Menaces & vulnérabilités | groupe de doublons incohérent ignoré ({'sujet': 'Mistral AI breach', 'ids': [11], 'canonical_id': 11, 'raison': 'Un se) |
+| 2026-12-29 13:25 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2026-12-29 13:25 UTC | fetch | The Register — AI/ML | HTTP 403 |
+| 2026-12-29 13:25 UTC | fetch | AI News | HTTP 403 |
+| 2026-12-29 13:28 UTC | synthese | APUS-Reflex4-10M: A Unified Foundation Architecture for Zero (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Scaling Physical Intelligence through Verifiable Experience (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Flow-Driven Multi-Property Optimization with Preference-Cond (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | A$^3$-Nav: Hierarchical Active Perception for Training-Free  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Same Math, Different Paths? How Training Data Shapes Reasoni (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | CacheWhisper: Efficient Latent Communication for Multi-LLM C (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Exp (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Real-Time Computer Use Agents with Asymmetric Self-Play (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | From Trial Counts to Evidence: Effective Sample Sizes and a  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Hidden Markov model-based fault detection and diagnosis (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | V2X-NeSy: Learning What Not to Transmit in Cooperative 3D Pe (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Evidence Exposure and Gap Licensing in Source-Grounded Respo (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | A Spectral Perspective on Latent Diffusion Language Models (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Preference Elicitation through Natural Language Interaction  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Dr. Scout: Teaching Self-Evolving Search Agents Where to Sea (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | FieldForge-2: Conditional Crystal Flows Are Multi-Task Mater (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Lookup Is Not All You Need (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | From Model Points to Capability Surfaces: Efficient Training (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Agentic AI for Wireless Communications Research: Current Sta (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | A Lyapunov-Based World Model Approach for Tracking-Aware Sen (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Spatial-RSI: Recursive Harness Evolution for Agentic Spatial (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Team Agents for Multi-User Collaboration: Coordination Mecha (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | JETO: Joint Estimation of Treatment Assignment and Outcomes  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | GSAC: Guided Soft Actor Critic using Heterogeneous Demonstra (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Back to State: Explicit Physical State World Models for Cont (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | What Does Straight-Through SGD Converge To? Rounded Activati (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Wide Sparse Networks at the Speed of Narrow Dense Ones: N:M  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | A Reliable Reading of LLMs' Internal Representation of Code  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | The Variance of Cross-Validation in the Proportional Regime: (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Transformation Paths in Residual Networks and Neural Flows (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | The Convex Hull of Scalar Softmax Attention (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Robust Bayesian-Informed Predict-Update Neural Filtering for (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Batch-Invariant LLM Serving by Fixing the Reduction Order in (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | FrameRA: Frame-Anchored Low-Rank Adaptation for RLVR (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Weight-Space Programming for Cross-Species Aging Clocks: Pla (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Fair Generalization in Medical Imaging: Controlling Worst-Gr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | The Speed--Accuracy--Diversity Trilemma in Diffusion Languag (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | How Much Must a Diffusion Network Amplify Its Input? Bounds  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | U-Loop: Rethinking Recurrent Computation in Looped Transform (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | SPOT-FM: A Zero-Shot Hypothesis Test for Tabular Anomalies v (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Doubly Robust Causal Inference in Vertically Federated Data (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Optimal shot complexity for certifying gate updates in varia (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Position Without Positional Embeddings: A Directional Mechan (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Learn Only What Helps: Task-Prioritized Distillation from He (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Writing Features, Struggling to Classify: Inside Zero-Shot W (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Expressivity of Lightweight Decompose-and-Share Time-Series  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Hierarchical Causal Distillation: Selecting Sufficient Causa (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | How Programmable Is a Neural Network? A Theory of Sparse Wei (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | From Metals to Chips to Compute: Preregistered Tail Forecast (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Noise-tolerant Interest-Chain Distillation from Heterogeneou (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Large language models as knowledge-guided optimizers for int (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Open PIM: A Benchmark for External PIM Cancellation and a Br (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Cross-Task Reuse Can Preserve a Rule While a Transformer Tak (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Securing the Winning Ticket: Neural Network Architecture Lea (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Hypergraph-guided Complex Structure Enhancement for Accurate (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Understanding Unfaithful CoT through the Think-Say Gap (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Beyond Discrete Samples: Embeddings as Geometric Lenses on H (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Counterfactual explanations for kernel k-means clustering (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Low-rank tensors for estimating multi-dimensional Markov mod (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Does the Mask Know Where to Cut? Separating Topology from We (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | The Do-No-Harm Contract: Towards Modular Updating in Machine (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Subexponential-Time Agnostic Learning of Halfspace Compositi (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Energy Neurons: Learning with Adaptive Internal Energy Lands (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Gaussian Kernel Ladders: Cumulative Depth, Adaptive Selectio (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | How Wrong Can the Standard Error of Cross-Validation Be? Sha (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Bounding Token Divergence to Unlock Stable Reinforcement Lea (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-29 13:28 UTC | synthese | Understanding the NP-Completeness of ReLU Neural Network Ver (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
