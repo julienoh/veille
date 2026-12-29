@@ -6,24 +6,6 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 
 | Date UTC | Phase | Cible | Erreur |
 |---|---|---|---|
-| 2026-11-28 22:43 UTC | scoring | Black Friday Crosscall : la gamme STELLAR Chamonix est à pri (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Anthropic denies that Claude is ‘trained to sabotage work’ (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Le disque dur le plus prisé du Black Friday se trouve ici :  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Complément Livret A : des tonnes de français préfèrent laiss (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Il sait tout faire : voici pourquoi des centaines de Françai (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Black Week Deezer : 4 mois d’abonnement Premium à 1 euro par (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Samsung is testing a feature that changes the angle of photo (The Verge — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Affichée à un meilleur prix, cette Playstation 5 affole les  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Des milliers de Français échangent leur Livret A par ce plac (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | OpenAI’s new countersuit accuses Apple of ‘unlawfully pressu (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | College Board confirms data breach after unauthorized passwo (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Q-Dir and DesktopOK Windows utilities compromised to push Py (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Black Friday Lenovo : une tablette 11 pouces accessible et p (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Il s'écoule par conteneurs depuis son lancement : le nouveau (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Sakana AI’s CEO says its homegrown models are about more tha (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Black Friday streaming : cette offre Deezer s'arrache à la p (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Des milliers de Français en profitent cette semaine : voici  (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-28 22:43 UTC | scoring | Carrefour se fait dévaliser ses palettes de TV 4K Philips de (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-29 14:03 UTC | scoring | Comme un déstockage Carrefour : ce vélo électrique voit déjà (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-29 14:03 UTC | scoring | Redmagic l'écoule par palettes : cette tablette fait bien mi (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-29 14:03 UTC | scoring | Tout le monde en parle mais personne ne vous le dira, Amazon (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
@@ -7672,3 +7654,6 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-28 14:02 UTC | abandon | Mitigating Rank Collapse in Self-Attention Dynamics with Rec (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
 | 2026-12-28 14:02 UTC | abandon | Judging Without Gold: Gold-Free Estimation of LLM-Judge Accu (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
 | 2026-12-28 14:02 UTC | abandon | How Hybrid Language Models Use Attention and Recurrent State (arXiv cs.LG) | reporté faute de budget depuis plus de 72 h |
+| 2026-12-29 00:54 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2026-12-29 00:54 UTC | fetch | AI News | HTTP 403 |
+| 2026-12-29 00:55 UTC | dedup | Cyber — Menaces & vulnérabilités | groupe de doublons incohérent ignoré ({'sujet': 'Mistral AI breach', 'ids': [11], 'canonical_id': 11, 'raison': 'Un se) |
