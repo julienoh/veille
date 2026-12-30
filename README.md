@@ -290,8 +290,8 @@ Catégories actuelles :
   VentureBeat AI, TechCrunch AI, Wired AI, Ars Technica…
 - **Labos & éditeurs** : OpenAI, DeepMind, Anthropic (feed tiers),
   Hugging Face, NVIDIA…
-- **Recherche & veille technique** : arXiv cs.AI, arXiv cs.LG,
-  HF Daily Papers (feed tiers), EleutherAI, LessWrong AI
+- **Recherche & veille technique** : HF Daily Papers (feed tiers), EleutherAI,
+  LessWrong AI
 - **Automatisation & agents** : LangChain, LlamaIndex, n8n, Relevance AI
 
 ### Sources sans RSS officiel
@@ -424,10 +424,10 @@ Tous dans `digest.py`, section `Configuration` en haut du fichier.
 |---|---|---|
 | `INITIAL_LOOKBACK_HOURS` | 14 | Fenêtre de secours au premier run ou si `last_success.json` est absent/invalide. |
 | `FETCH_OVERLAP_MINUTES` | 60 | Chevauchement avant le dernier run réussi. `seen.json` retire les doublons. |
-| `MAX_ARTICLES_PER_SOURCE` | 50 | Budget phase 1 par source ; protège notamment contre les pics arXiv. |
+| `MAX_ARTICLES_PER_SOURCE` | 50 | Budget phase 1 par source ; protège contre les pics d'une source très volumineuse. |
 | `MAX_ARTICLES_PER_RUN` | 200 | Nombre maximal d'articles envoyés au scoring LLM sur un run. |
 | `ACCEPTED_DECISIONS` | `{"read_now", "read_later", "skim"}` | Inclut `skim` → retient ≈ tout score ≥ 3. Retirer `"skim"` pour ne garder que les score 4-5 ; retirer aussi `"read_later"` pour un digest "urgent only". |
-| `MAX_ARTICLES_PER_CATEGORY` | 20 | Baisser à 10 si une catégorie déborde. Garde-fou contre les pics de volume (ex: arXiv). |
+| `MAX_ARTICLES_PER_CATEGORY` | 20 | Baisser à 10 si une catégorie déborde. Garde-fou contre les pics de volume. |
 | `SEEN_RETENTION_DAYS` | 14 | Fenêtre de déduplication URL. 14 jours = un article vu cette semaine ne reviendra pas la semaine prochaine. |
 | `FETCH_TIMEOUT_SECONDS` | 15 | Attente maximale par flux RSS. |
 | `LLM_TIMEOUT_SECONDS` | 60 | Attente maximale par appel LLM. |
@@ -845,8 +845,6 @@ jamais dans le repo.
 - **Filtre cybersécurité dédié** : ajouter CERT-FR, ANSSI alertes, CISA KEV
   dans une catégorie "Cyber FR" avec un prompt de scoring spécialisé
   (criticité CVE, périmètre DICP…).
-- **Pré-filtre arXiv par mots-clés** : avant la phase 1, filtrer les titres
-  arXiv par liste de mots-clés pertinents pour réduire le volume entrant.
 
 ### Long terme
 

@@ -118,6 +118,9 @@ documentait 3 déclencheurs mais le workflow n'en avait que 2.
 
 - **2026-08-07** — Plafonds appliqués avant le scoring LLM : 50 articles par
   source et 200 par run, avec priorité aux articles datés les plus récents
+- **2026-12-30** — Flux arXiv cs.AI et cs.LG retirés
+  → environ 100 évaluations par run, soit près des deux tiers de la dépense
+  estimée, pour une rubrique « IA — Recherche » surtout remplie de scores 3
 
 ### Observabilité du scoring
 
@@ -177,8 +180,6 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 
 - Catégorie "Cyber FR" dédiée avec CERT-FR, ANSSI, CISA KEV +
   prompt de scoring spécialisé (criticité CVE, DICP)
-- Pré-filtre arXiv par mots-clés avant le scoring
-  (réduire le volume entrant sur cette source très bruyante)
 - Déduplication cross-sources via clustering de titres
   (embeddings ou Jaccard sur tokens)
 

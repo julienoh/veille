@@ -80,7 +80,7 @@ ACCEPTED_DECISIONS = {"read_now", "read_later", "skim"}  # Décisions qui passen
                                                          # Avec le mapping du SCORING_PROMPT
                                                          # (5→read_now, 4→read_later, 3→skim),
                                                          # cela revient à retenir tout score >= 3.
-MAX_ARTICLES_PER_CATEGORY = 20     # Garde-fou contre les pics de volume (ex: arXiv)
+MAX_ARTICLES_PER_CATEGORY = 20     # Garde-fou contre les pics de volume
                                    # qui exploseraient la facture du LLM de synthèse.
 SEEN_RETENTION_DAYS = 14           # Fenêtre de déduplication. Au-delà, l'entrée
                                    # est purgée → un article peut réapparaître après.

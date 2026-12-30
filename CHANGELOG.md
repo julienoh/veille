@@ -15,6 +15,11 @@ Le projet suit un versionnement informel (pas de tags pour l'instant).
 - **Colonne `Coût`** dans `logs/audit-summary.md`, renseignée pour chaque run, même
   sans bulletin (FR-028). Les lignes antérieures affichent `—`.
 
+### Removed — 2026-12-30
+- **Flux arXiv cs.AI et cs.LG** retirés de `sources.opml`. Les 1 463 articles en
+  attente, tous issus de ces deux flux, sont écartés sans évaluation :
+  `pending.json` est vidé (liste complète dans l'historique Git, commit `1be3515`).
+
 ### Fixed — 2026-12-20 : aucune panne silencieuse, aucun article perdu
 
 Motif : du 7 novembre au 20 décembre 2026, les crédits OpenRouter épuisés ont
