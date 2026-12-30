@@ -6,19 +6,6 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 
 | Date UTC | Phase | Cible | Erreur |
 |---|---|---|---|
-| 2026-11-29 23:02 UTC | scoring | From smart contact lenses to smart bandages, tech is getting (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Jensen Huang scheduled to testify before Congress this week (The Verge — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Whatever you do with AI, don’t use it to secretly record you (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Backdoored PHP Obfuscator, (Sun, Nov 29th) (SANS ISC) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Introuvable ailleurs, ce pack Nintendo Switch 2 Zelda se fai (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Fortnite, PUBG, Call of Duty Mobile... Voici l'accessoire in (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Personne n'en parle alors qu'il propose 5,5% brut : quel est (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Rocket, an Indian rival to Lovable and Replit, is shutting d (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | New Balance Japan suffers breach exposing 3.7 million custom (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Redevance BBC : le Royaume-Uni envisage de faire payer les f (Frenchweb) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Il n'y a qu'au mois de novembre que l'on peut trouver des TV (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Pubs incessantes et zapping bloqué ? L'astuce pour débloquer (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
-| 2026-11-29 23:02 UTC | scoring | Webz.io launches self-service dark web APIs with free monthl (BleepingComputer) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-30 16:45 UTC | scoring | Google backtracks on controversial AI training policy (TechCrunch — AI) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-30 16:45 UTC | scoring | Nvidia annonce renforcer le contrôle de l'utilisation de ses (BFM Tech) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
 | 2026-11-30 16:45 UTC | scoring | ☕️ Fuites de données : au tour du CHU de Bordeaux (Next.ink) | APIStatusError: Error code: 402 - Insufficient credits. Add more using https://openrouter.ai/settings/credits |
@@ -7768,3 +7755,78 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-29 22:43 UTC | synthese | Synthetic Lethality in Language Models (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-29 22:43 UTC | synthese | One More Fit Can Eliminate Variance Overestimation in Cross- (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-29 22:43 UTC | synthese | Explainable Reinforcement Learning with Continuous Action Co (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:40 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2026-12-30 12:40 UTC | fetch | AI News | HTTP 403 |
+| 2026-12-30 12:44 UTC | synthese | When Agents Can Rewrite Model Weights (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Don't Summarize, Tether: Breaking Epistemic Decoupling in Lo (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Auto-Chroma: Automating the Design of Test-Time Time-Series  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | d3LLM-v2: Ultra-Fast Agentic Diffusion LLM via Reward Gating (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | SwitchPoint: Learning When an Autonomous Post-Training Agent (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | When Every Layer Says Success: Independent Measurement of Si (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Reusing Trainable States, Not Just Solutions: Policy-Archive (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution f (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | QuantitativeFinance-Bench: Benchmarking AI Agents on Real-Wo (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | PolySync: LLM-Agent-Driven Polypropylene Scheduling System (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | SEAMS: Harness Self-Evolution with Adaptive Modification Sco (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Human, AI, or Both? Visual Vocabulary and Mental Models of C (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | CCMamba: Rank-Aware State-Space Modeling from Causal Scans t (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Validator Acceptance Alone Does Not Establish Behavioral Fid (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | GridOPA: A Large Language Model Agent for Cyber-Physical Pow (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | AFORTS: Reflective Tree Search with Pareto Guidance for Agen (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | GameLoop: Recurrent Decision Model for Real-Time Visual Game (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Where Should This Agent Go? Path-Directed Testing for LLM Ag (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Suppression or Relocation? Safe-Anchored Relocation for LLM  (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | ModuleFit: Preserving Module Composition in Model Merge (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | PEN-EVAL: A Pen-Trajectory Reasoning Benchmark for Multimoda (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | When is a verification gate safe? An exact characterisation, (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | ZYMA: falsification-driven self-evolving modeling across mul (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | CropYield-Bench: A Benchmark for Multivariate Time Series-Ba (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | SkillMonitor: Applicability-Driven Dynamic Skill Injection f (arXiv cs.AI) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | General-purpose tabular foundation models outperform domain  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | VarLagNet: Variable-Specific Lag Routing for Multivariate Ti (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Parameterized Physics-Informed Learning with a Unified Set-B (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | CAPS: Taming Failure Tails in RLVR Without Rewarding Surrend (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | crBH: Conformal Top-$k$ Selection with False Discovery Rate  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Quantum-Enhanced Latent Factorization of Tensors for Represe (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Session Identity Is Not Longitudinal Identity: Auditing and  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Statistical Inference for Federated Learning with Compressed (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | 3-WL in Depth: Universal Graph Identification via Iterated L (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Fisher-Geometric Sharpness, Local SGD Fluctuations, and the  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Equivariance and Minimum Head Counts in Looped Self-Attentio (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | SLA-UCB: Retargetable LLM Routing Under Request-Level Outcom (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Multi-Objective Dueling Bandits for Fixed-Confidence Pareto  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | A Landscape Theory of Association: Paths and Choices in Repr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Infinite-Width Limit of Transformers via Tensor Programs (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Distributional Bayesian Robust Financial Trading with Advers (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Relative Weight Allocation: A New Paradigm for Expressivity  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Off-Support Geometry of Few-Step Diffusion and Flow Matching (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Learning Progressive Frame Compression in Speech Encoders (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Learning to Correct Attention Output for Key-Value Cache Mer (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | LEAP: LLM-Empowered Adaptive Portfolio Discovery for Instanc (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Drift, Computation, and Prediction: Toward an Optimization F (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Beyond Oracle Headroom: Evaluating Context Selection in Tabu (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Static Direction Selection for Compressed Key Caches (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Loop-Aware Compression for Looped Mixture-of-Experts: Pass-S (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | EMBER: Benchmarking EEG-to-Multimodal Retrieval and Reconstr (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | On the Validity of Machine Learning Evaluation for Gait-Base (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Escaping Exploitation by Enforcing Exploration in LLM Agents (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Brain Perception Decoder: Reconstructing Long-Form Videos, S (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Iterative feedback-based time-series anomaly detection with  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Privacy-Preserving Adaptive-Regularized Federated Latent Fac (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Context-aware hierarchical GNN with temporal-decay graph dif (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Models and Their Worlds: Representation, Generation, and Bio (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | In Search of Lost Consistency in Dataset Distillation (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | TurboDecode: Ultra-Wide Speculative Decoding for Hybrid Recu (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Variance Reduction in LLM Evaluation via Unbiased Adaptive A (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Overlooked Tangential Dilemma in Continual Learning: Stabili (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | The Watermelon Game: Can Looped Transformers Compose What Th (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | ISPO: Correcting Policy-Induced Value Lag in PPO via Importa (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Quantile Models of Outage Share at Grid-Monitored Sites: Pre (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Recursive Structure Discovery as an Inductive Bias for Symbo (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | How Long Can a Delta-Rule Memory Keep a Changing Fact? (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Reducing Count Error in Synthetic Tables with Raking and Cou (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Coordinated Concept Erasure for Multimodal Similarity Models (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Where the Policy Moves Matters: Capability Preservation via  (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | TabJEPA: Learning Whom to Match for Synthetic Tabular Genera (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 12:44 UTC | synthese | Programmatic Reasoning with Structural Schema: A Unified Fra (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
