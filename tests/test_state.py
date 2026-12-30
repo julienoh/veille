@@ -4,9 +4,11 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 import audit
 import state
+from fakes import Workspace
 
 UTC = timezone.utc
 
@@ -79,6 +81,35 @@ class StateFilesTests(unittest.TestCase):
         self.assertEqual(closed["runs_failed"], 2)
         self.assertIsNone(st["outage"])
         self.assertIsNone(state.close_outage(st))
+
+
+class DailySlotTests(unittest.TestCase):
+    """FR-034 : un seul digest planifié par jour, compté de 6 h à 6 h à Paris."""
+
+    def test_day_runs_from_6am_to_6am_in_paris(self):
+        def utc(*args):
+            return datetime(*args, tzinfo=timezone.utc)
+
+        done = utc(2026, 12, 30, 5, 17)  # 6 h 17 à Paris, heure d'hiver
+        self.assertTrue(state.already_ran_today(utc(2026, 12, 30, 9, 17), done))
+        self.assertTrue(state.already_ran_today(utc(2026, 12, 31, 4, 59), done))   # 5 h 59 : encore la veille
+        self.assertFalse(state.already_ran_today(utc(2026, 12, 31, 5, 17), done))
+        self.assertFalse(state.already_ran_today(utc(2026, 7, 2, 4, 17), utc(2026, 7, 2, 3, 59)))  # été : 6 h 17 et 5 h 59
+        self.assertFalse(state.already_ran_today(done, None))
+
+    def test_only_a_scheduled_slot_is_skipped(self):
+        import digest
+        from outcome import Run
+
+        now = datetime.now(timezone.utc)
+        for event, last, runs in (("schedule", now, 0), ("schedule", now - timedelta(days=1), 1),
+                                  ("workflow_dispatch", now, 1)):
+            with self.subTest(event=event, last=last), Workspace([]), \
+                    mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": event}), \
+                    mock.patch.object(digest, "run_pipeline", return_value=Run(started_at=now, outcome="publie")) as run:
+                state.save_last_success(last)
+                self.assertEqual(digest.main(), 0)
+                self.assertEqual(run.call_count, runs)
 
 
 if __name__ == "__main__":

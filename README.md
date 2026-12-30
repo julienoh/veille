@@ -5,7 +5,7 @@ puis synthétise avec des LLM, expose un flux RSS consommable dans Reeder (iOS).
 
 **URL du digest** : https://julienoh.github.io/veille/digest.xml
 **Licence** : MIT
-**Fréquence** : 3 digests/jour (7h, 13h, 19h heure de Paris)
+**Fréquence** : 1 digest par jour, le matin (heure de Paris)
 **Infra** : gratuite (GitHub Actions + Pages) ; seule dépense = l'API LLM
 
 ---
@@ -37,7 +37,7 @@ modèles sont configurables dans `digest.py` ; n'importe quel fournisseur suppor
 sources.opml
     │
     ▼
-digest.py  ←─── cron 3x/jour (GitHub Actions)
+digest.py  ←─── cron 1x/jour (GitHub Actions)
     │
     ├── 1. Charge les sources depuis l'OPML et l'état (state.json, pending.json)
     ├── 2. Calcule la fenêtre depuis le dernier run réussi (last_success.json)
@@ -180,7 +180,8 @@ veille/
 ├── .claude/skills/           # Commandes /speckit-* pour Claude Code
 ├── .github/
 │   └── workflows/
-│       └── digest.yml        # Workflow GitHub Actions (cron + deploy)
+│       ├── digest.yml        # Workflow GitHub Actions (cron + deploy)
+│       └── tests.yml         # Tests seuls, à chaque push sur main
 ├── .specify/                 # Outillage Spec Kit et constitution du projet
 ├── specs/
 │   └── 001-pipeline-veille/  # Spec de référence : exigences, plan, tâches, contrats
@@ -265,8 +266,9 @@ directement à la synthèse.
 **`state.json`** : dernier bulletin publié (pour le garder visible pendant une
 panne), panne en cours et santé de chaque source.
 
-**`digest.yml`** : workflow GitHub Actions. Trois déclencheurs : cron 3x/jour,
-`workflow_dispatch` (bouton manuel), push sur main. L'étape du digest tourne en
+**`digest.yml`** : workflow GitHub Actions. Deux déclencheurs : cron (un digest
+par jour, cf. §6 « Horaires des runs ») et `workflow_dispatch` (bouton manuel).
+Un push sur main ne lance que `tests.yml`. L'étape du digest tourne en
 `continue-on-error` pour que l'état, le flux et les journaux soient toujours
 commités et publiés ; une dernière étape fait échouer le run si le digest a
 échoué.
@@ -520,14 +522,17 @@ score + tag + raison. Un taux de
 rétention durablement à 0% (cf. colonne `Retenue%` du summary) peut être
 légitime (rubric strict + feeds hors-cible) ou signaler un prompt trop sévère.
 
-### Horaires des runs (cron & DST)
+### Horaires des runs
 
-Le cron GitHub Actions est interprété en UTC, **sans gestion du DST**. Le
-schedule `0 5,11,17` vise 7h/13h/19h Paris en **heure d'été** (UTC+2) ; en
-hiver (UTC+1) les runs tombent 1h plus tôt (6h/12h/18h Paris). Compromis assumé.
-Note aussi que GitHub **retarde fréquemment** les runs `schedule` (souvent
-1-2h) et peut en sauter sous forte charge : un digest qui semble « manquant »
-est le plus souvent juste décalé. La collecte ne dépend plus de l'heure théorique
+Un seul digest par jour, avec quatre créneaux, à l'heure de Paris été comme
+hiver : 6h17, 8h17, 10h17 et 11h47. Le premier qui aboutit produit le digest ;
+les suivants affichent « Créneau ignoré » et ne modifient rien. Si un créneau
+échoue ou n'est pas lancé, le suivant prend le relais. La journée compte de 6h à
+6h ; un run à la demande qui aboutit compte aussi comme le digest du jour.
+
+GitHub **retarde fréquemment** les runs `schedule`, parfois de plusieurs heures,
+et peut en sauter : le digest peut donc arriver dans l'après-midi. Pour l'avoir
+tout de suite : **Actions → Build digest → Run workflow**. La collecte ne dépend pas de l'heure théorique
 du cron : elle repart de `last_success.json`, avec 60 minutes de chevauchement.
 
 ### Un feed casse (erreur 404, timeout)
@@ -600,8 +605,9 @@ Depuis le 2026-12-20, toutes les actions du workflow tournent sous Node.js 24
 GitHub refuse un push qui modifie `.github/workflows/` si le jeton utilisé n'a
 pas la permission **Workflows**. Avec un jeton fine-grained (cas du GitHub CLI
 `gh`) : Settings → Developer settings → Fine-grained tokens → le jeton →
-Repository permissions → **Workflows : Read and write**. Tout push sur `main`
-qui touche autre chose que du Markdown déclenche un run du digest.
+Repository permissions → **Workflows : Read and write**. Un push sur `main` ne
+lance que les tests ; pour essayer un changement en production, lancer le digest
+à la main (**Actions → Build digest → Run workflow**).
 
 ### Faire évoluer ou auditer le projet (Spec Kit)
 
@@ -764,9 +770,9 @@ gratuitement. SQLite sur le runner Actions serait réinitialisé à chaque run
 
 ### Pourquoi `last_success.json` plutôt qu'une fenêtre fixe ?
 
-Les horaires 7h/13h/19h comportent deux écarts de 6h et un écart nocturne de
-12h. Une fenêtre fixe de 8h laissait donc 4h non couvertes chaque nuit. L'état
-du dernier run réussi couvre aussi les retards, les crons sautés et les échecs ;
+L'écart entre deux digests varie de plusieurs heures selon le retard de GitHub :
+une fenêtre fixe laisserait des trous. L'état du dernier run réussi couvre aussi
+les retards, les crons sautés et les échecs ;
 le chevauchement d'une heure est sans coût fonctionnel grâce à `seen.json`.
 
 ### Pourquoi plafonner avant le scoring ?
@@ -795,7 +801,7 @@ supplémentaire et peuvent être couverts par des tests unitaires.
 ### Pourquoi un seul item RSS par run ?
 
 Le digest est un **bulletin éditorial**, pas un agrégateur. Un item par run
-dans Reeder = "1 nouveau bulletin" 3×/jour, avec tout le contenu dedans.
+dans Reeder = "1 nouveau bulletin" par jour, avec tout le contenu dedans.
 Plus lisible qu'une liste de 20 items atomiques. Inconvénient : si on veut
 marquer un article spécifique comme "à relire", c'est moins pratique
 (alternative possible : mode hybride avec un item par article retenu +

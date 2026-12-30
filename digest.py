@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 import traceback
@@ -804,8 +805,18 @@ def _finalize(
 
 
 def main() -> int:
-    """Point d'entrée : exécute un run et renvoie le code de sortie."""
-    run = run_pipeline()
+    """Point d'entrée : exécute un run et renvoie le code de sortie.
+
+    Un créneau planifié s'arrête si la journée a déjà son digest ; un run à la
+    demande s'exécute toujours (FR-034).
+    """
+    now = datetime.now(timezone.utc)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and state_store.already_ran_today(
+        now, state_store.load_last_success()
+    ):
+        print("Créneau ignoré : un run a déjà abouti aujourd'hui.")
+        return 0
+    run = run_pipeline(now)
     print(f"RESULTAT={run.outcome} CAUSE={run.cause or '-'}")
     return exit_code(run.outcome)
 

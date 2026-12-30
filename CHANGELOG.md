@@ -15,6 +15,15 @@ Le projet suit un versionnement informel (pas de tags pour l'instant).
 - **Colonne `Coût`** dans `logs/audit-summary.md`, renseignée pour chaque run, même
   sans bulletin (FR-028). Les lignes antérieures affichent `—`.
 
+### Changed — 2026-12-30
+- **Un digest par jour, le matin**, au lieu de trois (FR-034, règle reprise de
+  `super_rss`, spec 004, FR-001 et FR-016). Quatre créneaux, à 6h17, 8h17, 10h17
+  et 11h47 heure de Paris : le premier qui aboutit produit le digest, les suivants
+  s'arrêtent sans rien modifier. Un run à la demande s'exécute toujours.
+- **Un push sur `main` ne lance plus de digest**, seulement les tests (`tests.yml`).
+- Le workflow lit la tête de branche : un créneau mis en attente voit l'état
+  enregistré par le run précédent.
+
 ### Removed — 2026-12-30
 - **Flux arXiv cs.AI et cs.LG** retirés de `sources.opml`. Les 1 463 articles en
   attente, tous issus de ces deux flux, sont écartés sans évaluation :

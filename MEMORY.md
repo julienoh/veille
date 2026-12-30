@@ -11,7 +11,7 @@
 ## État actuel
 
 Pipeline de curation RSS → digest IA **opérationnel en production** depuis
-le 2026-04-19. Tourne 3x/jour via GitHub Actions, synthétise avec DeepSeek
+le 2026-04-19. Tourne une fois par jour via GitHub Actions, synthétise avec DeepSeek
 via OpenRouter (`deepseek-v4-flash` pour le filtrage, `deepseek-v4-pro` pour
 la synthèse), servi par GitHub Pages, consommé dans Reeder iOS.
 
@@ -76,6 +76,10 @@ documentait 3 déclencheurs mais le workflow n'en avait que 2.
   sur `**.md` et `LICENSE`
   → permet de tester un changement de code immédiatement sans attendre
   le cron, sans re-générer un digest pour les modifs de doc seules
+  (remplacé le 2026-12-30 : un push ne lance plus que les tests)
+- **2026-12-30** — Un digest par jour, le matin, au lieu de trois : quatre
+  créneaux entre 6h et 12h, le premier qui aboutit produit le digest
+  → même règle que `super_rss` (spec 004, FR-001 et FR-016)
 
 ### Modèles LLM
 
@@ -231,8 +235,8 @@ shared hosting (incompatible Wallabag) ou un VPS (compatible) ?
 
 **Faire évoluer le projet** : passer par Spec Kit (`/speckit-specify` →
 `plan` → `tasks` → `implement` → `converge`). `/speckit-converge` sert aussi
-d'audit périodique. Jamais de commit ni de push sans accord explicite : un
-push sur `main` déclenche un run de production.
+d'audit périodique. Jamais de commit ni de push sans accord explicite : le
+digest de production s'exécute depuis `main`.
 
 **Au début d'une nouvelle conversation** (si MCP GitHub activé) :
 Claude lit ce fichier en premier pour reprendre le contexte sans avoir

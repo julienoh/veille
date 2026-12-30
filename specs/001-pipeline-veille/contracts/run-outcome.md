@@ -10,7 +10,13 @@
 
 Dernière ligne de la sortie standard : `RESULTAT=<resultat> CAUSE=<cause ou ->`.
 
+Un créneau planifié dont la journée a déjà son digest (FR-034) affiche `Créneau ignoré`, renvoie 0 et
+ne modifie aucun fichier.
+
 ## Workflow `.github/workflows/digest.yml`
+
+Déclenché à 6 h 17, 8 h 17, 10 h 17 et 11 h 47, heure de Paris, et à la demande. Un push ne lance que
+`tests.yml`.
 
 1. Les tests s'exécutent ; un échec arrête le job avant tout appel LLM (FR-035).
 2. `Run digest` s'exécute avec `continue-on-error: true`.

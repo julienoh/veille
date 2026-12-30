@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import audit
 
@@ -102,6 +103,14 @@ def load_last_success(path: str | Path = LAST_SUCCESS_FILE) -> datetime | None:
     if value is None and data.get("last_success_at"):
         audit.record_message("state", str(path), "date last_success_at invalide")
     return value
+
+
+def already_ran_today(now: datetime, last_success: datetime | None) -> bool:
+    """Vrai si un run non en échec a eu lieu dans la journée, comptée de 6 h à 6 h à Paris (FR-034)."""
+    def day(t: datetime):
+        return (t.astimezone(ZoneInfo("Europe/Paris")) - timedelta(hours=6)).date()
+
+    return last_success is not None and day(last_success) == day(now)
 
 
 def save_last_success(run_ts: datetime, path: str | Path = LAST_SUCCESS_FILE) -> None:

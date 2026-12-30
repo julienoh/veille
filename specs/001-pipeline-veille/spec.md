@@ -16,7 +16,7 @@ actuel, afin que l'audit de convergence révèle les écarts."
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Lire un digest pertinent plusieurs fois par jour (Priority: P1)
+### User Story 1 - Lire un digest pertinent chaque matin (Priority: P1)
 
 Le lecteur, responsable sécurité ou technique, reçoit dans son lecteur RSS un bulletin en français
 qui résume l'essentiel des sources suivies, sans avoir à les parcourir lui-même.
@@ -36,6 +36,10 @@ contient les articles attendus, classés par catégorie, avec des liens valides.
    produit, **Then** l'événement est présenté une fois, à partir de l'article de référence.
 4. **Given** des articles tous évalués mais aucun pertinent, **When** le run se termine, **Then** le
    bulletin précédent reste en place et le run est consigné comme « rien de pertinent ».
+5. **Given** un run non en échec dans la journée, **When** un autre créneau démarre, **Then** il s'arrête
+   sans collecte, sans appel LLM et sans rien modifier.
+6. **Given** un premier créneau en échec ou jamais lancé, **When** le créneau suivant démarre, **Then** il
+   produit le digest de la journée.
 
 ---
 
@@ -256,8 +260,11 @@ modèle par configuration et relancer.
 - **FR-032**: Le système MUST exclure tout secret des journaux et des fichiers publiés.
 - **FR-033**: Le système MUST permettre de changer le modèle de filtrage ou de synthèse par la seule
   configuration.
-- **FR-034**: Le système MUST s'exécuter trois fois par jour et à la demande, sans que deux runs
-  modifient l'état en même temps.
+- **FR-034**: Le système MUST produire un digest planifié par jour, attendu le matin, ou plus tard si
+  l'outil d'exécution prend du retard. Il MUST prévoir quatre créneaux entre 6 h et 12 h, heure de Paris ;
+  un créneau MUST s'arrêter sans rien modifier si un run non en échec a déjà eu lieu dans la journée,
+  comptée de 6 h à 6 h. Un run à la demande s'exécute toujours. Une modification du dépôt lance les tests,
+  pas un digest. Deux runs MUST NOT modifier l'état en même temps.
 - **FR-035**: Le système MUST refuser de s'exécuter en production si ses tests automatisés échouent.
 
 ### Key Entities

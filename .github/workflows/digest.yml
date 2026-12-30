@@ -3,20 +3,14 @@ name: Build digest
 
 on:
   schedule:
-    # Cible : 7h, 13h, 19h heure de Paris. GitHub Actions ne gère pas le DST
-    # (cron toujours interprété en UTC), il faut donc choisir une saison.
-    # On optimise pour l'heure d'été (UTC+2), la majorité de l'année :
-    #   5,11,17 UTC = 7h, 13h, 19h Paris en été / 6h, 12h, 18h Paris en hiver
-    # (donc 1h trop tôt l'hiver — compromis assumé).
-    - cron: '0 5,11,17 * * *'
+    # Un digest par jour (FR-034) : le premier créneau qui aboutit le produit, les
+    # suivants s'arrêtent aussitôt (digest.py : main). GitHub retarde ou saute
+    # surtout les runs prévus à l'heure pile, d'où les minutes creuses.
+    - cron: '17 6,8,10 * * *'
+      timezone: "Europe/Paris"
+    - cron: '47 11 * * *'
+      timezone: "Europe/Paris"
   workflow_dispatch:   # bouton "Run workflow" manuel
-  push:
-    branches: [main]
-    # On exclut les fichiers de doc pour ne pas re-générer un digest
-    # à chaque modification de README/CHANGELOG/MEMORY.
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
 
 permissions:
   contents: write      # commit seen/last_success/digest + déploiement Pages
@@ -37,6 +31,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # Tête de branche, et non le commit du déclenchement : un créneau mis en
+          # attente doit voir l'état enregistré par le run qui le précédait.
+          ref: ${{ github.ref_name }}
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -71,7 +69,7 @@ jobs:
         with:
           name: audit-details-${{ github.run_id }}
           path: logs/audit-details.md
-          if-no-files-found: warn
+          if-no-files-found: ignore   # aucun détail si le créneau est ignoré
           retention-days: 30
 
       - name: Commit & push generated files
