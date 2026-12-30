@@ -114,7 +114,7 @@ def log_run(
             scoring (clés attendues : score_phase1, decision, tag, raison,
             title, source, link).
         metrics: dict avec les clés outcome, trouves, read_now, read_later, skim,
-            archive, doublons, sources_ko, reportes, abandonnes, echecs,
+            archive, doublons, sources_ko, reportes, abandonnes, echecs, cout,
             filtering_model, synthesis_model.
         other_articles: articles reportés ou abandonnés sur ce run (clés status,
             title, link, source, motif), ajoutés au détail.
@@ -247,6 +247,7 @@ def _write_summary(run_ts: datetime, metrics: dict) -> None:
         "Sources KO": metrics.get("sources_ko", 0),
         "Err": err_cell,
         "Retenue%": retenue,
+        "Coût": metrics.get("cout", "—"),
     }
     line = "| " + " | ".join(str(values[c]) for c in SUMMARY_COLUMNS) + " |\n"
 
@@ -270,6 +271,7 @@ def _summary_header() -> str:
         "- `Sources KO` : sources en erreur sur ce run (détail : sources-health.md).\n"
         "- `Err` : erreurs survenues (cliquable → audit-errors.md).\n"
         "- `Retenue%` : (RN + RL + Skim) / Trouvés.\n"
+        "- `Coût` : total facturé par le fournisseur LLM, runs sans bulletin compris.\n"
         "\n"
         + SUMMARY_TABLE_HEADER
         + "|---|---|---|---|" + "---:|" * (len(SUMMARY_COLUMNS) - 4) + "\n"
@@ -279,6 +281,7 @@ def _summary_header() -> str:
 SUMMARY_COLUMNS = [
     "Date UTC", "Résultat", "Filtrage", "Synthèse", "Détectés", "Trouvés", "RN", "RL", "Skim",
     "Arch", "Dédup", "Reportés", "Abandonnés", "Échecs", "Sources KO", "Err", "Retenue%",
+    "Coût",
 ]
 SUMMARY_TABLE_HEADER = "| " + " | ".join(SUMMARY_COLUMNS) + " |\n"
 

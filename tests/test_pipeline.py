@@ -275,6 +275,13 @@ class BudgetTests(unittest.TestCase):
             html = ws.json("state.json")["last_bulletin"]["html"]
             self.assertTrue(html.endswith("<strong>Coût du run</strong> : 0,031 $"), html[-80:])
             self.assertIn("0,031 $", ws.read("output/digest.xml"))
+            self.assertIn("| 0,031 $ |", ws.read("logs/audit-summary.md"))
+
+    def test_cost_of_a_run_without_bulletin_is_in_the_summary(self):
+        with Workspace(SOURCES) as ws:
+            run = digest.run_pipeline(NOW, digest.Deps(http_get=http_ok(), llm_call=FakeLLM(score=2, cost=0.01)))
+            self.assertEqual(run.outcome, RIEN_DE_PERTINENT)
+            self.assertIn("| 0,060 $ |", ws.read("logs/audit-summary.md"))
 
     def test_budget_exhausted_during_synthesis_defers_with_evaluation(self):
         with Workspace(SOURCES) as ws:

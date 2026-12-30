@@ -12,6 +12,8 @@ Le projet suit un versionnement informel (pas de tags pour l'instant).
   dollars, facturé par le fournisseur LLM (`usage.cost` d'OpenRouter), signalé
   partiel ou « inconnu » si des prix manquent (spec 001, FR-036 ; règle reprise de
   `super_rss`, spec 004, FR-017).
+- **Colonne `Coût`** dans `logs/audit-summary.md`, renseignée pour chaque run, même
+  sans bulletin (FR-028). Les lignes antérieures affichent `—`.
 
 ### Fixed — 2026-12-20 : aucune panne silencieuse, aucun article perdu
 

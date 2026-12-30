@@ -60,6 +60,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(migrated), len(audit.SUMMARY_COLUMNS))
         self.assertEqual(migrated[audit.SUMMARY_COLUMNS.index("Résultat")], "—")
         self.assertEqual(migrated[audit.SUMMARY_COLUMNS.index("Trouvés")], "10")
+        self.assertEqual(migrated[audit.SUMMARY_COLUMNS.index("Coût")], "—")
         current = dict(zip(audit.SUMMARY_COLUMNS, audit._split_row(rows[1])))
         self.assertEqual((current["Résultat"], current["Reportés"], current["Abandonnés"], current["Échecs"]),
                          ("degrade", "2", "1", "3"))

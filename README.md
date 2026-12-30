@@ -622,8 +622,9 @@ Chaque bulletin se termine par `Coût du run : 0,031 $` : la somme des prix
 qu'OpenRouter déclare avoir facturés (`usage.cost`) pour tous les appels du run,
 articles archivés compris. Le total est signalé « partiel » si un appel n'a pas
 de prix connu, par exemple après un délai dépassé. L'API Anthropic ne déclare pas
-de prix : avec un modèle `anthropic/`, le coût est partiel ou « inconnu ». Un run
-sans bulletin n'affiche pas son coût.
+de prix : avec un modèle `anthropic/`, le coût est partiel ou « inconnu ». La
+colonne `Coût` de `logs/audit-summary.md` le donne pour chaque run, même sans
+bulletin.
 
 ### Détecter un volume anormal
 
@@ -664,6 +665,7 @@ Une ligne par run. À consulter en passant pour spotter une anomalie globale.
 | `Sources KO` | Sources en erreur sur ce run | 0-3 |
 | `Err` | Erreurs survenues, cliquable → ouvre `audit-errors.md` | 0 idéalement |
 | `Retenue%` | `(RN + RL + Skim) / Trouvés` — taux de retenue | 20-40% |
+| `Coût` | Total facturé par le fournisseur LLM (cf. « Suivre le coût d'un run ») ; `—` pour les runs antérieurs à la colonne | `0,050 $` |
 
 Signaux d'alerte : `Retenue% > 50%` (prompt trop laxiste ou profil cible trop
 large), `Retenue% < 5%` sur plusieurs runs (sources sèches ou prompt trop

@@ -22,7 +22,7 @@ valeur par défaut : vide, ou fenêtre de 14 h.
 | `audit-details.md` | non (artefact Actions) | un article évalué, reporté ou abandonné, avec score, décision, raison ou motif | 30 jours |
 
 Colonnes du résumé : Date UTC · Résultat · Filtrage · Synthèse · Trouvés · RN · RL · Skim · Arch ·
-Dédup · Reportés · Abandonnés · Échecs · Sources KO · Err · Retenue%.
+Dédup · Reportés · Abandonnés · Échecs · Sources KO · Err · Retenue% · Coût.
 
 Étapes d'erreur : `state`, `fetch`, `budget`, `scoring`, `dedup`, `synthese`, `publication`,
 `interne`. Aucun secret dans les messages (motifs de clé masqués).

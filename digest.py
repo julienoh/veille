@@ -750,6 +750,7 @@ def run_pipeline(now: datetime | None = None, deps: Deps | None = None) -> Run:
         "reportes": run.deferred if persisted else 0,
         "abandonnes": run.abandoned if persisted else 0,
         "echecs": run.evaluation_failures + run.synth_failures + run.dedup_failures,
+        "cout": publish.format_cost(budget.cost, budget.unpriced),
     }, other_articles if persisted else [])
     audit.write_sources_health(check_rows, now)
     return run

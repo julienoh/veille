@@ -246,8 +246,9 @@ modèle par configuration et relancer.
 
 **Audit et exploitation**
 
-- **FR-028**: Le système MUST consigner pour chaque run son résultat, les modèles utilisés et le nombre
-  d'articles détectés, évalués, retenus, dédupliqués, écartés, reportés, abandonnés et en échec.
+- **FR-028**: Le système MUST consigner pour chaque run son résultat, les modèles utilisés, son coût
+  (calculé selon FR-036), même sans bulletin, et le nombre d'articles détectés, évalués, retenus,
+  dédupliqués, écartés, reportés, abandonnés et en échec.
 - **FR-029**: Le système MUST rendre consultables le score, la décision et la raison de chaque article
   évalué pendant 30 jours.
 - **FR-030**: Le système MUST consigner chaque erreur avec sa date, son étape, sa cible et sa cause.
