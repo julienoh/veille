@@ -268,6 +268,14 @@ class BudgetTests(unittest.TestCase):
             # 6 évaluations + 1 nouvelle tentative + 2 dédup + 2 synthèses
             self.assertEqual(run.llm_calls, 11)
 
+    def test_run_cost_ends_the_bulletin(self):
+        with Workspace(SOURCES) as ws:
+            digest.run_pipeline(NOW, digest.Deps(http_get=http_ok(), llm_call=FakeLLM(score=4, cost=0.0031)))
+            # 6 évaluations + 2 dédup + 2 synthèses
+            html = ws.json("state.json")["last_bulletin"]["html"]
+            self.assertTrue(html.endswith("<strong>Coût du run</strong> : 0,031 $"), html[-80:])
+            self.assertIn("0,031 $", ws.read("output/digest.xml"))
+
     def test_budget_exhausted_during_synthesis_defers_with_evaluation(self):
         with Workspace(SOURCES) as ws:
             original = digest.llm_call_budget
@@ -318,11 +326,11 @@ class ReliableBulletinTests(unittest.TestCase):
         replies = list(replies_for_scoring)
 
         class LLM(FakeLLM):
-            def __call__(self, model, prompt, max_tokens):
+            def reply(self, model, prompt, max_tokens):
                 if self.kind(prompt) == "scoring" and replies:
                     self.calls.append(("scoring", prompt))
                     return replies.pop(0)
-                return super().__call__(model, prompt, max_tokens)
+                return super().reply(model, prompt, max_tokens)
 
         llm = LLM(score=4, **llm_kw)
         return digest.run_pipeline(now, digest.Deps(http_get=http_ok(now, n=4), llm_call=llm)), llm
@@ -361,7 +369,7 @@ class ReliableBulletinTests(unittest.TestCase):
         with Workspace(SOURCES):
             failures = []
             kept = digest.deduplicate_category("C", articles, digest.LLMBudget(),
-                                               digest.Deps(llm_call=lambda m, p, t: reply), failures)
+                                               digest.Deps(llm_call=lambda m, p, t: (reply, None)), failures)
         self.assertEqual(len(kept), 4)
         self.assertEqual(failures, [])
 
@@ -371,7 +379,7 @@ class ReliableBulletinTests(unittest.TestCase):
         reply = _json.dumps({"groupes": [{"sujet": "x", "ids": [0, 2], "canonical_id": 2}]})
         with Workspace(SOURCES):
             kept = digest.deduplicate_category("C", articles, digest.LLMBudget(),
-                                               digest.Deps(llm_call=lambda m, p, t: reply))
+                                               digest.Deps(llm_call=lambda m, p, t: (reply, None)))
         self.assertEqual([a["hash"] for a in kept], ["1", "2"])
 
     def test_nothing_relevant_keeps_previous_bulletin(self):
@@ -393,11 +401,11 @@ class ReliableBulletinTests(unittest.TestCase):
                        {"title": "Normal", "link": "https://a.example/ok", "published": NOW - timedelta(minutes=6)}])
 
         class EvilSynth(FakeLLM):
-            def __call__(self, model, prompt, max_tokens):
+            def reply(self, model, prompt, max_tokens):
                 if self.kind(prompt) == "synthese":
                     self.calls.append(("synthese", prompt))
                     return "## Cyber\n\n- **X** : <script>x</script> [lien](https://evil.example) [ok](https://a.example/ok)"
-                return super().__call__(model, prompt, max_tokens)
+                return super().reply(model, prompt, max_tokens)
 
         with Workspace([("Cyber", "Flux A", "https://a.example/rss")]) as ws:
             llm = EvilSynth(score=4)
@@ -418,11 +426,11 @@ class ReliableBulletinTests(unittest.TestCase):
 class ConvergenceTests(unittest.TestCase):
     def test_dedup_reply_without_json_is_logged_and_run_is_degraded(self):
         class NoJsonDedup(FakeLLM):
-            def __call__(self, model, prompt, max_tokens):
+            def reply(self, model, prompt, max_tokens):
                 if self.kind(prompt) == "dedup":
                     self.calls.append(("dedup", prompt))
                     return "Je ne trouve aucun doublon."
-                return super().__call__(model, prompt, max_tokens)
+                return super().reply(model, prompt, max_tokens)
 
         with Workspace(SOURCES) as ws:
             run = digest.run_pipeline(NOW, digest.Deps(http_get=http_ok(), llm_call=NoJsonDedup(score=4)))

@@ -71,6 +71,11 @@ class FeedTests(unittest.TestCase):
         self.assertIn("Flux B** — muette", footer)
         self.assertIn("Run dégradé", footer)
 
+    def test_cost_is_partial_or_unknown_when_prices_are_missing(self):
+        self.assertEqual(publish.format_cost(0.0314, 0), "0,031 $")
+        self.assertEqual(publish.format_cost(0.0314, 2), "0,031 $ (partiel : 2 appel(s) sans prix déclaré)")
+        self.assertEqual(publish.format_cost(0.0, 3), "inconnu")
+
     def test_existing_feed_bulletin_is_migrated(self):
         st = state.default_state()
         st["last_bulletin"] = self.bulletin()

@@ -1,4 +1,7 @@
 import unittest
+from types import SimpleNamespace
+
+from openai.types.chat import ChatCompletion
 
 import llm_client
 from fakes import FakeAPIError, FakeTimeout
@@ -19,7 +22,7 @@ class Scripted:
         item = self.items.pop(0)
         if isinstance(item, Exception):
             raise item
-        return item
+        return item if isinstance(item, tuple) else (item, 0.0)
 
 
 class LLMClientTests(unittest.TestCase):
@@ -90,6 +93,37 @@ class LLMClientTests(unittest.TestCase):
         llm_client.complete(MODEL, "p", 10, budget=budget, call=Scripted("ok"))
         with self.assertRaises(LLMBudgetExhausted):
             llm_client.complete(MODEL, "p", 10, budget=budget, call=Scripted("ok"))
+
+    def test_cost_covers_every_billed_call(self):
+        budget = LLMBudget(max_retries=5)
+        llm_client.complete(MODEL, "p", 10, budget=budget, call=Scripted(FakeAPIError(503), ("ok", 0.01)))
+        with self.assertRaises(LLMInvalidResponse):  # vide, mais facturée
+            llm_client.complete(MODEL, "p", 10, budget=budget, call=Scripted(("", 0.02)))
+        self.assertAlmostEqual(budget.cost, 0.03)
+        self.assertEqual(budget.unpriced, 0)
+
+        # Prix absent, puis délai dépassé (facturation inconnue).
+        llm_client.complete(MODEL, "p", 10, budget=budget, call=Scripted(("ok", None)))
+        llm_client.complete(MODEL, "p", 10, budget=budget, call=Scripted(FakeTimeout("lent"), ("ok", 0.01)))
+        self.assertAlmostEqual(budget.cost, 0.04)
+        self.assertEqual(budget.unpriced, 2)
+
+    def test_openrouter_cost_is_read_from_usage(self):
+        def reply(**extra):
+            return ChatCompletion.model_validate({
+                "id": "x", "object": "chat.completion", "created": 0, "model": "m",
+                "choices": [{"index": 0, "finish_reason": "stop",
+                             "message": {"role": "assistant", "content": "ok"}}], **extra})
+
+        usage = {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2, "cost": 0.0012}
+        saved = llm_client._openrouter_client
+        try:
+            for resp, expected in ((reply(usage=usage), 0.0012), (reply(), None)):
+                llm_client._openrouter_client = SimpleNamespace(chat=SimpleNamespace(
+                    completions=SimpleNamespace(create=lambda **kw: resp)))
+                self.assertEqual(llm_client.call_provider(MODEL, "p", 10), ("ok", expected))
+        finally:
+            llm_client._openrouter_client = saved
 
     def test_unknown_provider_prefix_is_fatal(self):
         with self.assertRaises(LLMFatalError):

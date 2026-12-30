@@ -81,7 +81,7 @@ class LLMBudgetExhausted(LLMError):
 # ---- Budget ------------------------------------------------------------------
 
 class LLMBudget:
-    """Compte toutes les tentatives d'un run et bloque après une erreur fatale.
+    """Compte les tentatives et le coût d'un run, et bloque après une erreur fatale.
 
     Args:
         max_calls: nombre maximal de premières tentatives (None = illimité).
@@ -93,6 +93,8 @@ class LLMBudget:
         self.max_retries = max_retries
         self.calls = 0
         self.retries = 0
+        self.cost = 0.0      # dollars déclarés facturés par le fournisseur
+        self.unpriced = 0    # appels sans prix déclaré : le total est alors partiel
         self.fatal: LLMFatalError | None = None
 
     @property
@@ -111,6 +113,12 @@ class LLMBudget:
 
     def start_retry(self) -> None:
         self.retries += 1
+
+    def add_cost(self, cost: float | None) -> None:
+        if isinstance(cost, (int, float)):
+            self.cost += cost
+        else:
+            self.unpriced += 1
 
 
 def configure(*, timeout_seconds: float | None = None, transient_retries: int | None = None) -> None:
@@ -179,8 +187,11 @@ def check_model(model: str) -> None:
         )
 
 
-def call_provider(model: str, prompt: str, max_tokens: int) -> str:
-    """Un seul appel au fournisseur, sans nouvelle tentative. Renvoie le texte brut."""
+def call_provider(model: str, prompt: str, max_tokens: int) -> tuple[str, float | None]:
+    """Un seul appel au fournisseur, sans nouvelle tentative.
+
+    Renvoie le texte brut et le prix facturé en dollars, None s'il n'est pas déclaré.
+    """
     check_model(model)
     if model.startswith("anthropic/"):
         resp = _anthropic().messages.create(
@@ -190,7 +201,8 @@ def call_provider(model: str, prompt: str, max_tokens: int) -> str:
             messages=[{"role": "user", "content": prompt}],
         )
         blocks = resp.content or []
-        return (getattr(blocks[0], "text", "") if blocks else "") or ""
+        # L'API Anthropic ne déclare pas de prix, seulement des tokens.
+        return (getattr(blocks[0], "text", "") if blocks else "") or "", None
 
     # Côté OpenRouter, le `model` porte déjà son propre slug "<vendeur>/<nom>".
     resp = _openrouter().chat.completions.create(
@@ -202,9 +214,9 @@ def call_provider(model: str, prompt: str, max_tokens: int) -> str:
     # `choices` peut être None/vide (réponse d'erreur ou de refus d'OpenRouter)
     # et message.content peut être None : le caller reçoit "" → réponse invalide.
     choices = resp.choices or []
-    if not choices:
-        return ""
-    return choices[0].message.content or ""
+    text = choices[0].message.content if choices else ""
+    # `cost` est une extension d'OpenRouter, absente des types du SDK OpenAI.
+    return text or "", getattr(resp.usage, "cost", None)
 
 
 # ---- Point d'entrée ----------------------------------------------------------
@@ -214,7 +226,7 @@ def complete(
     prompt: str,
     max_tokens: int,
     budget: LLMBudget | None = None,
-    call: Callable[[str, str, int], str] | None = None,
+    call: Callable[[str, str, int], tuple[str, float | None]] | None = None,
 ) -> str:
     """Appelle le LLM désigné par `model` et retourne le texte de la réponse.
 
@@ -240,13 +252,16 @@ def complete(
     attempt = 0
     while True:
         try:
-            text = call(model, prompt, max_tokens)
+            text, cost = call(model, prompt, max_tokens)
         except LLMFatalError as e:
             budget.fatal = e
             raise
         except LLMError:
             raise
         except Exception as exc:
+            # Sans statut HTTP (délai, coupure), l'appel a pu être facturé sans qu'on le sache.
+            if getattr(exc, "status_code", None) is None:
+                budget.add_cost(None)
             kind, cause = classify_error(exc)
             if kind == "fatal":
                 budget.fatal = LLMFatalError(cause)
@@ -260,6 +275,7 @@ def complete(
                 raise LLMTransientError(cause) from exc
             raise LLMError(cause) from exc
 
+        budget.add_cost(cost)  # avant le contrôle : une réponse vide est facturée
         text = (text or "").strip()
         if not text:
             raise LLMInvalidResponse("réponse vide du LLM")

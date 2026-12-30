@@ -17,6 +17,8 @@ Le flux contient au plus deux éléments, l'alerte en premier.
    source, raison).
 2. Si une source est défaillante ou muette, un pied « Sources à vérifier » : nom, état, depuis quand.
 3. Si le run est `degrade`, une mention du nombre d'articles reportés au run suivant.
+4. En dernière ligne, le coût du run (FR-036) : `Coût du run : 0,031 $`, suivi de
+   `(partiel : N appel(s) sans prix déclaré)` si des prix manquent, ou `inconnu`.
 
 ## Contenu de l'alerte
 

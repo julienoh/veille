@@ -35,12 +35,14 @@ class FakeLLM:
     Par défaut, répond selon le type de prompt : scoring (score fixe), dédup
     (aucun groupe), synthèse (Markdown citant chaque lien fourni). ``script``
     permet de forcer des réponses ou des exceptions, consommées dans l'ordre.
+    ``cost`` est le prix déclaré par appel. Les tests redéfinissent ``reply``.
     """
 
-    def __init__(self, score: int = 4, script: list | None = None, error_for=None):
+    def __init__(self, score: int = 4, script: list | None = None, error_for=None, cost: float | None = 0.0):
         self.score = score
         self.script = list(script or [])
         self.error_for = error_for  # fonction (kind, prompt) -> Exception | None
+        self.cost = cost
         self.calls: list[tuple[str, str]] = []
 
     @staticmethod
@@ -51,7 +53,10 @@ class FakeLLM:
             return "dedup"
         return "synthese"
 
-    def __call__(self, model: str, prompt: str, max_tokens: int) -> str:
+    def __call__(self, model: str, prompt: str, max_tokens: int) -> tuple[str, float | None]:
+        return self.reply(model, prompt, max_tokens), self.cost
+
+    def reply(self, model: str, prompt: str, max_tokens: int) -> str:
         kind = self.kind(prompt)
         self.calls.append((kind, prompt))
         if self.script:

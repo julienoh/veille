@@ -117,7 +117,7 @@ class Deps:
     """Accès au monde extérieur, remplaçables par des doublures dans les tests.
 
     http_get: fonction (url, timeout) → réponse HTTP ; None = urllib (stdlib).
-    llm_call: fonction (model, prompt, max_tokens) → texte ; None = fournisseur réel.
+    llm_call: fonction (model, prompt, max_tokens) → (texte, coût) ; None = fournisseur réel.
     """
 
     http_get: Callable | None = None
@@ -715,7 +715,8 @@ def run_pipeline(now: datetime | None = None, deps: Deps | None = None) -> Run:
                     f"reporté(s) au run suivant, {run.abandoned} abandonné(s) après "
                     f"{MAX_TECHNICAL_FAILURES} échecs."
                 )
-            footer = publish.render_footer(check_rows, degraded_note, info_note)
+            cost_note = publish.format_cost(budget.cost, budget.unpriced)
+            footer = publish.render_footer(check_rows, degraded_note, info_note, cost_note)
             bulletin = publish.build_bulletin(sections, now, footer)
             run.published = True
 

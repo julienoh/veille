@@ -107,12 +107,21 @@ def _fmt_day(value: str | None) -> str:
         return value
 
 
+def format_cost(cost: float, unpriced: int) -> str:
+    """Coût d'un run en dollars, signalé partiel si des appels n'ont pas de prix (FR-036)."""
+    if unpriced and not cost:
+        return "inconnu"
+    total = f"{cost:.3f} $".replace(".", ",")
+    return f"{total} (partiel : {unpriced} appel(s) sans prix déclaré)" if unpriced else total
+
+
 def render_footer(
     sources_to_check: list[dict],
     degraded_note: str | None = None,
     info_note: str | None = None,
+    cost_note: str | None = None,
 ) -> str:
-    """Pied de bulletin : run dégradé, reports faute de budget, sources à vérifier."""
+    """Pied de bulletin : run dégradé, reports faute de budget, sources à vérifier, coût."""
     parts = []
     if degraded_note:
         parts.append(f"**Run dégradé** : {degraded_note}")
@@ -127,6 +136,8 @@ def render_footer(
                 line += f" ({row['detail']})"
             lines.append(line)
         parts.append("\n".join(lines))
+    if cost_note:
+        parts.append(f"**Coût du run** : {cost_note}")
     return "\n\n".join(parts)
 
 

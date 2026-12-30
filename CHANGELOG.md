@@ -7,6 +7,12 @@ Le projet suit un versionnement informel (pas de tags pour l'instant).
 
 ## [Non publié]
 
+### Added — 2026-12-30
+- **Coût du run dans le digest** : chaque bulletin se termine par le total, en
+  dollars, facturé par le fournisseur LLM (`usage.cost` d'OpenRouter), signalé
+  partiel ou « inconnu » si des prix manquent (spec 001, FR-036 ; règle reprise de
+  `super_rss`, spec 004, FR-017).
+
 ### Fixed — 2026-12-20 : aucune panne silencieuse, aucun article perdu
 
 Motif : du 7 novembre au 20 décembre 2026, les crédits OpenRouter épuisés ont

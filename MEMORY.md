@@ -4,7 +4,7 @@
 > Se lit au début de chaque nouvelle conversation pour reprendre le contexte.
 > Se met à jour à la fin de chaque session productive.
 
-**Dernière mise à jour** : 2026-12-20
+**Dernière mise à jour** : 2026-12-30
 
 ---
 
@@ -14,6 +14,10 @@ Pipeline de curation RSS → digest IA **opérationnel en production** depuis
 le 2026-04-19. Tourne 3x/jour via GitHub Actions, synthétise avec DeepSeek
 via OpenRouter (`deepseek-v4-flash` pour le filtrage, `deepseek-v4-pro` pour
 la synthèse), servi par GitHub Pages, consommé dans Reeder iOS.
+
+**2026-12-30** — Le coût facturé du run s'affiche en dernière ligne du bulletin
+(FR-036, règle reprise de `super_rss`). Non repris de `super_rss` : plafond de
+1 $ par run et journal détaillé des appels.
 
 **2026-12-20** — Panne silencieuse du 7 novembre au 20 décembre : crédits
 OpenRouter épuisés (402), chaque appel LLM échouait mais les runs restaient

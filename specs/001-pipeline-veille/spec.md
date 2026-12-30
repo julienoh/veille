@@ -109,6 +109,8 @@ ne le dépasse pas et que le sort des articles excédentaires est consigné.
    ils sont évalués ; ceux qui attendent depuis plus de 72 heures sont abandonnés et journalisés.
 4. **Given** un échec passager du service LLM, **When** l'appel est retenté, **Then** le nombre de
    tentatives reste borné et compris dans le budget du run.
+5. **Given** un run qui publie un bulletin, **When** le lecteur arrive à la fin du bulletin, **Then** il
+   y lit le coût du run en dollars, signalé partiel si le prix d'un appel manque.
 
 ---
 
@@ -220,6 +222,10 @@ modèle par configuration et relancer.
   n'accepter que des liens web.
 - **FR-021**: Le système MUST conserver le dernier bulletin valide quand aucun nouveau n'est produit, y
   compris quand un message d'alerte est ajouté au flux.
+- **FR-036**: Le système MUST terminer chaque bulletin par le coût total des appels LLM de son run, en
+  dollars, arrondi à trois décimales. Le prix de chaque appel MUST être celui que le fournisseur déclare
+  avoir facturé, jamais une estimation. Si des prix manquent, le total MUST être signalé partiel, ou
+  « inconnu » si aucun n'est déclaré.
 
 **Résultat du run et alertes**
 

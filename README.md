@@ -232,7 +232,7 @@ articles ; ouverture et clôture d'une panne.
 
 **`publish.py`** : génération de `output/digest.xml`. Conversion Markdown →
 HTML qui échappe tout contenu, filtre des liens, pied de bulletin (sources à
-vérifier, run dégradé) et item d'alerte de panne.
+vérifier, run dégradé, coût du run) et item d'alerte de panne.
 
 **`prompt.py`** : trois prompts LLM isolés (`SCORING_PROMPT`, `DEDUP_PROMPT`,
 `SYNTHESIS_PROMPT`). Découplage intentionnel : on itère sur les prompts sans
@@ -615,6 +615,15 @@ perdu. Avec Claude Code :
   Répéter jusqu'à « Converged ».
 - **Nouvelle fonctionnalité** : `/speckit-specify` → `/speckit-plan` →
   `/speckit-tasks` → `/speckit-implement` → `/speckit-converge`.
+
+### Suivre le coût d'un run
+
+Chaque bulletin se termine par `Coût du run : 0,031 $` : la somme des prix
+qu'OpenRouter déclare avoir facturés (`usage.cost`) pour tous les appels du run,
+articles archivés compris. Le total est signalé « partiel » si un appel n'a pas
+de prix connu, par exemple après un délai dépassé. L'API Anthropic ne déclare pas
+de prix : avec un modèle `anthropic/`, le coût est partiel ou « inconnu ». Un run
+sans bulletin n'affiche pas son coût.
 
 ### Détecter un volume anormal
 
