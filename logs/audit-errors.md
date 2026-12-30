@@ -7977,3 +7977,5 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-30 16:12 UTC | synthese | Training thermodynamic computers by backpropagation (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-30 16:12 UTC | synthese | Dimension Reduction for Comparison and Optimization (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
 | 2026-12-30 16:12 UTC | synthese | Resolution Limit of Contrastive Learning on Thermal Hardware (arXiv cs.LG) | retenu (score 3) mais hors limite de 20 articles pour « IA — Recherche » |
+| 2026-12-30 16:16 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2026-12-30 16:16 UTC | fetch | AI News | HTTP 403 |
