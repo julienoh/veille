@@ -7461,3 +7461,6 @@ donné == pipeline sain. Phases : `fetch` (feed RSS), `scoring` (phase 1),
 | 2026-12-31 13:15 UTC | fetch | AI News | HTTP 403 |
 | 2027-01-01 13:46 UTC | fetch | VentureBeat — AI | HTTP 429 |
 | 2027-01-01 13:46 UTC | fetch | AI News | HTTP 403 |
+| 2027-01-02 12:23 UTC | fetch | Google DeepMind | contenu illisible (SAXParseException) |
+| 2027-01-02 12:23 UTC | fetch | VentureBeat — AI | HTTP 429 |
+| 2027-01-02 12:23 UTC | fetch | AI News | HTTP 403 |
